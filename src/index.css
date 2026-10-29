@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Modern Web Guidance: Dark Mode, Color-Scheme & Fallback Tokens
+   ========================================================================== */
+:root {
+  /* Raw Light / Dark palette variables */
+  --bg-canvas-light: #f8fafc;
+  --bg-canvas-dark: #070b14;
+
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #0f172a;
+
+  --bg-elevated-light: #f1f5f9;
+  --bg-elevated-dark: #1e293b;
+
+  --text-primary-light: #0f172a;
+  --text-primary-dark: #f8fafc;
+
+  --text-secondary-light: #475569;
+  --text-secondary-dark: #94a3b8;
+
+  --text-muted-light: #64748b;
+  --text-muted-dark: #64748b;
+
+  --border-subtle-light: #e2e8f0;
+  --border-subtle-dark: #1e293b;
+
+  --border-accent-light: #cbd5e1;
+  --border-accent-dark: #334155;
+
+  --brand-primary-light: #0284c7;
+  --brand-primary-dark: #38bdf8;
+
+  --brand-emerald-light: #059669;
+  --brand-emerald-dark: #34d399;
+
+  --brand-amber-light: #d97706;
+  --brand-amber-dark: #fbbf24;
+
+  /* Fallback assignments for browsers without light-dark() support */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-accent: var(--border-accent-light);
+  --brand-primary: var(--brand-primary-light);
+  --brand-emerald: var(--brand-emerald-light);
+  --brand-amber: var(--brand-amber-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-accent: var(--border-accent-dark);
+    --brand-primary: var(--brand-primary-dark);
+    --brand-emerald: var(--brand-emerald-dark);
+    --brand-amber: var(--brand-amber-dark);
+  }
+
+  /* Modern CSS light-dark() automatic resolution */
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-accent: light-dark(var(--border-accent-light), var(--border-accent-dark));
+    --brand-primary: light-dark(var(--brand-primary-light), var(--brand-primary-dark));
+    --brand-emerald: light-dark(var(--brand-emerald-light), var(--brand-emerald-dark));
+    --brand-amber: light-dark(var(--brand-amber-light), var(--brand-amber-dark));
+  }
+
+  /* MANDATORY: Base color-scheme stays light dark, synced to <meta name="color-scheme"> via :has() */
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-accent: var(--border-accent-dark);
+    --brand-primary: var(--brand-primary-dark);
+    --brand-emerald: var(--brand-emerald-dark);
+    --brand-amber: var(--brand-amber-dark);
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+    --bg-canvas: var(--bg-canvas-light);
+    --bg-surface: var(--bg-surface-light);
+    --bg-elevated: var(--bg-elevated-light);
+    --text-primary: var(--text-primary-light);
+    --text-secondary: var(--text-secondary-light);
+    --border-subtle: var(--border-subtle-light);
+    --border-accent: var(--border-accent-light);
+    --brand-primary: var(--brand-primary-light);
+    --brand-emerald: var(--brand-emerald-light);
+    --brand-amber: var(--brand-amber-light);
+  }
+
+  accent-color: var(--brand-primary);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Circuit / PCB background grid decoration */
+.pcb-grid-bg {
+  background-image: 
+    linear-gradient(to right, color-mix(in oklab, var(--border-subtle) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border-subtle) 45%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* ==========================================================================
+   Accessibility Utilities (Skip link, visually-hidden, focus-visible)
+   ========================================================================== */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--bg-surface);
+  color: var(--brand-primary);
+  border: 2px solid var(--brand-primary);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+/* Ensure interactive target sizes >= 24x24 CSS px */
+button,
+a.interactive-pill {
+  min-block-size: 24px;
+  min-inline-size: 24px;
+}
+
+/* ==========================================================================
+   Scroll-Driven Progress Bar (scroll-progress-indicator guide)
+   ========================================================================== */
+#scroll-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-emerald));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    #scroll-progress {
+      animation: grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* ==========================================================================
+   Deferred Off-screen Rendering (defer-rendering-heavy-content guide)
+   Strictly applied ONLY to sections below the initial fold
+   ========================================================================== */
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 650px;
+}
+
+/* ==========================================================================
+   Native <dialog> Modal Styling
+   ========================================================================== */
+dialog.spec-dialog {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-accent);
+  border-radius: 1rem;
+  padding: 0;
+  max-width: 44rem;
+  width: calc(100% - 2rem);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+dialog.spec-dialog::backdrop {
+  background: rgba(7, 11, 20, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* Theme specific card utilities */
+.theme-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+
+.theme-elevated {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-accent);
+}
+
+.theme-text-primary {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-border {
+  border-color: var(--border-subtle);
+}
+
+/* Print Stylesheet for clean CV export */
+@media print {
+  header,
+  #scroll-progress,
+  .no-print {
+    display: none !important;
+  }
+  .deferred-section {
+    content-visibility: visible !important;
+    contain-intrinsic-size: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
