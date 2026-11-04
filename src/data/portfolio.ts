@@ -20,8 +20,8 @@ export interface ActivityPhotoSlot {
   suggestedPath: string;
   /**
    * Isi `imageUrl` dengan path gambar di dalam folder `public/` ketika foto sudah tersedia,
-   * contoh: '/images/dokumentasi/hvas-dfr25.jpg'.
-   * Biarkan kosong ('') untuk menampilkan template placeholder blueprint R&D.
+   * contoh: '/images/dokumentasi/artium-hvas-dfr25.jpg'.
+   * Biarkan kosong ('') untuk menampilkan template pratinjau kosong.
    */
   imageUrl: string;
   aspectRatio?: '16/10' | '4/3';
@@ -74,6 +74,7 @@ export interface PublicationItem {
   role: string;
   title: string;
   date?: string;
+  note?: string;
   tags: string[];
 }
 
@@ -116,7 +117,7 @@ export const portfolioData: PortfolioData = {
     'Magister Teknik Elektro (Spesialisasi Energi Terbarukan)',
   ],
   tagline:
-    'Merancang, memproduksi, dan menguji instrumen pemantauan lingkungan berpresisi tinggi serta optimasi sistem energi terbarukan berbasis kecerdasan buatan dari tahap prototipe hingga produk komersial tersertifikasi.',
+    'Merancang, mengembangkan, dan menguji instrumen pemantauan lingkungan berpresisi tinggi serta optimasi sistem energi terbarukan berbasis kecerdasan buatan.',
   contact: {
     phone: '+628112000137',
     email: 'Firas.maulana29@gmail.com',
@@ -125,17 +126,17 @@ export const portfolioData: PortfolioData = {
     linkedinUrl: 'https://www.linkedin.com/in/firasmaulana21',
   },
   summary:
-    'Lulusan Magister (S2) Teknik Elektro dengan spesialisasi Energi Terbarukan (Renewable Energy) serta Insinyur R&D Sistem Tertanam (Embedded Systems), Elektronika, dan IoT dengan pengalaman profesional selama 2 tahun dalam merancang, memproduksi, dan menguji instrumen pemantauan lingkungan berpresisi tinggi dari tahap prototipe hingga produk komersial. Menguasai arsitektur mikrokontroler berbasis ESP32-S3, pengembangan firmware menggunakan C++17 dan FreeRTOS pada PlatformIO, perancangan PCB kustom (EasyEDA), serta penerapan algoritma kendali lanjut (PID, MPC), Machine Learning, dan PLC. Memiliki rekam jejak teruji dalam memimpin pengembangan teknis perangkat High Volume Air Sampler (HVAS) dan Air Quality Monitoring System (AQMS) tersertifikasi KLH, serta riset optimasi Maximum Power Point Tracking (MPPT) pada sistem fotovoltaik berbasis kecerdasan buatan dan simulasi sistem energi menggunakan PVSyst.',
+    'Lulusan Sarjana (S1) Teknik Elektro dengan spesialisasi Sistem Tertanam (Embedded Systems) dan Magister (S2) Teknik Elektro dengan spesialisasi Energi Terbarukan (Renewable Energy), serta Insinyur R&D Sistem Tertanam, Elektronika, dan IoT dengan pengalaman profesional selama 2 tahun dalam merancang, mengembangkan, dan menguji instrumen pemantauan lingkungan berpresisi tinggi. Menguasai arsitektur mikrokontroler berbasis ESP32-S3, pengembangan firmware menggunakan C++17 dan FreeRTOS pada PlatformIO, perancangan skematik dan tata letak PCB kustom (EasyEDA), serta penerapan algoritma kendali lanjut (PID, MPC), Machine Learning, dan PLC. Berpengalaman dalam pengembangan teknis perangkat keras dan firmware untuk unit High Volume Air Sampler (HVAS) dan Air Quality Monitoring System (AQMS) tersertifikasi KLH, serta riset optimasi Maximum Power Point Tracking (MPPT) pada sistem fotovoltaik berbasis kecerdasan buatan dan simulasi sistem energi menggunakan PVSyst.',
   stats: [
     {
-      value: '2+ Tahun',
-      label: 'Pengalaman R&D Industri',
-      sublabel: 'Prototipe hingga produksi batch komersial',
+      value: '2 Tahun',
+      label: 'Pengalaman R&D Profesional',
+      sublabel: 'Embedded Systems, Elektronika & IoT',
     },
     {
       value: 'KLH RI',
-      label: 'Sertifikasi Resmi AQMS',
-      sublabel: 'Konektivitas teruji Agustus 2025',
+      label: 'Sertifikasi Konektivitas AQMS',
+      sublabel: 'Lulus Uji Resmi Agustus 2025',
     },
     {
       value: '3.60 / 4.00',
@@ -143,9 +144,9 @@ export const portfolioData: PortfolioData = {
       sublabel: 'Spesialisasi Energi Terbarukan — Tel-U',
     },
     {
-      value: '96.67%',
+      value: '96,67%',
       label: 'Akurasi Computer Vision',
-      sublabel: 'Sistem Gerbang Otomatis (ANPR & Face ID)',
+      sublabel: '29 dari 30 Data Uji Berhasil Dikenali',
     },
   ],
   featuredProjects: [
@@ -155,47 +156,47 @@ export const portfolioData: PortfolioData = {
       codeName: 'SYS-AQMS-KLH25',
       badge: 'Tersertifikasi KLH (Agustus 2025)',
       summary:
-        'Arsitektur perangkat keras dan jaringan edge computing untuk pemantauan kualitas udara real-time (AirScanner Pro & Next-Gen Portable AQMS).',
+        'Sistem elektronika, integrasi modul multi-gas, pelacakan GPS, manajemen daya baterai, dan telemetri MQTT untuk AirScanner Pro & Portable AQMS.',
       description:
-        'Merancang arsitektur perangkat keras dan jaringan edge computing pada sistem pemantauan kualitas udara (termasuk unit AirScanner Pro dan Next-Gen Portable AQMS dengan pelacakan GPS, manajemen baterai MAX17048, serta telemetri MQTT) yang berhasil meraih sertifikasi konektivitas resmi dari Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
+        'Merancang sistem elektronika, integrasi modul multi-gas, pelacakan lokasi GPS, manajemen daya baterai (MAX17048), serta komunikasi telemetri MQTT pada perangkat pemantauan kualitas udara (termasuk unit AirScanner Pro dan Portable AQMS) yang telah lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
       architectureHighlights: [
-        'Standarisasi arsitektur MCU ESP32-S3 dengan PSRAM untuk eksekusi GUI LVGL v8 secara responsif.',
-        'Integrasi sensor partikulat optik laser (PM1, PM2.5, PM10, TSP) dan sensor lingkungan (BME280/AHT25) pada Portable Weather Station (AWS).',
-        'Telemetri MQTT real-time berdaya rendah dengan pelacakan Multi-GNSS/GPS dan fuel gauge MAX17048 & PMIC AXP2101.',
-        'Lulus uji konektivitas dan regulasi Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
+        'Pengembangan firmware pada mikrokontroler ESP32-S3 (PSRAM) menggunakan antarmuka grafis LVGL v8.',
+        'Integrasi modul multi-gas, sensor partikulat optik laser (PM1, PM2.5, PM10, TSP), dan sensor lingkungan (BME280/AHT25) pada Portable Weather Station (AWS).',
+        'Komunikasi telemetri MQTT real-time dengan pelacakan lokasi GPS, manajemen daya baterai (MAX17048), IC monitor daya (INA219/INA226), dan PMIC (AXP2101).',
+        'Lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
       ],
       hardwareSpecs: [
         { label: 'Core MCU', value: 'ESP32-S3 (Octal PSRAM)' },
         { label: 'RTOS & GUI', value: 'FreeRTOS + LVGL v8 (C++17)' },
-        { label: 'Sensors', value: 'Laser PM (PM1/2.5/10/TSP), BME280, AHT25' },
+        { label: 'Sensors', value: 'Multi-gas, Laser PM (1/2.5/10/TSP), BME280' },
         { label: 'Power & Telemetry', value: 'MAX17048, AXP2101, INA226, MQTT, GPS' },
       ],
-      techStack: ['ESP32-S3', 'C++17', 'FreeRTOS', 'LVGL v8', 'MQTT', 'MAX17048', 'EasyEDA'],
-      impact: 'Sertifikasi Konektivitas Resmi KLH RI (Agustus 2025) & Pameran Lab Indonesia ICE BSD.',
+      techStack: ['ESP32-S3', 'C++17', 'FreeRTOS', 'LVGL v8', 'MQTT', 'MAX17048', 'Multi-Gas'],
+      impact: 'Lulus Uji Sertifikasi Konektivitas Resmi KLH RI (Agustus 2025).',
     },
     {
       id: 'dfr25-hvas',
       title: 'Digital Flow Recorder (DFR25-A0) & High Volume Air Sampler (HVAS)',
       codeName: 'HW-DFR25-HVAS',
-      badge: 'Produksi Batch Komersial',
+      badge: 'Instrumen HVAS & Custom PCB',
       summary:
-        'Instrumen pencatat laju aliran udara digital dan kendali High Volume Air Sampler komersial untuk distribusi mitra industri.',
+        'Perancangan perangkat keras elektronika, desain skematik & layout PCB kustom, serta pemrograman firmware Digital Flow Recorder pada unit HVAS.',
       description:
-        'Memimpin perancangan perangkat keras, desain PCB kustom, dan firmware untuk unit High Volume Air Sampler (HVAS) komersial, serta mengawal proses perakitan dan produksi batch komersial untuk distribusi ke mitra industri (PT Bestari).',
+        'Merancang perangkat keras elektronika, membuat desain skematik dan tata letak PCB kustom, serta memprogram firmware untuk instrumen Digital Flow Recorder (DFR25-A0) pada unit High Volume Air Sampler (HVAS).',
       architectureHighlights: [
-        'Desain skematik dan layout PCB kustom tahan gangguan elektromagnetik (EMI) industri menggunakan EasyEDA.',
-        'Integrasi sensor aliran tekanan diferensial presisi tinggi (Omron D6F, seri ADP/AFM) untuk pembacaan laju aliran volumetrik akurat.',
-        'Manajemen siklus penuh dari prototipe R&D, perakitan SMD, kalibrasi, hingga produksi batch komersial.',
-        'Distribusi unit komersial siap pakai kepada mitra industri strategis (PT Bestari).',
+        'Desain skematik dan tata letak PCB kustom menggunakan EasyEDA serta perakitan prototipe komponen SMD.',
+        'Integrasi sensor aliran tekanan diferensial (Omron D6F, seri ADP/AFM) untuk pencatatan laju aliran udara digital.',
+        'Pemrograman firmware real-time dan kalibrasi pembacaan sensor aliran serta waktu nyata menggunakan RTC (DS3231, PCF85063).',
+        'Debugging perangkat keras dan firmware serta kolaborasi lintas divisi mekanikal (CAD/3D Printing) dan perakitan.',
       ],
       hardwareSpecs: [
-        { label: 'Instrument ID', value: 'DFR25-A0 / Commercial HVAS' },
+        { label: 'Instrument ID', value: 'Digital Flow Recorder (DFR25-A0) & HVAS' },
         { label: 'Flow Sensing', value: 'Omron D6F & ADP/AFM Differential Pressure' },
-        { label: 'Timekeeping', value: 'Industrial RTC (DS3231 / PCF85063)' },
-        { label: 'PCB Design', value: 'Custom Multi-layer SMD Layout (EasyEDA)' },
+        { label: 'Timekeeping', value: 'RTC DS3231 / PCF85063' },
+        { label: 'PCB & Assembly', value: 'Custom PCB Layout (EasyEDA) & SMD' },
       ],
-      techStack: ['Embedded C++', 'EasyEDA PCB', 'Omron D6F', 'ADP/AFM Series', 'SMD Assembly', 'CI/CD Firmware'],
-      impact: 'Diproduksi dalam skala batch komersial dan didistribusikan ke PT Bestari.',
+      techStack: ['Embedded C++', 'EasyEDA PCB', 'Omron D6F', 'ADP/AFM Series', 'SMD Prototyping', 'GitHub Actions'],
+      impact: 'Instrumen Digital Flow Recorder (DFR25-A0) terintegrasi penuh pada unit HVAS.',
     },
     {
       id: 'personal-air-pump',
@@ -203,94 +204,94 @@ export const portfolioData: PortfolioData = {
       codeName: 'CTRL-PUMP-PID',
       badge: 'Closed-Loop PID + Encrypted OTA',
       summary:
-        'Pompa sampel udara personal dengan kendali aliran closed-loop PID, ADC 16-bit, audio codec, dan pembaruan firmware nirkabel terenkripsi.',
+        'Sistem kendali aliran udara closed-loop berbasis PID, pembacaan ADC 16-bit (ADS1115), indikator peringatan audio (ES8311), dan Wi-Fi/BLE OTA terenkripsi.',
       description:
-        'Mengembangkan sistem kendali aliran udara closed-loop berbasis PID, akuisisi sinyal analog presisi tinggi menggunakan ADC 16-bit (ADS1115), sistem peringatan audio (ES8311), desain PCB pengisian daya kustom, serta pipeline pembaruan firmware nirkabel (Wi-Fi/BLE OTA) terenkripsi.',
+        'Mengembangkan sistem kendali aliran udara closed-loop berbasis algoritma PID, pembacaan sensor analog presisi tinggi menggunakan ADC 16-bit (ADS1115), sistem indikator peringatan audio (ES8311), desain PCB pengisian daya kustom, serta fitur pembaruan firmware nirkabel (Wi-Fi/BLE OTA) terenkripsi.',
       architectureHighlights: [
-        'Algoritma kendali aliran udara closed-loop berbasis PID untuk menstabilkan laju hisap terhadap perubahan beban filter.',
-        'Akuisisi sinyal analog berpresisi tinggi menggunakan ADC eksternal 16-bit (ADS1115) & pemantauan arus/daya (INA219/INA226).',
-        'Integrasi audio codec rendah daya (ES8311) untuk sistem peringatan suara dan diagnostik status instrumen.',
-        'Pipeline pembaruan firmware nirkabel (Wi-Fi/BLE Over-The-Air) terenkripsi yang terintegrasi dengan GitHub Actions CI/CD.',
+        'Algoritma kendali aliran udara closed-loop berbasis PID untuk menjaga kestabilan laju aliran hisap.',
+        'Pembacaan sensor analog presisi tinggi menggunakan ADC eksternal 16-bit (ADS1115) dan monitor daya (INA219/INA226).',
+        'Sistem indikator peringatan audio menggunakan codec ES8311 serta perancangan PCB pengisian daya kustom.',
+        'Fitur pembaruan firmware nirkabel (Wi-Fi/BLE Over-The-Air) terenkripsi dan automasi rilis kode melalui GitHub Actions.',
       ],
       hardwareSpecs: [
-        { label: 'Control Loop', value: 'Closed-Loop Discrete PID Controller' },
-        { label: 'Analog Front-End', value: '16-bit Delta-Sigma ADC (ADS1115)' },
-        { label: 'Audio & Power', value: 'ES8311 Audio Codec + Custom Charger PCB' },
-        { label: 'Security', value: 'Encrypted Wi-Fi / BLE OTA Pipeline' },
+        { label: 'Control Loop', value: 'Closed-Loop PID Algorithm' },
+        { label: 'Analog Front-End', value: '16-bit ADC (ADS1115)' },
+        { label: 'Audio & Power', value: 'ES8311 Audio + Custom Charger PCB' },
+        { label: 'Firmware Update', value: 'Encrypted Wi-Fi / BLE OTA' },
       ],
       techStack: ['PID Control', 'ADS1115 (16-bit ADC)', 'ES8311 Audio', 'Encrypted OTA', 'BLE / Wi-Fi', 'GitHub Actions'],
-      impact: 'Stabilitas laju aliran tinggi dengan kemudahan pembaruan firmware jarak jauh yang aman.',
+      impact: 'Kendali aliran presisi tinggi dengan dukungan pembaruan firmware nirkabel terenkripsi.',
     },
     {
       id: 'hybrid-bo-drl-mppt',
       title: 'Hybrid Bayesian Optimization & Deep Reinforcement Learning MPPT',
       codeName: 'RE-PV-MPPT26',
-      badge: 'Riset Energi Terbarukan & JNTE',
+      badge: 'Emitor: Jurnal Teknik Elektro (Juli 2026)',
       summary:
-        'Algoritma optimasi cerdas pelacakan titik daya maksimum (MPPT) pada sistem fotovoltaik (PV) di bawah kondisi lingkungan dinamis.',
+        'Optimasi cerdas pelacakan titik daya maksimum (MPPT) pada sistem fotovoltaik (PV) di bawah kondisi lingkungan dinamis.',
       description:
-        'Riset Tesis Magister (S2) Teknik Elektro Spesialisasi Energi Terbarukan Universitas Telkom dan publikasi utama pada Jurnal Nasional Teknik Elektro (JNTE) Universitas Andalas mengenai penggabungan Bayesian Optimization (BO) dan Deep Reinforcement Learning (DRL) untuk meningkatkan efisiensi konversi daya sistem fotovoltaik (PV).',
+        'Riset Tesis Magister (S2) Teknik Elektro Spesialisasi Energi Terbarukan Universitas Telkom dan publikasi jurnal ilmiah pada Emitor: Jurnal Teknik Elektro — Vol. 26, No. 2 (Juli 2026) mengenai penggabungan Bayesian Optimization (BO) dan Deep Reinforcement Learning (DRL) untuk meningkatkan kinerja MPPT pada sistem PV.',
       architectureHighlights: [
-        'Kombinasi eksplorasi probabilistik Bayesian Optimization dengan adaptabilitas kebijakan Deep Reinforcement Learning (DRL).',
-        'Konvergensi cepat menuju Global Maximum Power Point (GMPP) pada kondisi bayangan parsial (partial shading) dan perubahan iradiasi dinamis.',
-        'Integrasi pemodelan dan simulasi sistem energi surya menggunakan PVSyst dengan pipeline Machine Learning dari data processing hingga deployment.',
-        'Diterbitkan sebagai penulis utama pada Riset Energi Terbarukan & Sistem Fotovoltaik (JNTE Universitas Andalas).',
+        'Kombinasi Bayesian Optimization (BO) dan Deep Reinforcement Learning (DRL) untuk pelacakan titik daya maksimum (MPPT) sistem fotovoltaik.',
+        'Tanggap cepat terhadap perubahan iradiasi dinamis dan kondisi bayangan parsial (partial shading).',
+        'Integrasi simulasi sistem energi menggunakan PVSyst serta pipeline Machine Learning dari data processing hingga deployment.',
+        'Dipublikasikan pada Emitor: Jurnal Teknik Elektro — Vol. 26, No. 2 (Juli 2026).',
       ],
       hardwareSpecs: [
-        { label: 'Specialization', value: 'Renewable Energy & Photovoltaic Systems' },
+        { label: 'Specialization', value: 'Energi Terbarukan (Renewable Energy)' },
         { label: 'Algorithm', value: 'Hybrid Bayesian Optimization + DRL' },
-        { label: 'Simulation & Power', value: 'PVSyst + Dynamic MPPT Control' },
-        { label: 'Publication', value: 'JNTE Universitas Andalas (First Author)' },
+        { label: 'Simulation & Power', value: 'PVSyst & Dynamic MPPT PV Control' },
+        { label: 'Journal Venue', value: 'Emitor: Jurnal Teknik Elektro Vol. 26 No. 2' },
       ],
       techStack: ['Renewable Energy', 'MPPT PV', 'Bayesian Optimization', 'Deep Reinforcement Learning', 'PVSyst'],
-      impact: 'Tesis Magister Energi Terbarukan (IPK 3.60) & Penulis Utama JNTE Universitas Andalas.',
+      impact: 'Tesis Magister Energi Terbarukan (IPK 3.60) & Publikasi Emitor Vol. 26 No. 2 (Juli 2026).',
     },
   ],
   experiences: [
     {
       id: 'exp-artium',
       company: 'PT Artium Multikarya Indonesia',
-      role: 'Embedded Systems & Electronics R&D Staff / Lead',
+      role: 'Research & Development (R&D) Staff — Embedded Systems & Electronics',
       period: '2024 – Sekarang (2 Tahun)',
       type: 'fulltime',
       highlights: [
         {
           title: 'Pengembangan Digital Flow Recorder (DFR25-A0) & HVAS',
           description:
-            'Memimpin perancangan perangkat keras, desain PCB kustom, dan firmware untuk unit High Volume Air Sampler (HVAS) komersial, serta mengawal proses perakitan dan produksi batch komersial untuk distribusi ke mitra industri (PT Bestari).',
-          tags: ['HVAS', 'DFR25-A0', 'Custom PCB', 'Batch Production'],
+            'Merancang perangkat keras elektronika, membuat desain skematik dan tata letak PCB kustom, serta memprogram firmware untuk instrumen Digital Flow Recorder pada unit High Volume Air Sampler (HVAS).',
+          tags: ['DFR25-A0', 'HVAS', 'Custom PCB (EasyEDA)', 'Embedded Firmware'],
         },
         {
-          title: 'Air Quality Monitoring System (AQMS) & Sertifikasi Regulasi',
+          title: 'Pengembangan Air Quality Monitoring System (AQMS)',
           description:
-            'Merancang arsitektur perangkat keras dan jaringan edge computing pada sistem pemantauan kualitas udara (termasuk unit AirScanner Pro dan Next-Gen Portable AQMS dengan pelacakan GPS, manajemen baterai MAX17048, serta telemetri MQTT) yang berhasil meraih sertifikasi konektivitas resmi dari Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
-          tags: ['AQMS', 'Sertifikasi KLH', 'Edge Computing', 'MQTT', 'MAX17048', 'GPS'],
+            'Merancang sistem elektronika, integrasi modul multi-gas, pelacakan lokasi GPS, manajemen daya baterai (MAX17048), serta komunikasi telemetri MQTT pada perangkat pemantauan kualitas udara (termasuk unit AirScanner Pro dan Portable AQMS) yang telah lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
+          tags: ['AQMS', 'Sertifikasi KLH', 'Multi-Gas', 'MQTT', 'MAX17048', 'GPS'],
         },
         {
           title: 'Rekayasa Instrumen Personal Air Pump',
           description:
-            'Mengembangkan sistem kendali aliran udara closed-loop berbasis PID, akuisisi sinyal analog presisi tinggi menggunakan ADC 16-bit (ADS1115), sistem peringatan audio (ES8311), desain PCB pengisian daya kustom, serta pipeline pembaruan firmware nirkabel (Wi-Fi/BLE OTA) terenkripsi.',
+            'Mengembangkan sistem kendali aliran udara closed-loop berbasis algoritma PID, pembacaan sensor analog presisi tinggi menggunakan ADC 16-bit (ADS1115), sistem indikator peringatan audio (ES8311), desain PCB pengisian daya kustom, serta fitur pembaruan firmware nirkabel (Wi-Fi/BLE OTA) terenkripsi.',
           tags: ['PID Control', 'ADS1115 16-bit', 'ES8311 Audio', 'Encrypted OTA'],
         },
         {
           title: 'Integrasi Sensor & Antarmuka Grafis (GUI)',
           description:
-            'Menstandarisasi arsitektur perangkat keras menggunakan mikrokontroler ESP32-S3 dengan PSRAM untuk eksekusi antarmuka grafis LVGL v8, mengintegrasikan sensor partikulat optik laser (PM1, PM2.5, PM10, TSP), sensor aliran tekanan diferensial (Omron D6F, seri ADP/AFM), monitor daya (INA219/INA226), PMIC (AXP2101), dan sensor lingkungan (BME280/AHT25) pada Portable Weather Station (AWS).',
+            'Mengembangkan firmware pada mikrokontroler ESP32-S3 (PSRAM) menggunakan antarmuka grafis LVGL v8, serta mengintegrasikan sensor partikulat optik laser (PM1, PM2.5, PM10, TSP), sensor aliran tekanan diferensial (Omron D6F, seri ADP/AFM), IC monitor daya (INA219/INA226), PMIC (AXP2101), dan sensor lingkungan (BME280/AHT25) untuk perangkat Portable Weather Station (AWS).',
           tags: ['ESP32-S3 PSRAM', 'LVGL v8', 'Omron D6F', 'INA219/INA226', 'AXP2101', 'BME280/AHT25'],
         },
         {
-          title: 'Manajemen Siklus R&D & Kolaborasi Lintas Divisi',
+          title: 'Pengujian & Kolaborasi Tim R&D',
           description:
-            'Mengelola alur kerja tim R&D menggunakan metode Scrum (Miro), mengautomasi rilis firmware melalui CI/CD (GitHub Actions), serta berkoordinasi langsung dengan tim desain mekanikal CAD/CNC, perakitan produksi, dan backend/cloud server hingga pameran produk industri (Lab Indonesia – ICE BSD).',
-          tags: ['Agile/Scrum (Miro)', 'GitHub Actions CI/CD', 'CAD/CNC', 'Lab Indonesia ICE BSD'],
+            'Melakukan perakitan prototipe komponen SMD, debugging perangkat keras dan firmware, automasi rilis kode melalui GitHub Actions, serta berkolaborasi dengan tim mekanikal (CAD/3D Printing), tim perakitan, dan tim software/server dalam siklus pengembangan produk.',
+          tags: ['SMD Prototyping', 'Hardware/Firmware Debugging', 'GitHub Actions CI/CD', 'CAD/3D Printing'],
         },
       ],
       activityPhotos: [
         {
           id: 'photo-artium-1',
           slotCode: 'DOC_ARTIUM // 01',
-          title: 'Perakitan & Produksi Batch HVAS / DFR25-A0',
-          caption: 'Dokumentasi perancangan PCB kustom, perakitan SMD, dan kalibrasi unit komersial HVAS untuk mitra industri (PT Bestari).',
+          title: 'Perancangan PCB & Perakitan Prototipe HVAS / DFR25-A0',
+          caption: 'Dokumentasi perancangan PCB kustom, perakitan komponen SMD, dan pengujian instrumen Digital Flow Recorder (DFR25-A0) pada unit HVAS.',
           suggestedPath: '/images/dokumentasi/artium-hvas-dfr25.jpg',
           imageUrl: '',
         },
@@ -298,16 +299,16 @@ export const portfolioData: PortfolioData = {
           id: 'photo-artium-2',
           slotCode: 'DOC_ARTIUM // 02',
           title: 'Pengujian & Sertifikasi Konektivitas AQMS KLH',
-          caption: 'Dokumentasi integrasi unit AirScanner Pro & Next-Gen Portable AQMS saat uji konektivitas resmi Kementerian Lingkungan Hidup (Agustus 2025).',
+          caption: 'Dokumentasi integrasi unit AirScanner Pro & Portable AQMS yang lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup (Agustus 2025).',
           suggestedPath: '/images/dokumentasi/artium-aqms-klh.jpg',
           imageUrl: '',
         },
         {
           id: 'photo-artium-3',
           slotCode: 'DOC_ARTIUM // 03',
-          title: 'Pameran Industri Lab Indonesia – ICE BSD & GUI LVGL',
-          caption: 'Dokumentasi demonstrasi instrumen Personal Air Pump, Portable Weather Station (AWS), dan pameran produk di Lab Indonesia ICE BSD.',
-          suggestedPath: '/images/dokumentasi/artium-lab-indonesia.jpg',
+          title: 'Pengujian Personal Air Pump & Portable Weather Station (AWS)',
+          caption: 'Dokumentasi pengujian sistem kendali aliran PID Personal Air Pump, antarmuka grafis LVGL v8 pada ESP32-S3, serta perangkat AWS.',
+          suggestedPath: '/images/dokumentasi/artium-pump-aws.jpg',
           imageUrl: '',
         },
       ],
@@ -339,7 +340,7 @@ export const portfolioData: PortfolioData = {
           id: 'photo-pln-2',
           slotCode: 'DOC_PLN // 02',
           title: 'Observasi & Pemeliharaan Gardu Induk',
-          caption: 'Dokumentasi observasi teknis terhadap sistem proteksi, transformator daya, dan pemeliharaan gardu induk tegangan tinggi.',
+          caption: 'Dokumentasi observasi lapangan terhadap penyeimbangan dan pemeliharaan gardu induk.',
           suggestedPath: '/images/dokumentasi/pln-gardu-induk.jpg',
           imageUrl: '',
         },
@@ -364,7 +365,7 @@ export const portfolioData: PortfolioData = {
           id: 'photo-wirausaha-1',
           slotCode: 'DOC_CREATIVE // 01',
           title: 'Portofolio Desain Brosur & Aset Visual Ekspor',
-          caption: 'Showcase hasil perancangan tata letak brosur komersial dan identitas visual merek untuk produk berorientasi ekspor.',
+          caption: 'Showcase hasil perancangan tata letak brosur komersial dan identitas visual merek untuk produk ekspor.',
           suggestedPath: '/images/dokumentasi/wirausaha-aset-ekspor.jpg',
           imageUrl: '',
         },
@@ -372,7 +373,7 @@ export const portfolioData: PortfolioData = {
           id: 'photo-wirausaha-2',
           slotCode: 'DOC_CREATIVE // 02',
           title: 'Penyuntingan Foto Produk Komersial',
-          caption: 'Dokumentasi hasil retouching dan komposisi visual produk digital menggunakan Adobe Photoshop untuk klien platform digital.',
+          caption: 'Dokumentasi hasil penyuntingan foto profesional sesuai permintaan pelanggan di berbagai platform digital.',
           suggestedPath: '/images/dokumentasi/wirausaha-photo-editing.jpg',
           imageUrl: '',
         },
@@ -396,6 +397,7 @@ export const portfolioData: PortfolioData = {
       id: 'edu-s1',
       institution: 'Universitas Telkom',
       degree: 'S1 Teknik Elektro (Sarjana Teknik)',
+      specialization: 'Spesialisasi: Sistem Tertanam (Embedded Systems)',
       gpa: '3.49 / 4.00',
       period: 'Agustus 2020 – Agustus 2024',
       researchType: 'Tugas Akhir',
@@ -412,22 +414,23 @@ export const portfolioData: PortfolioData = {
   ],
   publications: [
     {
-      id: 'pub-jnte',
-      venue: 'Riset Energi Terbarukan & Sistem Fotovoltaik (JNTE Universitas Andalas)',
-      role: 'Penulis Utama',
+      id: 'pub-emitor',
+      venue: 'Emitor: Jurnal Teknik Elektro — Vol. 26, No. 2',
+      role: 'Publikasi Jurnal Ilmiah',
       title:
         'Hybrid Bayesian Optimization and Deep Reinforcement Learning for Enhanced MPPT in PV Systems Under Dynamic Conditions',
-      date: '2026',
+      date: 'Juli 2026',
       tags: ['Renewable Energy', 'Bayesian Optimization', 'Deep Reinforcement Learning', 'MPPT PV Systems'],
     },
     {
-      id: 'pub-edge-aqms',
-      venue: 'Riset Edge Computing AQMS',
-      role: 'Penulis Makalah',
+      id: 'pub-serambi',
+      venue: 'Jurnal Serambi Engineering — Vol. 9, No. 4',
+      role: 'Publikasi Jurnal Ilmiah',
       title:
-        'Arsitektur Jaringan pada Antarmuka Grafis pada Perangkat Edge Computing untuk Air Quality Monitoring System',
-      date: 'Juni 2026',
-      tags: ['Edge Computing', 'AQMS', 'Network Architecture', 'Graphical User Interface'],
+        'Implementasi Sistem Gerbang Otomatis dengan Perpaduan Teknologi Pengenalan Pelat Nomor Kendaraan dan Pengenalan Wajah',
+      date: 'Oktober 2024',
+      note: 'Mencapai akurasi uji pengenalan sistem sebesar 96,67% atau 29 dari 30 data uji berhasil dikenali.',
+      tags: ['Computer Vision', 'Pengenalan Pelat Nomor', 'Pengenalan Wajah', 'Embedded Systems'],
     },
   ],
   organizations: [
@@ -507,10 +510,10 @@ export const portfolioData: PortfolioData = {
       id: 'skill-hardware',
       category: 'Hardware, PCB & Sensor Integration',
       code: 'MOD_03 // HW_PCB',
-      description: 'Desain skematik & PCB multi-layer, akuisisi sinyal analog presisi, dan integrasi sensor industri.',
+      description: 'Desain skematik & PCB kustom, perakitan prototipe SMD, akuisisi analog presisi, dan sensor industri.',
       skills: [
         'Desain Skematik & Layout PCB (EasyEDA)',
-        'Perakitan & Debugging SMD',
+        'Perakitan & Debugging Prototipe SMD',
         'ADC Presisi (ADS1115)',
         'Sensor Partikulat Laser & Aliran Udara (Omron D6F, ADP/AFM Series)',
         'Sensor Lingkungan (BME280, AHT25)',
@@ -521,11 +524,12 @@ export const portfolioData: PortfolioData = {
       id: 'skill-control',
       category: 'Sistem Kendali, Otomasi & AI',
       code: 'MOD_04 // CTRL_AI',
-      description: 'Algoritma kendali sistem dinamis, optimasi cerdas berbasis AI, dan otomasi industri.',
+      description: 'Algoritma kendali sistem dinamis, Computer Vision, optimasi cerdas berbasis AI, dan otomasi PLC.',
       skills: [
         'PID Control',
         'Model Predictive Control (MPC / Explicit MPC)',
         'Machine Learning (Data Processing hingga Deployment)',
+        'Computer Vision (Pengenalan Wajah & Pelat Nomor)',
         'Bayesian Optimization',
         'Deep Reinforcement Learning (DRL)',
         'PLC (CX-Programmer, CX-Designer)',
@@ -549,13 +553,12 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: 'skill-management',
-      category: 'Non-Teknis & Manajemen',
-      code: 'MOD_06 // RND_MGT',
-      description: 'Kepemimpinan siklus hidup produk R&D dan kolaborasi teknis lintas disiplin.',
+      category: 'Non-Teknis',
+      code: 'MOD_06 // SOFT_SKILLS',
+      description: 'Kepemimpinan teknis, kolaborasi tim lintas disiplin Agile/Scrum, dan pemecahan masalah.',
       skills: [
-        'Kepemimpinan Tim R&D',
-        'Manajemen Proyek Agile/Scrum (Miro)',
-        'Kerjasama Tim Lintas Disiplin',
+        'Kepemimpinan',
+        'Kerjasama Tim Lintas Disiplin (Agile/Scrum)',
         'Komitmen & Penyelesaian Masalah Teknis',
       ],
     },

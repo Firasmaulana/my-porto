@@ -27,7 +27,6 @@ export const ThemeToggle: React.FC = () => {
   useEffect(() => {
     const mql = window.matchMedia('(prefers-color-scheme: dark)');
     const handleMediaChange = (e: MediaQueryListEvent) => {
-      // Per dark-mode-toggle guide: DO NOT remove stored value when system changes to match it!
       setSystemTheme(e.matches ? 'dark' : 'light');
     };
     mql.addEventListener('change', handleMediaChange);
@@ -57,9 +56,7 @@ export const ThemeToggle: React.FC = () => {
 
     const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
 
-    // Check divergence ONLY at storage time
     if (target === currentSys) {
-      // Target matches current system preference -> remove stored value so it follows system again
       try {
         localStorage.removeItem('color-scheme');
       } catch {
@@ -68,7 +65,6 @@ export const ThemeToggle: React.FC = () => {
       setStored(null);
       if (meta) meta.content = 'light dark';
     } else {
-      // Target differs from current system preference -> store literally
       try {
         localStorage.setItem('color-scheme', target);
       } catch {
@@ -83,22 +79,21 @@ export const ThemeToggle: React.FC = () => {
     <button
       type="button"
       onClick={handleToggle}
-      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border theme-surface hover:opacity-90 transition-opacity text-xs font-mono"
+      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border theme-surface hover:opacity-80 transition-opacity text-xs font-medium"
     >
       {resolvedTheme === 'dark' ? (
         <>
-          <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" />
-          <span>Mode Terang</span>
+          <Sun className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Terang</span>
           <span className="visually-hidden"> (Saat ini tema gelap{stored ? ', disematkan' : ', mengikuti sistem'})</span>
         </>
       ) : (
         <>
-          <Moon className="w-4 h-4 text-sky-600" aria-hidden="true" />
-          <span>Mode Gelap</span>
+          <Moon className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Gelap</span>
           <span className="visually-hidden"> (Saat ini tema terang{stored ? ', disematkan' : ', mengikuti sistem'})</span>
         </>
       )}
     </button>
   );
 };
-

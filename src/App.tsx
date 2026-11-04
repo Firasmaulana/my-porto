@@ -1,41 +1,103 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
-  Cpu,
   Mail,
   Phone,
   MapPin,
   Linkedin,
-  Award,
-  CheckCircle2,
   Printer,
   Copy,
   Check,
-  Terminal,
-  Activity,
+  ExternalLink,
+  X,
+  ArrowUpRight,
+  Cpu,
+  Zap,
+  ShieldCheck,
+  Sliders,
   Briefcase,
   GraduationCap,
   BookOpen,
   Layers,
-  ExternalLink,
-  X,
-  Sliders,
-  Radio,
-  ShieldCheck,
+  Award,
   Wrench,
-  Zap,
+  Sparkles,
 } from 'lucide-react';
 import { portfolioData, ProjectDetail } from './data/portfolio';
 import { ThemeToggle } from './components/ThemeToggle';
 import { ActivityPhotoGallery } from './components/ActivityPhotoGallery';
 
+type DomainKey = 'embedded' | 'renewable' | 'control';
+
+interface DomainHighlight {
+  key: DomainKey;
+  label: string;
+  badge: string;
+  headline: string;
+  summary: string;
+  metrics: { label: string; value: string }[];
+  coreTech: string[];
+}
+
+const domainHighlights: Record<DomainKey, DomainHighlight> = {
+  embedded: {
+    key: 'embedded',
+    label: 'Embedded & IoT R&D',
+    badge: 'Tersertifikasi KLH RI (Agustus 2025)',
+    headline: 'Arsitektur ESP32-S3, FreeRTOS & Instrumen Kualitas Udara Presisi Tinggi',
+    summary:
+      'Merancang, mengembangkan, dan menguji perangkat keras elektronika (PCB EasyEDA) serta firmware C++17 & LVGL v8 GUI untuk instrumen HVAS (DFR25-A0), AirScanner Pro, dan Portable AQMS.',
+    metrics: [
+      { label: 'Mikrokontroler Utama', value: 'ESP32-S3 (PSRAM)' },
+      { label: 'Regulasi & Uji', value: 'Lulus Konektivitas KLH RI' },
+      { label: 'Akuisisi Analog', value: 'ADC 16-bit (ADS1115)' },
+      { label: 'Rilis Firmware', value: 'Encrypted Wi-Fi/BLE OTA' },
+    ],
+    coreTech: ['ESP32-S3', 'C++17', 'FreeRTOS', 'LVGL v8', 'EasyEDA PCB', 'MQTT', 'Omron D6F'],
+  },
+  renewable: {
+    key: 'renewable',
+    label: 'Energi Terbarukan (PV)',
+    badge: 'Spesialisasi Magister (S2) & Emitor Vol. 26 No. 2',
+    headline: 'Optimasi Cerdas MPPT Sistem Fotovoltaik & Simulasi Sistem Energi Surya',
+    summary:
+      'Menggabungkan eksplorasi Bayesian Optimization (BO) dan Deep Reinforcement Learning (DRL) untuk pelacakan titik daya maksimum (MPPT) sistem PV pada kondisi bayangan parsial dan iradiasi dinamis.',
+    metrics: [
+      { label: 'Spesialisasi S2', value: 'Energi Terbarukan (IPK 3.60)' },
+      { label: 'Algoritma MPPT', value: 'Hybrid BO + Deep RL' },
+      { label: 'Simulasi & Desain', value: 'PVSyst & Arus Kuat/Lemah' },
+      { label: 'Monitoring Daya', value: 'INA219 / INA226 & MAX17048' },
+    ],
+    coreTech: ['MPPT Fotovoltaik', 'PVSyst', 'Bayesian Optimization', 'Deep RL', 'INA226', 'AXP2101'],
+  },
+  control: {
+    key: 'control',
+    label: 'Sistem Kendali & AI',
+    badge: 'Jurnal Serambi Engineering (Akurasi 96,67%)',
+    headline: 'Kendali Aliran Closed-Loop PID, Model Predictive Control & Computer Vision',
+    summary:
+      'Penerapan kendali sistem dinamis (PID & Explicit MPC) pada instrumen pompa udara presisi, pemrograman otomasi PLC industri, serta implementasi Computer Vision (pengenalan wajah & pelat nomor).',
+    metrics: [
+      { label: 'Kendali Aliran', value: 'Closed-Loop PID Algorithm' },
+      { label: 'Kendali Lanjut', value: 'MPC / Explicit MPC' },
+      { label: 'Otomasi Industri', value: 'PLC (CX-Programmer)' },
+      { label: 'Akurasi Visi Komputer', value: '96,67% (29/30 Data Uji)' },
+    ],
+    coreTech: ['PID Control', 'Explicit MPC', 'Computer Vision', 'Machine Learning', 'PLC Omron', 'SOLIDWORKS'],
+  },
+};
+
 export const App: React.FC = () => {
+  const [activeDomain, setActiveDomain] = useState<DomainKey>('embedded');
+  const [activeExpId, setActiveExpId] = useState<string>('ALL');
   const [selectedProject, setSelectedProject] = useState<ProjectDetail | null>(null);
   const [selectedSkillCategory, setSelectedSkillCategory] = useState<string>('ALL');
   const [skillQuery, setSkillQuery] = useState<string>('');
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>('');
 
-  const dialogRef = React.useRef<HTMLDialogElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const domainScopeRef = useRef<HTMLDivElement>(null);
+  const skillsScopeRef = useRef<HTMLDivElement>(null);
 
   // Scroll progress JS fallback for browsers that do not support CSS animation-timeline: scroll()
   React.useEffect(() => {
@@ -55,6 +117,43 @@ export const App: React.FC = () => {
       }
     }
   }, []);
+
+  // Helper to run element-scoped view transitions when supported (scoped-component-transitions guide)
+  const runScopedTransition = (scopeEl: HTMLElement | null, updateFn: () => void) => {
+    if (
+      scopeEl &&
+      'startViewTransition' in Element.prototype &&
+      typeof (scopeEl as unknown as { startViewTransition?: (cb: () => void) => { ready: Promise<void> } })
+        .startViewTransition === 'function'
+    ) {
+      const transition = (
+        scopeEl as unknown as { startViewTransition: (cb: () => void) => { ready: Promise<void> } }
+      ).startViewTransition(() => {
+        updateFn();
+      });
+      transition.ready.catch(() => {});
+    } else {
+      updateFn();
+    }
+  };
+
+  const handleDomainSelect = (key: DomainKey) => {
+    runScopedTransition(domainScopeRef.current, () => {
+      setActiveDomain(key);
+    });
+  };
+
+  const handleSkillCategorySelect = (catId: string) => {
+    runScopedTransition(skillsScopeRef.current, () => {
+      setSelectedSkillCategory(catId);
+    });
+  };
+
+  const handleSpotlightMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+  };
 
   const openProjectModal = (project: ProjectDetail) => {
     setSelectedProject(project);
@@ -84,6 +183,10 @@ export const App: React.FC = () => {
     }
   };
 
+  const visibleExperiences = portfolioData.experiences.filter(
+    (exp) => activeExpId === 'ALL' || exp.id === activeExpId
+  );
+
   const filteredSkillCategories = portfolioData.skillCategories
     .filter((cat) => selectedSkillCategory === 'ALL' || cat.id === selectedSkillCategory)
     .map((cat) => ({
@@ -94,12 +197,14 @@ export const App: React.FC = () => {
     }))
     .filter((cat) => cat.skills.length > 0);
 
+  const currentDomain = domainHighlights[activeDomain];
+
   return (
-    <div className="min-h-screen pcb-grid-bg selection:bg-sky-500/20">
-      {/* Decorative Scroll Progress Bar (scroll-progress-indicator guide) */}
+    <div className="min-h-screen ambient-hero-bg selection:bg-sky-500/20">
+      {/* Decorative Scroll Progress Bar */}
       <div id="scroll-progress" aria-hidden="true" />
 
-      {/* Centralized Polite Live Region for Clipboard & Filter Status */}
+      {/* Centralized Polite Live Region */}
       <div className="visually-hidden" aria-live="polite" aria-atomic="true">
         {liveAnnouncement}
       </div>
@@ -109,22 +214,23 @@ export const App: React.FC = () => {
         Lewati ke konten utama
       </a>
 
-      {/* Sticky Top Navigation Header */}
+      {/* Sticky Glassmorphism Navigation Header */}
       <header className="sticky top-0 z-40 backdrop-blur-md border-b theme-surface/85">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg flex items-center justify-center border theme-elevated">
-              <Cpu className="w-5 h-5" style={{ color: 'var(--brand-primary)' }} aria-hidden="true" />
+          <a
+            href="#profil"
+            className="flex items-center gap-2.5 group focus-visible:outline-none"
+          >
+            <div
+              className="w-8 h-8 rounded-lg flex items-center justify-center border theme-elevated transition-transform group-hover:scale-105"
+              style={{ borderColor: 'color-mix(in oklab, var(--brand-primary) 40%, transparent)' }}
+            >
+              <Cpu className="w-4 h-4" style={{ color: 'var(--brand-primary)' }} aria-hidden="true" />
             </div>
-            <div>
-              <span className="font-mono text-xs tracking-wider uppercase block" style={{ color: 'var(--brand-primary)' }}>
-                SYS_ID // FML-RND
-              </span>
-              <span className="font-bold text-sm tracking-tight hidden sm:inline">
-                Firas Maulana Lasidi, S.T., M.T.
-              </span>
-            </div>
-          </div>
+            <span className="font-bold text-sm tracking-tight">
+              Firas Maulana Lasidi, S.T., M.T.
+            </span>
+          </a>
 
           <nav aria-label="Utama" className="hidden md:block">
             <ul className="flex items-center gap-6 text-sm font-medium theme-text-secondary">
@@ -134,13 +240,13 @@ export const App: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="#proyek" className="hover:underline py-1">
-                  R&amp;D Produk
+                <a href="#pengalaman" className="hover:underline py-1">
+                  Pengalaman &amp; Foto
                 </a>
               </li>
               <li>
-                <a href="#pengalaman" className="hover:underline py-1">
-                  Pengalaman &amp; Foto
+                <a href="#proyek" className="hover:underline py-1">
+                  Produk R&amp;D
                 </a>
               </li>
               <li>
@@ -166,7 +272,7 @@ export const App: React.FC = () => {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-mono theme-elevated hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-medium theme-surface hover:opacity-85 transition-opacity"
             >
               <Printer className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Cetak CV</span>
@@ -176,28 +282,26 @@ export const App: React.FC = () => {
       </header>
 
       {/* Main Content Landmark */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
         {/* =================================================================
-            HERO & EXECUTIVE PROFILE SECTION (Above the fold)
+            HERO & INTERACTIVE DOMAIN EXPLORER SECTION
            ================================================================= */}
         <section id="profil" className="space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Column: Primary Identity & Bio */}
-            <div className="lg:col-span-8 space-y-6">
-              <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full border theme-elevated text-xs font-mono">
+            {/* Left Column: Executive Introduction */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border theme-surface text-xs font-medium shadow-sm">
                 <span
-                  className="w-2 h-2 rounded-full animate-pulse"
+                  className="w-2 h-2 rounded-full"
                   style={{ backgroundColor: 'var(--brand-emerald)' }}
                   aria-hidden="true"
                 />
-                <span>STATUS: ACTIVE R&amp;D LEAD</span>
-                <span className="opacity-40">|</span>
-                <span style={{ color: 'var(--brand-primary)' }}>
-                  ESP32-S3 • FreeRTOS • C++17 • Renewable Energy (MPPT PV)
-                </span>
+                <span>Embedded Systems &amp; IoT R&amp;D</span>
+                <span className="opacity-30">•</span>
+                <span style={{ color: 'var(--brand-primary)' }}>Spesialisasi Energi Terbarukan</span>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 <h1
                   id="main-heading"
                   tabIndex={-1}
@@ -205,40 +309,35 @@ export const App: React.FC = () => {
                 >
                   {portfolioData.name}
                 </h1>
-                <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-base sm:text-xl font-semibold" style={{ color: 'var(--brand-primary)' }}>
-                  <span>{portfolioData.titles[0]}</span>
-                  <span className="opacity-50 hidden sm:inline">•</span>
-                  <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--brand-emerald)' }}>
-                    <Zap className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    {portfolioData.titles[1]}
-                  </span>
-                </div>
+                <p className="text-base sm:text-lg font-medium" style={{ color: 'var(--brand-primary)' }}>
+                  {portfolioData.titles[0]} &nbsp;·&nbsp; {portfolioData.titles[1]}
+                </p>
               </div>
 
-              <p className="text-base sm:text-lg leading-relaxed theme-text-secondary">
+              <p className="text-sm sm:text-base leading-relaxed theme-text-secondary prose-measure">
                 {portfolioData.summary}
               </p>
 
-              {/* Contact & Quick Actions Bar */}
-              <div className="pt-2 flex flex-wrap gap-3">
+              {/* Interactive Contact Bar */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
                   href={`mailto:${portfolioData.contact.email}`}
-                  className="interactive-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm text-white shadow-sm transition-transform active:scale-95"
+                  className="interactive-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium text-xs sm:text-sm text-white shadow-sm transition-transform active:scale-95"
                   style={{ backgroundColor: 'var(--brand-primary-light)' }}
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
-                  <span>Hubungi via Email</span>
+                  <span>Kirim Email</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={() => handleCopy(portfolioData.contact.email, 'Email')}
-                  className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border text-sm font-mono theme-surface hover:opacity-90"
+                  className="inline-flex items-center gap-2 px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-medium theme-surface hover:opacity-85 transition-opacity"
                 >
                   {copiedField === 'Email' ? (
                     <Check className="w-4 h-4 text-emerald-500" aria-hidden="true" />
                   ) : (
-                    <Copy className="w-4 h-4" aria-hidden="true" />
+                    <Copy className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
                   )}
                   <span>{copiedField === 'Email' ? 'Email Tersalin!' : portfolioData.contact.email}</span>
                 </button>
@@ -246,108 +345,130 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleCopy(portfolioData.contact.phone, 'Nomor Telepon')}
-                  className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border text-sm font-mono theme-surface hover:opacity-90"
+                  className="inline-flex items-center gap-2 px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-medium theme-surface hover:opacity-85 transition-opacity"
                 >
                   {copiedField === 'Nomor Telepon' ? (
                     <Check className="w-4 h-4 text-emerald-500" aria-hidden="true" />
                   ) : (
-                    <Phone className="w-4 h-4" aria-hidden="true" />
+                    <Phone className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
                   )}
-                  <span>{copiedField === 'Nomor Telepon' ? 'Nomor Tersalin!' : portfolioData.contact.phone}</span>
+                  <span>{copiedField === 'Nomor Telepon' ? 'Tersalin!' : portfolioData.contact.phone}</span>
                 </button>
 
                 <a
                   href={portfolioData.contact.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="interactive-pill inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border text-sm font-medium theme-surface hover:opacity-90"
+                  className="interactive-pill inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-medium theme-surface hover:opacity-85 transition-opacity"
                 >
                   <Linkedin className="w-4 h-4" style={{ color: 'var(--brand-primary)' }} aria-hidden="true" />
                   <span>LinkedIn</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
+                  <ExternalLink className="w-3 h-3 opacity-60" aria-hidden="true" />
                 </a>
               </div>
 
-              <div className="flex items-center gap-2 text-xs font-mono theme-text-secondary pt-1">
-                <MapPin className="w-4 h-4 shrink-0" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
-                <span>Domisili: {portfolioData.contact.location}</span>
+              <div className="flex items-center gap-2 text-xs theme-text-muted">
+                <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
+                <span>{portfolioData.contact.location}</span>
               </div>
             </div>
 
-            {/* Right Column: Hardware Telemetry Diagnostic Panel */}
+            {/* Right Column: Interactive Domain Competence Switcher */}
             <aside
-              aria-label="Ringkasan Spesifikasi Insinyur"
-              className="lg:col-span-4 rounded-2xl border p-5 sm:p-6 theme-surface shadow-lg space-y-5"
+              aria-label="Eksplorasi Fokus Keahlian"
+              onMouseMove={handleSpotlightMove}
+              className="lg:col-span-5 interactive-card rounded-2xl p-5 sm:p-6 shadow-md space-y-5"
             >
-              <div className="flex items-center justify-between border-b pb-3 theme-border">
-                <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4" style={{ color: 'var(--brand-primary)' }} aria-hidden="true" />
-                  <span className="font-mono text-xs font-bold tracking-wider uppercase">
-                    DIAGNOSTIC // SPEC_SHEET
-                  </span>
-                </div>
-                <span className="font-mono text-[11px] px-2 py-0.5 rounded theme-elevated">
-                  REV 2026.10
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--brand-primary)' }}>
+                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Eksplorasi Fokus Kompetensi</span>
                 </span>
+                <span className="text-[11px] theme-text-muted">Pilih tab</span>
               </div>
 
-              <dl className="space-y-3 text-xs font-mono">
-                <div className="flex justify-between py-1.5 border-b theme-border">
-                  <dt className="theme-text-secondary">SPECIALIZATION</dt>
-                  <dd className="font-semibold text-right" style={{ color: 'var(--brand-emerald)' }}>
-                    Energi Terbarukan (PV)
-                  </dd>
-                </div>
-                <div className="flex justify-between py-1.5 border-b theme-border">
-                  <dt className="theme-text-secondary">PRIMARY MCU</dt>
-                  <dd className="font-semibold text-right">ESP32-S3 (Octal PSRAM)</dd>
-                </div>
-                <div className="flex justify-between py-1.5 border-b theme-border">
-                  <dt className="theme-text-secondary">FIRMWARE STACK</dt>
-                  <dd className="font-semibold text-right">C++17 • FreeRTOS • LVGL v8</dd>
-                </div>
-                <div className="flex justify-between py-1.5 border-b theme-border">
-                  <dt className="theme-text-secondary">CONTROL &amp; AI</dt>
-                  <dd className="font-semibold text-right">PID • Explicit MPC • BO-DRL</dd>
-                </div>
-                <div className="flex justify-between py-1.5 border-b theme-border">
-                  <dt className="theme-text-secondary">POWER &amp; SIM</dt>
-                  <dd className="font-semibold text-right">PVSyst • INA226 • MAX17048</dd>
-                </div>
-                <div className="flex justify-between py-1.5">
-                  <dt className="theme-text-secondary">CERTIFICATION</dt>
-                  <dd className="font-semibold text-right" style={{ color: 'var(--brand-primary)' }}>
-                    KLH RI Verified (Aug 2025)
-                  </dd>
-                </div>
-              </dl>
+              {/* Interactive Tab Buttons */}
+              <div
+                className="grid grid-cols-3 gap-1.5 p-1 rounded-xl theme-elevated border"
+                role="tablist"
+                aria-label="Pilih domain keahlian"
+              >
+                {(['embedded', 'renewable', 'control'] as DomainKey[]).map((key) => {
+                  const item = domainHighlights[key];
+                  const isActive = activeDomain === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => handleDomainSelect(key)}
+                      className={`px-2.5 py-2 rounded-lg text-xs font-semibold transition-all text-center truncate ${
+                        isActive ? 'theme-surface shadow-sm' : 'theme-text-secondary hover:opacity-85'
+                      }`}
+                      style={isActive ? { color: 'var(--brand-primary)' } : undefined}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
 
-              <div className="p-3 rounded-xl theme-elevated border text-xs space-y-1.5">
-                <div className="flex items-center gap-1.5 font-mono font-semibold" style={{ color: 'var(--brand-amber)' }}>
-                  <Activity className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>TESIS ENERGI TERBARUKAN (S2)</span>
+              {/* Scoped Transition Container for Active Domain Content */}
+              <div ref={domainScopeRef} role="tabpanel" className="tab-panel-enter space-y-4 relative z-10">
+                <div className="space-y-1.5">
+                  <span
+                    className="inline-block text-xs font-mono font-medium"
+                    style={{ color: 'var(--brand-emerald)' }}
+                  >
+                    {currentDomain.badge}
+                  </span>
+                  <h2 className="text-base sm:text-lg font-bold leading-snug">
+                    {currentDomain.headline}
+                  </h2>
+                  <p className="text-xs sm:text-sm theme-text-secondary leading-relaxed">
+                    {currentDomain.summary}
+                  </p>
                 </div>
-                <p className="theme-text-secondary leading-relaxed">
-                  Hybrid Bayesian Optimization &amp; Deep Reinforcement Learning untuk peningkatan MPPT sistem PV di bawah kondisi dinamis.
-                </p>
+
+                <dl className="grid grid-cols-2 gap-2.5">
+                  {currentDomain.metrics.map((m) => (
+                    <div key={m.label} className="p-2.5 rounded-xl border theme-elevated">
+                      <dt className="text-[11px] theme-text-muted">{m.label}</dt>
+                      <dd className="text-xs font-semibold mt-0.5">{m.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <ul className="flex flex-wrap gap-1.5 pt-1" role="list">
+                  {currentDomain.coreTech.map((t) => (
+                    <li
+                      key={t}
+                      className="text-[11px] font-mono px-2.5 py-0.5 rounded-md border theme-surface"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </aside>
           </div>
 
-          {/* Key Metric Cards */}
+          {/* Interactive Stat Metric Cards */}
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" role="list">
             {portfolioData.stats.map((stat) => (
               <li
                 key={stat.label}
-                className="p-5 rounded-xl border theme-surface flex flex-col justify-between gap-2"
+                onMouseMove={handleSpotlightMove}
+                className="interactive-card p-5 rounded-xl flex flex-col justify-between gap-1.5"
               >
                 <span
-                  className="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight"
+                  className="text-2xl sm:text-3xl font-extrabold tracking-tight relative z-10"
                   style={{ color: 'var(--brand-primary)' }}
                 >
                   {stat.value}
                 </span>
-                <div>
+                <div className="relative z-10">
                   <div className="font-semibold text-sm">{stat.label}</div>
                   <div className="text-xs theme-text-secondary mt-0.5">{stat.sublabel}</div>
                 </div>
@@ -357,21 +478,137 @@ export const App: React.FC = () => {
         </section>
 
         {/* =================================================================
+            PROFESSIONAL WORK EXPERIENCE SECTION (WITH FILTER & PHOTO GALLERY)
+           ================================================================= */}
+        <section id="pengalaman" className="deferred-section space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b pb-4 theme-border">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--brand-primary)' }}>
+                <Briefcase className="w-4 h-4" aria-hidden="true" />
+                <span>Rekam Jejak Karir &amp; Dokumentasi</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold mt-1">Pengalaman Kerja Profesional</h2>
+            </div>
+
+            {/* Interactive Experience Switcher Pills */}
+            <div className="flex flex-wrap gap-1.5 no-print" role="group" aria-label="Filter perusahaan">
+              <button
+                type="button"
+                aria-pressed={activeExpId === 'ALL'}
+                onClick={() => setActiveExpId('ALL')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+                  activeExpId === 'ALL' ? 'text-white shadow-sm' : 'theme-surface theme-text-secondary'
+                }`}
+                style={
+                  activeExpId === 'ALL'
+                    ? { backgroundColor: 'var(--brand-primary-light)', borderColor: 'var(--brand-primary)' }
+                    : undefined
+                }
+              >
+                Semua ({portfolioData.experiences.length})
+              </button>
+              {portfolioData.experiences.map((exp) => {
+                const isSelected = activeExpId === exp.id;
+                return (
+                  <button
+                    key={exp.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setActiveExpId(exp.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+                      isSelected ? 'text-white shadow-sm' : 'theme-surface theme-text-secondary'
+                    }`}
+                    style={
+                      isSelected
+                        ? { backgroundColor: 'var(--brand-primary-light)', borderColor: 'var(--brand-primary)' }
+                        : undefined
+                    }
+                  >
+                    {exp.company}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-8">
+            {visibleExperiences.map((exp) => (
+              <article
+                key={exp.id}
+                className="rounded-2xl border theme-surface p-6 sm:p-8 space-y-6 shadow-sm"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 theme-border">
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-bold">{exp.company}</h3>
+                    <p className="text-sm sm:text-base font-semibold mt-0.5" style={{ color: 'var(--brand-primary)' }}>
+                      {exp.role}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center self-start sm:self-center font-mono text-xs font-medium px-3 py-1 rounded-lg border theme-elevated">
+                    {exp.period}
+                  </span>
+                </div>
+
+                {/* Timeline Highlights with Left Accent Border */}
+                <ul className="space-y-5 border-l-2 pl-5 ml-1" style={{ borderColor: 'var(--border-accent)' }} role="list">
+                  {exp.highlights.map((item, idx) => (
+                    <li key={idx} className="space-y-1.5 relative">
+                      <span
+                        className="w-2.5 h-2.5 rounded-full absolute -left-[26px] top-1.5 border-2"
+                        style={{
+                          backgroundColor: 'var(--bg-surface)',
+                          borderColor: 'var(--brand-primary)',
+                        }}
+                        aria-hidden="true"
+                      />
+                      {item.title && (
+                        <h4 className="font-bold text-sm sm:text-base">{item.title}</h4>
+                      )}
+                      <p className="text-sm sm:text-base theme-text-secondary leading-relaxed prose-measure">
+                        {item.description}
+                      </p>
+                      {item.tags && (
+                        <ul className="flex flex-wrap gap-1.5 pt-1" role="list">
+                          {item.tags.map((tag) => (
+                            <li
+                              key={tag}
+                              className="font-mono text-[11px] px-2.5 py-0.5 rounded-md border theme-elevated"
+                            >
+                              {tag}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Interactive Activity Photo Gallery with Lightbox & Instant Upload */}
+                <ActivityPhotoGallery
+                  photos={exp.activityPhotos}
+                  sectionLabel={exp.company}
+                />
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* =================================================================
             FEATURED R&D SYSTEMS & ENGINEERING PROJECTS
            ================================================================= */}
         <section id="proyek" className="deferred-section space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b pb-4 theme-border">
             <div>
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--brand-primary)' }}>
-                <Radio className="w-4 h-4" aria-hidden="true" />
-                <span>SECTION 01 // COMMERCIAL R&amp;D &amp; RENEWABLE ENERGY PORTFOLIO</span>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--brand-primary)' }}>
+                <Sliders className="w-4 h-4" aria-hidden="true" />
+                <span>Inovasi Perangkat Keras &amp; Sistem Cerdas</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold mt-1">
-                Instrumen Teruji &amp; Inovasi Sistem Kendali
+                Produk R&amp;D Komersial &amp; Riset Unggulan
               </h2>
             </div>
-            <p className="text-sm theme-text-secondary max-w-md">
-              Klik tombol spesifikasi teknis pada setiap kartu untuk melihat detail arsitektur perangkat keras, sensor, dan dampak komersial.
+            <p className="text-xs sm:text-sm theme-text-secondary max-w-md">
+              Klik pada kartu atau tombol spesifikasi untuk membedah arsitektur sistem secara lengkap.
             </p>
           </div>
 
@@ -379,18 +616,19 @@ export const App: React.FC = () => {
             {portfolioData.featuredProjects.map((project) => (
               <li
                 key={project.id}
-                className="rounded-2xl border theme-surface p-6 flex flex-col justify-between gap-6 transition-shadow hover:shadow-xl"
+                onMouseMove={handleSpotlightMove}
+                className="interactive-card rounded-2xl p-6 flex flex-col justify-between gap-6"
               >
-                <div className="space-y-4">
+                <div className="space-y-4 relative z-10">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs px-2.5 py-1 rounded border theme-elevated">
+                    <span className="font-mono text-xs px-2.5 py-0.5 rounded-md border theme-elevated">
                       {project.codeName}
                     </span>
                     <span
-                      className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-2.5 py-1 rounded-full border"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full border"
                       style={{
                         color: 'var(--brand-emerald)',
-                        borderColor: 'color-mix(in oklab, var(--brand-emerald) 40%, transparent)',
+                        borderColor: 'color-mix(in oklab, var(--brand-emerald) 35%, transparent)',
                       }}
                     >
                       <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
@@ -398,17 +636,21 @@ export const App: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold leading-snug">{project.title}</h3>
-                  <p className="text-sm theme-text-secondary leading-relaxed">{project.summary}</p>
+                  <h3 className="text-lg sm:text-xl font-bold leading-snug">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm theme-text-secondary leading-relaxed">
+                    {project.summary}
+                  </p>
 
-                  {/* Mini Hardware Specs Grid */}
-                  <dl className="grid grid-cols-2 gap-2.5 pt-2">
+                  {/* Compact Hardware Specs Preview */}
+                  <dl className="grid grid-cols-2 gap-2.5 pt-1">
                     {project.hardwareSpecs.map((spec) => (
-                      <div key={spec.label} className="p-2.5 rounded-lg theme-elevated border">
-                        <dt className="font-mono text-[10px] uppercase tracking-wider theme-text-secondary">
+                      <div key={spec.label} className="p-2.5 rounded-xl theme-elevated border">
+                        <dt className="text-[10px] font-mono uppercase theme-text-muted">
                           {spec.label}
                         </dt>
-                        <dd className="font-mono text-xs font-semibold mt-0.5 truncate" title={spec.value}>
+                        <dd className="text-xs font-semibold mt-0.5 truncate" title={spec.value}>
                           {spec.value}
                         </dd>
                       </div>
@@ -416,7 +658,7 @@ export const App: React.FC = () => {
                   </dl>
                 </div>
 
-                <div className="space-y-4 pt-2 border-t theme-border">
+                <div className="space-y-4 pt-3 border-t theme-border relative z-10">
                   <ul className="flex flex-wrap gap-1.5" role="list">
                     {project.techStack.map((tech) => (
                       <li
@@ -429,18 +671,18 @@ export const App: React.FC = () => {
                   </ul>
 
                   <div className="flex items-center justify-between gap-4">
-                    <span className="text-xs font-medium theme-text-secondary line-clamp-1">
+                    <span className="text-xs theme-text-secondary truncate">
                       {project.impact}
                     </span>
                     <button
                       type="button"
                       onClick={() => openProjectModal(project)}
                       aria-label={`Bedah arsitektur ${project.title}`}
-                      className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-semibold border theme-elevated hover:opacity-90 transition-opacity"
+                      className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border theme-elevated hover:opacity-90 transition-all"
                       style={{ color: 'var(--brand-primary)' }}
                     >
-                      <Sliders className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Bedah Arsitektur</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -450,92 +692,13 @@ export const App: React.FC = () => {
         </section>
 
         {/* =================================================================
-            PROFESSIONAL WORK EXPERIENCE SECTION (WITH PHOTO TEMPLATES)
-           ================================================================= */}
-        <section id="pengalaman" className="deferred-section space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b pb-4 theme-border">
-            <div>
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--brand-primary)' }}>
-                <Briefcase className="w-4 h-4" aria-hidden="true" />
-                <span>SECTION 02 // PROFESSIONAL WORK EXPERIENCE &amp; FIELD DOCUMENTATION</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold mt-1">Pengalaman Kerja Profesional</h2>
-            </div>
-            <p className="text-sm theme-text-secondary max-w-md">
-              Dilengkapi slot dokumentasi visual kegiatan untuk setiap pengalaman kerja. Anda dapat menguji tampilan foto secara langsung melalui tombol pratinjau.
-            </p>
-          </div>
-
-          <div className="space-y-10">
-            {portfolioData.experiences.map((exp) => (
-              <article
-                key={exp.id}
-                className="rounded-2xl border theme-surface p-6 sm:p-8 space-y-6 relative overflow-hidden shadow-sm"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 theme-border">
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-bold">{exp.company}</h3>
-                    <p className="text-base font-semibold mt-0.5" style={{ color: 'var(--brand-primary)' }}>
-                      {exp.role}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center self-start sm:self-center font-mono text-xs font-semibold px-3 py-1.5 rounded-lg border theme-elevated">
-                    {exp.period}
-                  </span>
-                </div>
-
-                <ul className="space-y-5" role="list">
-                  {exp.highlights.map((item, idx) => (
-                    <li key={idx} className="space-y-2">
-                      <div className="flex items-start gap-3">
-                        <CheckCircle2
-                          className="w-5 h-5 shrink-0 mt-0.5"
-                          style={{ color: 'var(--brand-emerald)' }}
-                          aria-hidden="true"
-                        />
-                        <div className="space-y-1.5 flex-1">
-                          {item.title && (
-                            <h4 className="font-bold text-base">{item.title}</h4>
-                          )}
-                          <p className="text-sm sm:text-base theme-text-secondary leading-relaxed">
-                            {item.description}
-                          </p>
-                          {item.tags && (
-                            <ul className="flex flex-wrap gap-1.5 pt-1" role="list">
-                              {item.tags.map((tag) => (
-                                <li
-                                  key={tag}
-                                  className="font-mono text-[11px] px-2 py-0.5 rounded border theme-elevated"
-                                >
-                                  {tag}
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Template Galeri Dokumentasi Kegiatan per Pengalaman Kerja */}
-                <ActivityPhotoGallery
-                  photos={exp.activityPhotos}
-                  sectionLabel={exp.company}
-                />
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* =================================================================
             EDUCATION SECTION
            ================================================================= */}
         <section id="pendidikan" className="deferred-section space-y-8">
           <div className="border-b pb-4 theme-border">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--brand-primary)' }}>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--brand-primary)' }}>
               <GraduationCap className="w-4 h-4" aria-hidden="true" />
-              <span>SECTION 03 // ACADEMIC BACKGROUND</span>
+              <span>Latar Belakang Akademik</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold mt-1">Pendidikan</h2>
           </div>
@@ -544,18 +707,19 @@ export const App: React.FC = () => {
             {portfolioData.education.map((edu) => (
               <li
                 key={edu.id}
-                className="rounded-2xl border theme-surface p-6 flex flex-col justify-between gap-4"
+                onMouseMove={handleSpotlightMove}
+                className="interactive-card rounded-2xl p-6 flex flex-col justify-between gap-4"
               >
-                <div className="space-y-3">
+                <div className="space-y-3 relative z-10">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="font-mono text-xs px-2.5 py-1 rounded border theme-elevated">
+                    <span className="font-mono text-xs px-2.5 py-0.5 rounded-md border theme-elevated">
                       {edu.period}
                     </span>
                     {edu.gpa && (
                       <span
-                        className="font-mono text-xs font-bold px-2.5 py-1 rounded"
+                        className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md"
                         style={{
-                          backgroundColor: 'color-mix(in oklab, var(--brand-primary) 15%, transparent)',
+                          backgroundColor: 'color-mix(in oklab, var(--brand-primary) 14%, transparent)',
                           color: 'var(--brand-primary)',
                         }}
                       >
@@ -571,16 +735,15 @@ export const App: React.FC = () => {
                     </p>
                     {edu.specialization && (
                       <p
-                        className="text-xs font-mono font-semibold mt-1"
+                        className="text-xs font-semibold mt-1 inline-flex items-center gap-1"
                         style={{ color: 'var(--brand-emerald)' }}
                       >
-                        {edu.specialization}
+                        <Zap className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{edu.specialization}</span>
                       </p>
                     )}
                     {edu.yudisium && (
-                      <p className="text-xs font-mono theme-text-secondary mt-1">
-                        {edu.yudisium}
-                      </p>
+                      <p className="text-xs font-mono theme-text-muted mt-1">{edu.yudisium}</p>
                     )}
                   </div>
 
@@ -593,7 +756,7 @@ export const App: React.FC = () => {
                         “{edu.researchTitle}”
                       </p>
                       {edu.accuracyMetric && (
-                        <span className="inline-block font-mono text-xs font-bold pt-1" style={{ color: 'var(--brand-amber)' }}>
+                        <span className="inline-block font-mono text-xs font-bold pt-0.5" style={{ color: 'var(--brand-amber)' }}>
                           {edu.accuracyMetric}
                         </span>
                       )}
@@ -610,9 +773,9 @@ export const App: React.FC = () => {
            ================================================================= */}
         <section id="publikasi" className="deferred-section space-y-8">
           <div className="border-b pb-4 theme-border">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--brand-primary)' }}>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--brand-primary)' }}>
               <BookOpen className="w-4 h-4" aria-hidden="true" />
-              <span>SECTION 04 // SCIENTIFIC PUBLICATIONS &amp; LAB LEADERSHIP</span>
+              <span>Karya Ilmiah &amp; Kepemimpinan Laboratorium</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold mt-1">
               Publikasi Ilmiah, Riset &amp; Organisasi
@@ -624,29 +787,46 @@ export const App: React.FC = () => {
             <div className="space-y-4">
               <h3 className="text-lg font-bold flex items-center gap-2">
                 <Award className="w-5 h-5" style={{ color: 'var(--brand-primary)' }} aria-hidden="true" />
-                <span>Publikasi &amp; Riset Akademik</span>
+                <span>Publikasi Jurnal Ilmiah</span>
               </h3>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
                 {portfolioData.publications.map((pub) => (
-                  <li key={pub.id} className="rounded-2xl border theme-surface p-6 space-y-3 flex flex-col justify-between">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <li
+                    key={pub.id}
+                    onMouseMove={handleSpotlightMove}
+                    className="interactive-card rounded-2xl p-6 space-y-3 flex flex-col justify-between"
+                  >
+                    <div className="space-y-2.5 relative z-10">
+                      <div className="flex items-center justify-between gap-2">
                         <span
-                          className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded border"
+                          className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md border theme-elevated"
                           style={{ color: 'var(--brand-primary)' }}
                         >
                           {pub.role}
                         </span>
                         {pub.date && (
-                          <span className="font-mono text-xs theme-text-secondary">{pub.date}</span>
+                          <span className="font-mono text-xs theme-text-muted">{pub.date}</span>
                         )}
                       </div>
-                      <h4 className="font-bold text-base sm:text-lg leading-snug">“{pub.title}”</h4>
+                      <h4 className="font-bold text-base sm:text-lg leading-snug">
+                        “{pub.title}”
+                      </h4>
                       <p className="text-xs sm:text-sm font-medium theme-text-secondary">{pub.venue}</p>
+                      {pub.note && (
+                        <p
+                          className="text-xs font-medium pt-1"
+                          style={{ color: 'var(--brand-emerald)' }}
+                        >
+                          {pub.note}
+                        </p>
+                      )}
                     </div>
-                    <ul className="flex flex-wrap gap-1.5 pt-3 border-t theme-border" role="list">
+                    <ul className="flex flex-wrap gap-1.5 pt-3 border-t theme-border relative z-10" role="list">
                       {pub.tags.map((t) => (
-                        <li key={t} className="font-mono text-[11px] px-2 py-0.5 rounded theme-elevated border">
+                        <li
+                          key={t}
+                          className="font-mono text-[11px] px-2 py-0.5 rounded border theme-elevated"
+                        >
                           {t}
                         </li>
                       ))}
@@ -656,7 +836,7 @@ export const App: React.FC = () => {
               </ul>
             </div>
 
-            {/* Organizations & Lab Experience with Photo Slots */}
+            {/* Organizations & Lab Experience */}
             <div className="space-y-4">
               <h3 className="text-lg font-bold flex items-center gap-2">
                 <Wrench className="w-5 h-5" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
@@ -664,10 +844,13 @@ export const App: React.FC = () => {
               </h3>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
                 {portfolioData.organizations.map((org) => (
-                  <li key={org.id} className="rounded-2xl border theme-surface p-6 space-y-5 flex flex-col justify-between">
+                  <li
+                    key={org.id}
+                    className="rounded-2xl border theme-surface p-6 space-y-5 flex flex-col justify-between shadow-sm"
+                  >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <span className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded theme-elevated border">
+                        <span className="font-mono text-xs px-2.5 py-0.5 rounded-md theme-elevated border">
                           {org.institution}
                         </span>
                         <span
@@ -704,14 +887,13 @@ export const App: React.FC = () => {
         <section id="keahlian" className="deferred-section space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b pb-4 theme-border">
             <div>
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider" style={{ color: 'var(--brand-primary)' }}>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--brand-primary)' }}>
                 <Layers className="w-4 h-4" aria-hidden="true" />
-                <span>SECTION 05 // TECHNICAL &amp; ENGINEERING COMPETENCIES</span>
+                <span>Kompetensi Teknis &amp; Manajerial</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold mt-1">Matriks Keahlian (Skills)</h2>
             </div>
 
-            {/* Semantic <search> element per modern HTML guidelines */}
             <search className="w-full md:w-72">
               <label htmlFor="skill-search" className="visually-hidden">
                 Cari keahlian atau komponen perangkat keras
@@ -722,7 +904,7 @@ export const App: React.FC = () => {
                 value={skillQuery}
                 onChange={(e) => setSkillQuery(e.target.value)}
                 placeholder="Cari: MPPT, PVSyst, ESP32-S3, PID..."
-                className="w-full px-3.5 py-2 rounded-lg border theme-surface text-sm font-mono placeholder:opacity-60"
+                className="w-full px-3.5 py-2 rounded-lg border theme-surface text-xs sm:text-sm font-mono placeholder:opacity-60"
               />
             </search>
           </div>
@@ -732,9 +914,9 @@ export const App: React.FC = () => {
             <button
               type="button"
               aria-pressed={selectedSkillCategory === 'ALL'}
-              onClick={() => setSelectedSkillCategory('ALL')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors ${
-                selectedSkillCategory === 'ALL' ? 'text-white' : 'theme-surface'
+              onClick={() => handleSkillCategorySelect('ALL')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+                selectedSkillCategory === 'ALL' ? 'text-white shadow-sm' : 'theme-surface theme-text-secondary'
               }`}
               style={
                 selectedSkillCategory === 'ALL'
@@ -751,9 +933,9 @@ export const App: React.FC = () => {
                   key={cat.id}
                   type="button"
                   aria-pressed={isSelected}
-                  onClick={() => setSelectedSkillCategory(cat.id)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors ${
-                    isSelected ? 'text-white' : 'theme-surface'
+                  onClick={() => handleSkillCategorySelect(cat.id)}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+                    isSelected ? 'text-white shadow-sm' : 'theme-surface theme-text-secondary'
                   }`}
                   style={
                     isSelected
@@ -767,57 +949,61 @@ export const App: React.FC = () => {
             })}
           </div>
 
-          {filteredSkillCategories.length === 0 ? (
-            <div className="p-8 rounded-2xl border theme-surface text-center space-y-2">
-              <p className="font-mono text-sm">
-                Tidak ditemukan keahlian yang cocok dengan kata kunci &ldquo;{skillQuery}&rdquo;.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSkillQuery('');
-                  setSelectedSkillCategory('ALL');
-                }}
-                className="text-xs font-mono underline"
-                style={{ color: 'var(--brand-primary)' }}
-              >
-                Reset filter pencarian
-              </button>
-            </div>
-          ) : (
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
-              {filteredSkillCategories.map((cat) => (
-                <li
-                  key={cat.id}
-                  className="rounded-2xl border theme-surface p-6 space-y-4 flex flex-col justify-between"
+          {/* Scoped View Transition Container for Skills Grid */}
+          <div ref={skillsScopeRef}>
+            {filteredSkillCategories.length === 0 ? (
+              <div className="p-8 rounded-2xl border theme-surface text-center space-y-2">
+                <p className="text-sm theme-text-secondary">
+                  Tidak ditemukan keahlian yang cocok dengan kata kunci &ldquo;{skillQuery}&rdquo;.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSkillQuery('');
+                    setSelectedSkillCategory('ALL');
+                  }}
+                  className="text-xs font-semibold underline"
+                  style={{ color: 'var(--brand-primary)' }}
                 >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold" style={{ color: 'var(--brand-primary)' }}>
-                        {cat.code}
-                      </span>
-                      <span className="font-mono text-xs theme-text-secondary">
-                        {cat.skills.length} item
-                      </span>
+                  Reset filter pencarian
+                </button>
+              </div>
+            ) : (
+              <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+                {filteredSkillCategories.map((cat) => (
+                  <li
+                    key={cat.id}
+                    onMouseMove={handleSpotlightMove}
+                    className="interactive-card rounded-2xl p-6 space-y-4 flex flex-col justify-between"
+                  >
+                    <div className="space-y-1.5 relative z-10">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold" style={{ color: 'var(--brand-primary)' }}>
+                          {cat.code}
+                        </span>
+                        <span className="font-mono text-xs theme-text-muted">
+                          {cat.skills.length} keahlian
+                        </span>
+                      </div>
+                      <h3 className="text-base sm:text-lg font-bold">{cat.category}</h3>
+                      <p className="text-xs theme-text-secondary leading-relaxed">{cat.description}</p>
                     </div>
-                    <h3 className="text-lg font-bold">{cat.category}</h3>
-                    <p className="text-xs theme-text-secondary">{cat.description}</p>
-                  </div>
 
-                  <ul className="flex flex-wrap gap-2 pt-2" role="list">
-                    {cat.skills.map((skill) => (
-                      <li
-                        key={skill}
-                        className="px-3 py-1.5 rounded-lg border theme-elevated font-mono text-xs font-medium"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          )}
+                    <ul className="flex flex-wrap gap-1.5 pt-2 relative z-10" role="list">
+                      {cat.skills.map((skill) => (
+                        <li
+                          key={skill}
+                          className="px-2.5 py-1 rounded-md border theme-elevated font-mono text-xs"
+                        >
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </section>
       </main>
 
@@ -891,7 +1077,7 @@ export const App: React.FC = () => {
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {selectedProject.hardwareSpecs.map((spec) => (
                     <div key={spec.label} className="p-3 rounded-xl border theme-elevated">
-                      <dt className="font-mono text-[11px] uppercase theme-text-secondary">
+                      <dt className="font-mono text-[11px] uppercase theme-text-muted">
                         {spec.label}
                       </dt>
                       <dd className="font-mono text-xs sm:text-sm font-semibold mt-0.5">
@@ -914,7 +1100,7 @@ export const App: React.FC = () => {
               <form method="dialog">
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg font-mono text-xs font-semibold text-white"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold text-white"
                   style={{ backgroundColor: 'var(--brand-primary-light)' }}
                 >
                   Tutup Spesifikasi
@@ -932,12 +1118,12 @@ export const App: React.FC = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
             <p className="font-bold text-sm">{portfolioData.name}</p>
-            <p className="text-xs theme-text-secondary font-mono">
+            <p className="text-xs theme-text-secondary">
               Embedded Systems &amp; IoT R&amp;D Engineer • Magister Teknik Elektro (Spesialisasi Energi Terbarukan)
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono theme-text-secondary">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs theme-text-secondary">
             <a href={`mailto:${portfolioData.contact.email}`} className="hover:underline">
               {portfolioData.contact.email}
             </a>
