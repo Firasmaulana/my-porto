@@ -222,6 +222,7 @@ export const ActivityPhotoGallery: React.FC<ActivityPhotoGalleryProps> = ({
       {/* Native <dialog> Lightbox for Full-Size Photo Inspection */}
       <dialog
         ref={lightboxRef}
+        data-lenis-prevent
         className="spec-dialog"
         aria-labelledby="lightbox-photo-title"
         onClose={() => setLightboxItem(null)}

@@ -35,7 +35,7 @@ export const App: React.FC = () => {
   const activePageRef = useRef<PageId>(activePage);
   activePageRef.current = activePage;
 
-  // Initialize Lenis buttery-smooth inertial scroll
+  // Initialize Lenis buttery-smooth inertial scroll (and auto-pause when any <dialog> is open)
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
@@ -43,8 +43,25 @@ export const App: React.FC = () => {
       duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      prevent: (node) => Boolean(node.closest('dialog[open]')),
     });
     lenisRef.current = lenis;
+
+    const syncDialogScrollLock = () => {
+      const hasOpenDialog = Boolean(document.querySelector('dialog[open]'));
+      if (hasOpenDialog) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+
+    const dialogObserver = new MutationObserver(syncDialogScrollLock);
+    dialogObserver.observe(document.body, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['open'],
+    });
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -54,6 +71,7 @@ export const App: React.FC = () => {
     rafId = requestAnimationFrame(raf);
 
     return () => {
+      dialogObserver.disconnect();
       cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
@@ -364,6 +382,7 @@ export const App: React.FC = () => {
          ================================================================= */}
       <dialog
         ref={dialogRef}
+        data-lenis-prevent
         className="spec-dialog"
         aria-labelledby="modal-project-title"
         onClose={() => setSelectedProject(null)}
