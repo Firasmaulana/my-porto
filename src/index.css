@@ -3,44 +3,44 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Modern Web Guidance: Dark Mode, Color-Scheme & Refined Interactive Palette
+   Eduard Bodak–Inspired Warm Editorial Palette + Dark Mode Support
    ========================================================================== */
 :root {
-  /* Refined Light / Dark Palette with Vibrant Sapphire & Emerald Accents */
-  --bg-canvas-light: #f8fafc;
-  --bg-canvas-dark: #070a12;
+  /* Light Mode: Signature Warm Cream (#F9F4EC), Crisp Ink (#111111), Deep Indigo (#3A318D) */
+  --bg-canvas-light: #f9f4ec;
+  --bg-canvas-dark: #0b0b0f;
 
-  --bg-surface-light: #ffffff;
-  --bg-surface-dark: #0f1523;
+  --bg-surface-light: #fffdf9;
+  --bg-surface-dark: #13131a;
 
-  --bg-elevated-light: #f1f5f9;
-  --bg-elevated-dark: #172033;
+  --bg-elevated-light: #f0e9dd;
+  --bg-elevated-dark: #1c1c26;
 
-  --text-primary-light: #0f172a;
-  --text-primary-dark: #f8fafc;
+  --text-primary-light: #111111;
+  --text-primary-dark: #f4efe6;
 
-  --text-secondary-light: #475569;
-  --text-secondary-dark: #94a3b8;
+  --text-secondary-light: #524e47;
+  --text-secondary-dark: #a6a198;
 
-  --text-muted-light: #64748b;
-  --text-muted-dark: #64748b;
+  --text-muted-light: #7c776e;
+  --text-muted-dark: #78746c;
 
-  --border-subtle-light: #e2e8f0;
-  --border-subtle-dark: #1e293b;
+  --border-subtle-light: #e4dccf;
+  --border-subtle-dark: #252533;
 
-  --border-accent-light: #cbd5e1;
-  --border-accent-dark: #334155;
+  --border-accent-light: #cfc5b4;
+  --border-accent-dark: #38384d;
 
-  --brand-primary-light: #0284c7;
-  --brand-primary-dark: #38bdf8;
+  --brand-accent-light: #3a318d;
+  --brand-accent-dark: #818cf8;
 
-  --brand-emerald-light: #059669;
+  --brand-emerald-light: #0f766e;
   --brand-emerald-dark: #34d399;
 
-  --brand-amber-light: #d97706;
+  --brand-amber-light: #b45309;
   --brand-amber-dark: #fbbf24;
 
-  /* Fallback assignments for browsers without light-dark() support */
+  /* Fallbacks for browsers without light-dark() */
   --bg-canvas: var(--bg-canvas-light);
   --bg-surface: var(--bg-surface-light);
   --bg-elevated: var(--bg-elevated-light);
@@ -49,7 +49,7 @@
   --text-muted: var(--text-muted-light);
   --border-subtle: var(--border-subtle-light);
   --border-accent: var(--border-accent-light);
-  --brand-primary: var(--brand-primary-light);
+  --brand-accent: var(--brand-accent-light);
   --brand-emerald: var(--brand-emerald-light);
   --brand-amber: var(--brand-amber-light);
 
@@ -62,12 +62,11 @@
     --text-muted: var(--text-muted-dark);
     --border-subtle: var(--border-subtle-dark);
     --border-accent: var(--border-accent-dark);
-    --brand-primary: var(--brand-primary-dark);
+    --brand-accent: var(--brand-accent-dark);
     --brand-emerald: var(--brand-emerald-dark);
     --brand-amber: var(--brand-amber-dark);
   }
 
-  /* Modern CSS light-dark() automatic resolution */
   @supports (color: light-dark(white, black)) {
     --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
     --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
@@ -77,7 +76,7 @@
     --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
     --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
     --border-accent: light-dark(var(--border-accent-light), var(--border-accent-dark));
-    --brand-primary: light-dark(var(--brand-primary-light), var(--brand-primary-dark));
+    --brand-accent: light-dark(var(--brand-accent-light), var(--brand-accent-dark));
     --brand-emerald: light-dark(var(--brand-emerald-light), var(--brand-emerald-dark));
     --brand-amber: light-dark(var(--brand-amber-light), var(--brand-amber-dark));
   }
@@ -92,9 +91,10 @@
     --bg-elevated: var(--bg-elevated-dark);
     --text-primary: var(--text-primary-dark);
     --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
     --border-subtle: var(--border-subtle-dark);
     --border-accent: var(--border-accent-dark);
-    --brand-primary: var(--brand-primary-dark);
+    --brand-accent: var(--brand-accent-dark);
     --brand-emerald: var(--brand-emerald-dark);
     --brand-amber: var(--brand-amber-dark);
   }
@@ -106,32 +106,23 @@
     --bg-elevated: var(--bg-elevated-light);
     --text-primary: var(--text-primary-light);
     --text-secondary: var(--text-secondary-light);
+    --text-muted: var(--text-muted-light);
     --border-subtle: var(--border-subtle-light);
     --border-accent: var(--border-accent-light);
-    --brand-primary: var(--brand-primary-light);
+    --brand-accent: var(--brand-accent-light);
     --brand-emerald: var(--brand-emerald-light);
     --brand-amber: var(--brand-amber-light);
   }
 
-  accent-color: var(--brand-primary);
+  accent-color: var(--brand-accent);
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-/* ==========================================================================
-   Typography & Readability Guidelines (typography guide)
-   ========================================================================== */
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
@@ -140,6 +131,10 @@ body {
   text-align: start;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
 }
 
 h1, h2 {
@@ -152,35 +147,75 @@ p, li {
 }
 
 .prose-measure {
-  max-width: 74ch;
+  max-width: 70ch;
 }
 
 /* ==========================================================================
-   Ambient Background Glow & Interactive Spotlight Card
+   Hero Masked Kinetic Typography Entrance
    ========================================================================== */
-.ambient-hero-bg {
-  background-image:
-    radial-gradient(650px circle at 15% 10%, color-mix(in oklab, var(--brand-primary) 12%, transparent), transparent 70%),
-    radial-gradient(550px circle at 85% 20%, color-mix(in oklab, var(--brand-emerald) 10%, transparent), transparent 70%);
+.hero-mask {
+  overflow: clip;
+  display: block;
 }
 
-.interactive-card {
+.hero-line-reveal {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes line-slide-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 105%, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .hero-line-reveal {
+    animation: line-slide-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* ==========================================================================
+   Kinetic Rolling Text Hover (Osmo Supply / Eduard Bodak style)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .kinetic-trigger:hover .kinetic-text-primary,
+  .kinetic-trigger:focus-visible .kinetic-text-primary,
+  .group:hover .kinetic-text-primary {
+    transform: translateY(-105%);
+  }
+
+  .kinetic-trigger:hover .kinetic-text-clone,
+  .kinetic-trigger:focus-visible .kinetic-text-clone,
+  .group:hover .kinetic-text-clone {
+    transform: translateY(0%);
+  }
+}
+
+/* ==========================================================================
+   Tactile 3D Mouse-Reactive Card & Specular Sheen
+   ========================================================================== */
+.tactile-card {
   position: relative;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+  will-change: transform;
   overflow: clip;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .interactive-card:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in oklab, var(--brand-primary) 45%, var(--border-subtle));
-    box-shadow: 0 18px 38px -15px color-mix(in oklab, var(--brand-primary) 16%, rgba(0, 0, 0, 0.2));
+  .tactile-card:hover {
+    border-color: color-mix(in oklab, var(--brand-accent) 45%, var(--border-subtle));
+    box-shadow: 0 24px 48px -20px color-mix(in oklab, var(--brand-accent) 20%, rgba(17, 17, 17, 0.14));
   }
 }
 
-.interactive-card::before {
+.tactile-card::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -188,21 +223,76 @@ p, li {
   opacity: 0;
   transition: opacity 0.3s ease;
   background: radial-gradient(
-    480px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    color-mix(in oklab, var(--brand-primary) 11%, transparent),
+    460px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in oklab, var(--brand-accent) 11%, transparent),
     transparent 65%
   );
+  z-index: 1;
 }
 
-.interactive-card:hover::before {
+.tactile-card:hover::before {
   opacity: 1;
 }
 
 /* ==========================================================================
-   Scoped View Transitions & Entry Animations
+   Scroll-Triggered Staggered Reveal Blocks
+   ========================================================================== */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-block.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Interactive Marquee Ribbon (with pause control + reduced-motion support)
+   ========================================================================== */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
+
+/* ==========================================================================
+   Pixel Transition Sweep & Scoped View Transitions
    ========================================================================== */
 ::view-transition-group(*) {
-  animation-duration: 260ms;
+  animation-duration: 280ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -214,27 +304,61 @@ p, li {
   }
 }
 
-.tab-panel-enter {
-  opacity: 1;
-  translate: 0 0;
-  transition: opacity 0.28s ease-out, translate 0.28s ease-out;
+@keyframes pixel-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
 }
 
-@starting-style {
-  .tab-panel-enter {
-    opacity: 0;
-    translate: 0 8px;
-  }
+.pixel-flash-cell {
+  background-color: var(--brand-accent);
+  animation: pixel-pop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tab-panel-enter {
-    translate: none;
-    transition-duration: 0.05s;
+  .pixel-flash-cell {
+    display: none;
   }
-  @starting-style {
-    .tab-panel-enter {
-      translate: none;
+}
+
+/* ==========================================================================
+   Scroll Progress Indicator (scroll-progress-indicator guide)
+   ========================================================================== */
+#scroll-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 60;
+  background-color: var(--brand-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    #scroll-progress {
+      animation: grow-progress auto linear;
+      animation-timeline: scroll(root block);
     }
   }
 }
@@ -261,16 +385,16 @@ p, li {
   z-index: 9999;
   padding: 0.625rem 1.125rem;
   background-color: var(--bg-surface);
-  color: var(--brand-primary);
-  border: 2px solid var(--brand-primary);
-  border-radius: 0.5rem;
+  color: var(--brand-accent);
+  border: 2px solid var(--brand-accent);
+  border-radius: 0.75rem;
   font-size: 0.875rem;
   font-weight: 600;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
 }
 
 :where(a:any-link, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
-  outline: 2px solid var(--brand-primary);
+  outline: 2px solid var(--brand-accent);
   outline-offset: 3px;
 }
 
@@ -281,63 +405,40 @@ a.interactive-pill {
 }
 
 /* ==========================================================================
-   Scroll Progress Indicator (scroll-progress-indicator guide)
-   ========================================================================== */
-#scroll-progress {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 3px;
-  z-index: 60;
-  background: linear-gradient(90deg, var(--brand-primary), var(--brand-emerald));
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    @keyframes grow-progress {
-      from {
-        transform: scaleX(0);
-      }
-      to {
-        transform: scaleX(1);
-      }
-    }
-
-    #scroll-progress {
-      animation: grow-progress auto linear;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
-
-/* ==========================================================================
-   Deferred Off-screen Rendering (defer-rendering-heavy-content guide)
+   Deferred Off-screen Rendering
    ========================================================================== */
 .deferred-section {
   content-visibility: auto;
-  contain-intrinsic-size: auto none auto 600px;
+  contain-intrinsic-size: auto none auto 620px;
 }
 
 /* ==========================================================================
-   Native <dialog> Modal Styling
+   Native <dialog> Modal with Entry Animation (@starting-style)
    ========================================================================== */
 dialog.spec-dialog {
   background-color: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border-accent);
-  border-radius: 1rem;
+  border-radius: 1.25rem;
   padding: 0;
   max-width: 44rem;
   width: calc(100% - 2rem);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 30px 60px -15px rgba(17, 17, 17, 0.35);
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.28s ease-out, translate 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@starting-style {
+  dialog.spec-dialog[open] {
+    opacity: 0;
+    translate: 0 16px;
+  }
 }
 
 dialog.spec-dialog::backdrop {
-  background: rgba(7, 10, 18, 0.72);
-  backdrop-filter: blur(4px);
+  background: rgba(11, 11, 15, 0.68);
+  backdrop-filter: blur(6px);
 }
 
 /* Theme utility classes */

@@ -79,7 +79,8 @@ export const ThemeToggle: React.FC = () => {
     <button
       type="button"
       onClick={handleToggle}
-      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border theme-surface hover:opacity-80 transition-opacity text-xs font-medium"
+      data-cursor="Tema"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border theme-surface hover:opacity-85 transition-opacity text-xs font-semibold"
     >
       {resolvedTheme === 'dark' ? (
         <>
