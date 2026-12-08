@@ -1,0 +1,302 @@
+import React, { useState, useRef } from 'react';
+import { ArrowLeft, ArrowRight, Award, GraduationCap, Wrench, Zap } from 'lucide-react';
+import { portfolioData } from '../data/portfolio';
+import { ActivityPhotoGallery } from '../components/ActivityPhotoGallery';
+import { KineticText, Magnetic, Reveal, TiltCard } from '../components/MotionPrimitives';
+import { PageId } from './types';
+
+interface AcademicPageProps {
+  onNavigate: (page: PageId) => void;
+  runScopedTransition: (el: HTMLElement | null, fn: () => void) => void;
+}
+
+type AcademicTab = 'ALL' | 'pendidikan' | 'publikasi' | 'organisasi';
+
+export const AcademicPage: React.FC<AcademicPageProps> = ({
+  onNavigate,
+  runScopedTransition,
+}) => {
+  const [activeTab, setActiveTab] = useState<AcademicTab>('ALL');
+  const scopeRef = useRef<HTMLDivElement>(null);
+
+  const tabs: { id: AcademicTab; label: string }[] = [
+    { id: 'ALL', label: 'Semua' },
+    { id: 'pendidikan', label: 'Pendidikan (3)' },
+    { id: 'publikasi', label: 'Publikasi Jurnal (2)' },
+    { id: 'organisasi', label: 'Laboratorium & Riset (2)' },
+  ];
+
+  return (
+    <div className="page-view-shell max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+      {/* Page Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 border-b pb-6 theme-border">
+        <div className="space-y-2">
+          <span
+            className="font-mono text-xs font-semibold uppercase tracking-widest block"
+            style={{ color: 'var(--brand-accent)' }}
+          >
+            Halaman 04 — Akademik, Publikasi &amp; Laboratorium
+          </span>
+          <h1
+            id="page-heading"
+            tabIndex={-1}
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight outline-none"
+          >
+            Pendidikan, Jurnal &amp; Riset
+          </h1>
+          <p className="text-sm sm:text-base theme-text-secondary prose-measure">
+            Riwayat pendidikan S2 &amp; S1 Teknik Elektro Universitas Telkom, publikasi jurnal ilmiah terakreditasi, serta kontribusi di laboratorium riset.
+          </p>
+        </div>
+
+        {/* Interactive Sub-Filter Tabs */}
+        <div className="flex flex-wrap gap-1.5 no-print" role="group" aria-label="Filter bagian akademik">
+          {tabs.map((tab) => {
+            const isSelected = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => runScopedTransition(scopeRef.current, () => setActiveTab(tab.id))}
+                className={`kinetic-trigger px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${
+                  isSelected ? 'text-white shadow-sm' : 'theme-surface theme-text-secondary'
+                }`}
+                style={
+                  isSelected
+                    ? { backgroundColor: 'var(--brand-accent)', borderColor: 'var(--brand-accent)' }
+                    : undefined
+                }
+              >
+                <KineticText text={tab.label} />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div ref={scopeRef} className="space-y-14">
+        {/* 1. Education Section */}
+        {(activeTab === 'ALL' || activeTab === 'pendidikan') && (
+          <section className="space-y-5">
+            <h2 className="text-xl font-bold flex items-center gap-2">
+              <GraduationCap className="w-5 h-5" style={{ color: 'var(--brand-accent)' }} aria-hidden="true" />
+              <span>Pendidikan Formal</span>
+            </h2>
+
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-6" role="list">
+              {portfolioData.education.map((edu, idx) => (
+                <li key={edu.id}>
+                  <Reveal delayMs={idx * 70} className="h-full">
+                    <TiltCard
+                      maxTilt={3.5}
+                      className="rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 h-full"
+                    >
+                      <div className="space-y-3.5 relative z-10">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="font-mono text-xs px-2.5 py-0.5 rounded-full border theme-elevated">
+                            {edu.period}
+                          </span>
+                          {edu.gpa && (
+                            <span
+                              className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full text-white"
+                              style={{ backgroundColor: 'var(--brand-accent)' }}
+                            >
+                              IPK {edu.gpa}
+                            </span>
+                          )}
+                        </div>
+
+                        <div>
+                          <h3 className="text-lg font-bold">{edu.institution}</h3>
+                          <p
+                            className="text-sm font-semibold mt-0.5"
+                            style={{ color: 'var(--brand-accent)' }}
+                          >
+                            {edu.degree}
+                          </p>
+                          {edu.specialization && (
+                            <p
+                              className="text-xs font-semibold mt-1.5 inline-flex items-center gap-1"
+                              style={{ color: 'var(--brand-emerald)' }}
+                            >
+                              <Zap className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>{edu.specialization}</span>
+                            </p>
+                          )}
+                          {edu.yudisium && (
+                            <p className="text-xs font-mono theme-text-muted mt-1">
+                              {edu.yudisium}
+                            </p>
+                          )}
+                        </div>
+
+                        {edu.researchTitle && (
+                          <div className="p-4 rounded-2xl border theme-elevated space-y-1.5">
+                            <span
+                              className="font-mono text-[10px] uppercase tracking-wider font-bold block"
+                              style={{ color: 'var(--brand-emerald)' }}
+                            >
+                              {edu.researchType}
+                            </span>
+                            <p className="text-xs sm:text-sm leading-relaxed font-medium">
+                              “{edu.researchTitle}”
+                            </p>
+                            {edu.accuracyMetric && (
+                              <span
+                                className="inline-block font-mono text-xs font-bold pt-0.5"
+                                style={{ color: 'var(--brand-amber)' }}
+                              >
+                                {edu.accuracyMetric}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </TiltCard>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* 2. Publications Section */}
+        {(activeTab === 'ALL' || activeTab === 'publikasi') && (
+          <section className="space-y-5">
+            <h2 className="text-xl font-bold flex items-center gap-2">
+              <Award className="w-5 h-5" style={{ color: 'var(--brand-accent)' }} aria-hidden="true" />
+              <span>Publikasi Jurnal Ilmiah</span>
+            </h2>
+
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
+              {portfolioData.publications.map((pub, idx) => (
+                <li key={pub.id}>
+                  <Reveal delayMs={idx * 70} className="h-full">
+                    <TiltCard
+                      maxTilt={3.5}
+                      className="rounded-3xl p-6 sm:p-7 space-y-4 flex flex-col justify-between h-full"
+                    >
+                      <div className="space-y-2.5 relative z-10">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className="font-mono text-xs font-semibold px-3 py-0.5 rounded-full border theme-elevated"
+                            style={{ color: 'var(--brand-accent)' }}
+                          >
+                            {pub.role}
+                          </span>
+                          {pub.date && (
+                            <span className="font-mono text-xs theme-text-muted">{pub.date}</span>
+                          )}
+                        </div>
+                        <h3 className="font-bold text-base sm:text-lg leading-snug">
+                          “{pub.title}”
+                        </h3>
+                        <p className="text-xs sm:text-sm font-medium theme-text-secondary">
+                          {pub.venue}
+                        </p>
+                        {pub.note && (
+                          <p
+                            className="text-xs font-semibold pt-1"
+                            style={{ color: 'var(--brand-emerald)' }}
+                          >
+                            {pub.note}
+                          </p>
+                        )}
+                      </div>
+                      <ul
+                        className="flex flex-wrap gap-1.5 pt-3 border-t theme-border relative z-10"
+                        role="list"
+                      >
+                        {pub.tags.map((t) => (
+                          <li
+                            key={t}
+                            className="font-mono text-[11px] px-2.5 py-0.5 rounded-full border theme-elevated"
+                          >
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    </TiltCard>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* 3. Organizations & Labs Section */}
+        {(activeTab === 'ALL' || activeTab === 'organisasi') && (
+          <section className="space-y-5">
+            <h2 className="text-xl font-bold flex items-center gap-2">
+              <Wrench className="w-5 h-5" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
+              <span>Laboratorium &amp; Kelompok Riset</span>
+            </h2>
+
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
+              {portfolioData.organizations.map((org, idx) => (
+                <li key={org.id}>
+                  <Reveal delayMs={idx * 70} className="h-full">
+                    <div className="rounded-3xl border theme-surface p-6 sm:p-7 space-y-5 flex flex-col justify-between h-full shadow-sm">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <span className="font-mono text-xs px-3 py-0.5 rounded-full theme-elevated border">
+                            {org.institution}
+                          </span>
+                          <span
+                            className="font-mono text-xs font-semibold"
+                            style={{ color: 'var(--brand-emerald)' }}
+                          >
+                            {org.role}
+                          </span>
+                        </div>
+                        <h3 className="font-bold text-lg">{org.name}</h3>
+                        <ul className="space-y-2 text-sm theme-text-secondary list-disc pl-5">
+                          {org.points.map((pt, i) => (
+                            <li key={i} className="leading-relaxed">
+                              {pt}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <ActivityPhotoGallery photos={org.activityPhotos} sectionLabel={org.name} />
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      {/* Bottom Prev / Next Page Navigation */}
+      <div className="pt-8 border-t theme-border flex items-center justify-between gap-4 no-print">
+        <Magnetic strength={0.18}>
+          <button
+            type="button"
+            onClick={() => onNavigate('proyek')}
+            data-cursor="← Produk R&D"
+            className="kinetic-trigger inline-flex items-center gap-2 px-4 py-2.5 rounded-full border theme-surface text-xs sm:text-sm font-semibold"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <KineticText text="Produk R&D" />
+          </button>
+        </Magnetic>
+
+        <Magnetic strength={0.18}>
+          <button
+            type="button"
+            onClick={() => onNavigate('keahlian')}
+            data-cursor="Keahlian →"
+            className="kinetic-trigger inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white shadow-sm"
+            style={{ backgroundColor: 'var(--brand-accent)' }}
+          >
+            <KineticText text="Lanjut: Keahlian & Kontak" />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </Magnetic>
+      </div>
+    </div>
+  );
+};

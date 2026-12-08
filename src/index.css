@@ -289,18 +289,99 @@ p, li {
 }
 
 /* ==========================================================================
-   Pixel Transition Sweep & Scoped View Transitions
+   Directional Navigation View Transitions (directional-navigation-transitions guide)
    ========================================================================== */
+@keyframes page-slide-out-left {
+  to {
+    opacity: 0;
+    transform: translate3d(-4%, 0, 0);
+  }
+}
+
+@keyframes page-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+@keyframes page-slide-out-right {
+  to {
+    opacity: 0;
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+@keyframes page-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-4%, 0, 0);
+  }
+}
+
+::view-transition-group(root) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html:active-view-transition-type(forward)::view-transition-old(root) {
+  animation: page-slide-out-left 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html:active-view-transition-type(forward)::view-transition-new(root) {
+  animation: page-slide-in-right 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html:active-view-transition-type(backward)::view-transition-old(root) {
+  animation: page-slide-out-right 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html:active-view-transition-type(backward)::view-transition-new(root) {
+  animation: page-slide-in-left 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Keep fixed header and floating dock crisp above page transitions */
+.vt-header {
+  view-transition-name: site-header;
+}
+
+.vt-dock {
+  view-transition-name: site-dock;
+}
+
 ::view-transition-group(*) {
-  animation-duration: 280ms;
+  animation-duration: 300ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* Smooth fallback page entry animation for browsers without View Transitions */
+@keyframes page-enter-fallback {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-view-shell {
+  animation: page-enter-fallback 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-view-shell {
+    animation: none;
   }
 }
 
