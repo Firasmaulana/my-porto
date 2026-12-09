@@ -95,16 +95,18 @@ export const CustomCursor: React.FC = () => {
           label
             ? 'px-3.5 py-1.5 text-[11px] font-mono font-semibold tracking-wide shadow-lg'
             : isActiveLink
-            ? 'w-7 h-7 border-2'
-            : 'w-3.5 h-3.5'
+            ? 'w-7 h-7 border-[1.5px]'
+            : 'w-3.5 h-3.5 border-[1.5px]'
         }`}
         style={{
           backgroundColor: label
             ? 'var(--brand-accent)'
             : isActiveLink
-            ? 'color-mix(in oklab, var(--brand-accent) 18%, transparent)'
-            : 'var(--brand-accent)',
-          borderColor: 'var(--brand-accent)',
+            ? 'color-mix(in oklab, var(--brand-accent) 12%, transparent)'
+            : 'transparent',
+          borderColor: label
+            ? 'var(--brand-accent)'
+            : 'color-mix(in oklab, var(--text-primary) 45%, transparent)',
           color: '#ffffff',
           transform: `translate(-50%, -50%) scale(${isPressed ? 0.88 : 1})`,
         }}

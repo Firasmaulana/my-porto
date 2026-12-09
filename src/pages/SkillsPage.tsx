@@ -25,17 +25,13 @@ interface SkillsPageProps {
 
 const marqueeItems = [
   'Mikrokontroler 32-bit (ESP32)',
-  'FreeRTOS & C++17',
   'AQMS Sertifikasi KLH RI',
   'HVAS Digital Flow Recorder (DFR25-A0)',
   'Hybrid BO-DRL MPPT Fotovoltaik',
-  'Simulasi PVSyst',
-  'Closed-Loop PID & Explicit MPC',
   'LVGL Embedded GUI',
-  'EasyEDA Custom PCB & SMD',
-  '16-Bit Precision Analog Acquisition',
+  'PCB Design',
   'Encrypted Wi-Fi / BLE OTA',
-  'Computer Vision 96,67%',
+  'Computer Vision',
 ];
 
 export const SkillsPage: React.FC<SkillsPageProps> = ({

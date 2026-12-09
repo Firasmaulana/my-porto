@@ -289,16 +289,20 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
-        {/* Top Greeting Pill */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border theme-surface shadow-sm text-xs sm:text-sm font-medium mb-4 sm:mb-6">
-          <span
-            className="w-2 h-2 rounded-full animate-pulse"
-            style={{ backgroundColor: isEmbedded ? 'var(--brand-emerald)' : '#d99b26' }}
-            aria-hidden="true"
-          />
-          <span>
-            Halo, saya <strong>Firas Maulana Lasidi, S.T., M.T.</strong>
-          </span>
+        {/* Clean Editorial Masthead (Borderless, High-Contrast, Zero Cliché Pill/Status Dot) */}
+        <div className="flex flex-col items-center gap-2 mb-5 sm:mb-7">
+          <p className="font-display text-lg sm:text-2xl font-bold tracking-tight">
+            Firas Maulana Lasidi, S.T., M.T.
+          </p>
+          <div className="flex items-center gap-3 text-xs sm:text-sm theme-text-secondary">
+            <span>Embedded Systems &amp; IoT R&amp;D</span>
+            <span
+              className="w-6 h-[1.5px] inline-block"
+              style={{ backgroundColor: isEmbedded ? 'var(--brand-accent)' : '#d99b26' }}
+              aria-hidden="true"
+            />
+            <span>Magister Teknik Elektro</span>
+          </div>
         </div>
 
         {/* =================================================================
@@ -364,15 +368,18 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                   introReady ? 'hero-portrait-enter' : 'opacity-0'
                 }`}
               >
-                <img
-                  src="/images/firas-portrait-cutout.png"
-                  alt="Potret Firas Maulana Lasidi, S.T., M.T."
-                  width={613}
-                  height={935}
-                  fetchPriority="high"
-                  draggable={false}
-                  className="bazil-cutout-portrait h-[400px] sm:h-[490px] lg:h-[560px] w-auto object-contain block select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                />
+                <picture>
+                  <source srcSet="/images/firas-portrait-cutout.webp" type="image/webp" />
+                  <img
+                    src="/images/firas-portrait-cutout.png"
+                    alt="Potret Firas Maulana Lasidi, S.T., M.T."
+                    width={767}
+                    height={1200}
+                    fetchPriority="high"
+                    draggable={false}
+                    className="bazil-cutout-portrait h-[400px] sm:h-[490px] lg:h-[560px] w-auto object-contain block select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                  />
+                </picture>
 
                 {/* Subtle zoom affordance pill on hover/focus */}
                 <span
@@ -584,13 +591,16 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
             </div>
 
             <div className="rounded-2xl overflow-hidden border theme-border theme-elevated flex items-center justify-center p-4">
-              <img
-                src="/images/firas-portrait-cutout.png"
-                alt="Potret penuh Firas Maulana Lasidi, S.T., M.T."
-                width={613}
-                height={935}
-                className="max-h-[72dvh] w-auto object-contain block"
-              />
+              <picture>
+                <source srcSet="/images/firas-portrait-cutout.webp" type="image/webp" />
+                <img
+                  src="/images/firas-portrait-cutout.png"
+                  alt="Potret penuh Firas Maulana Lasidi, S.T., M.T."
+                  width={767}
+                  height={1200}
+                  className="max-h-[72dvh] w-auto object-contain block"
+                />
+              </picture>
             </div>
           </div>
         )}
