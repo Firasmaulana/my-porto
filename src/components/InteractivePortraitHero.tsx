@@ -435,9 +435,9 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                 }`}
               >
                 <picture>
-                  <source srcSet="/images/firas-portrait-cutout.webp" type="image/webp" />
+                  <source srcSet="/images/firas-portrait-cutout.webp?v=2" type="image/webp" />
                   <img
-                    src="/images/firas-portrait-cutout.png"
+                    src="/images/firas-portrait-cutout.png?v=2"
                     alt="Potret Firas Maulana Lasidi, S.T., M.T."
                     width={767}
                     height={1200}
@@ -686,9 +686,9 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
 
             <div className="rounded-2xl overflow-hidden border theme-border theme-elevated flex items-center justify-center p-4">
               <picture>
-                <source srcSet="/images/firas-portrait-cutout.webp" type="image/webp" />
+                <source srcSet="/images/firas-portrait-cutout.webp?v=2" type="image/webp" />
                 <img
-                  src="/images/firas-portrait-cutout.png"
+                  src="/images/firas-portrait-cutout.png?v=2"
                   alt="Potret penuh Firas Maulana Lasidi, S.T., M.T."
                   width={767}
                   height={1200}
