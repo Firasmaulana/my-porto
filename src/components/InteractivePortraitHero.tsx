@@ -9,9 +9,11 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  Maximize2,
   Phone,
   ShieldCheck,
   Sparkles,
+  X,
   Zap,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
@@ -38,6 +40,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
   onCopy,
 }) => {
   const [activePersona, setActivePersona] = useState<HeroPersona>('embedded');
+  const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
 
   const sectionRef = useRef<HTMLElement>(null);
   const haloRef = useRef<HTMLDivElement>(null);
@@ -45,6 +48,22 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
   const portraitRef = useRef<HTMLDivElement>(null);
   const ghostTextRef = useRef<HTMLDivElement>(null);
   const badgeRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
+
+  const openPortraitLightbox = () => {
+    setIsLightboxOpen(true);
+    requestAnimationFrame(() => {
+      if (lightboxRef.current && !lightboxRef.current.open) {
+        lightboxRef.current.showModal();
+      }
+    });
+  };
+
+  const closePortraitLightbox = () => {
+    if (lightboxRef.current && lightboxRef.current.open) {
+      lightboxRef.current.close();
+    }
+  };
 
   // Smooth spring-lerped multi-layer cursor parallax loop (60/120fps GPU transforms)
   useEffect(() => {
@@ -89,8 +108,8 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
 
       if (relX >= 0 && relX <= rect.width && relY >= 0 && relY <= rect.height) {
         isHovered = true;
-        targetNx = (relX / rect.width - 0.5) * 2; // [-1, 1]
-        targetNy = (relY / rect.height - 0.5) * 2; // [-1, 1]
+        targetNx = (relX / rect.width - 0.5) * 2;
+        targetNy = (relY / rect.height - 0.5) * 2;
         targetPixelX = relX;
         targetPixelY = relY;
       }
@@ -115,10 +134,9 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
 
     const tick = () => {
       if (isVisible) {
-        // Gentle idle float when pointer is outside hero
         const time = performance.now() * 0.0012;
-        const idleX = isHovered ? 0 : Math.sin(time) * 0.16;
-        const idleY = isHovered ? 0 : Math.cos(time * 0.8) * 0.12;
+        const idleX = isHovered ? 0 : Math.sin(time) * 0.14;
+        const idleY = isHovered ? 0 : Math.cos(time * 0.8) * 0.1;
 
         currentNx += (targetNx + idleX - currentNx) * 0.085;
         currentNy += (targetNy + idleY - currentNy) * 0.085;
@@ -126,23 +144,23 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
         currentPixelY += (targetPixelY - currentPixelY) * 0.1;
 
         if (haloRef.current) {
-          haloRef.current.style.transform = `translate3d(${(currentPixelX - 260).toFixed(1)}px, ${(currentPixelY - 260).toFixed(1)}px, 0)`;
+          haloRef.current.style.transform = `translate3d(${(currentPixelX - 280).toFixed(1)}px, ${(currentPixelY - 280).toFixed(1)}px, 0)`;
         }
 
         if (backTextRef.current) {
-          backTextRef.current.style.transform = `translate3d(${(-currentNx * 14).toFixed(1)}px, ${(-currentNy * 8).toFixed(1)}px, 0)`;
+          backTextRef.current.style.transform = `translate3d(${(-currentNx * 16).toFixed(1)}px, ${(-currentNy * 9).toFixed(1)}px, 0)`;
         }
 
         if (portraitRef.current) {
-          const rx = (-currentNy * 8.5).toFixed(2);
-          const ry = (currentNx * 9.5).toFixed(2);
-          const tx = (currentNx * 22).toFixed(1);
-          const ty = (currentNy * 16).toFixed(1);
+          const rx = (-currentNy * 6.5).toFixed(2);
+          const ry = (currentNx * 7.5).toFixed(2);
+          const tx = (currentNx * 24).toFixed(1);
+          const ty = (currentNy * 14).toFixed(1);
           portraitRef.current.style.transform = `perspective(1100px) translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg)`;
         }
 
         if (ghostTextRef.current) {
-          ghostTextRef.current.style.transform = `translate3d(${(-currentNx * 14).toFixed(1)}px, ${(-currentNy * 8).toFixed(1)}px, 0)`;
+          ghostTextRef.current.style.transform = `translate3d(${(-currentNx * 16).toFixed(1)}px, ${(-currentNy * 9).toFixed(1)}px, 0)`;
         }
 
         badgeRefs.current.forEach((el, idx) => {
@@ -185,7 +203,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           label: 'AQMS Tersertifikasi KLH',
           sublabel: 'Lulus Uji Resmi Agu 2025',
           page: 'proyek',
-          positionClass: 'lg:top-[16%] lg:left-[2%]',
+          positionClass: 'lg:top-[14%] lg:left-[1%]',
           icon: ShieldCheck,
         },
         {
@@ -193,7 +211,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           label: 'HVAS & Flow Recorder',
           sublabel: 'Custom PCB & Firmware C++17',
           page: 'pengalaman',
-          positionClass: 'lg:bottom-[18%] lg:left-[4%]',
+          positionClass: 'lg:bottom-[14%] lg:left-[3%]',
           icon: Cpu,
         },
         {
@@ -201,7 +219,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           label: 'FreeRTOS + LVGL GUI',
           sublabel: 'Closed-Loop PID & OTA',
           page: 'keahlian',
-          positionClass: 'lg:top-[20%] lg:right-[2%]',
+          positionClass: 'lg:top-[18%] lg:right-[1%]',
           icon: Sparkles,
         },
         {
@@ -209,7 +227,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           label: '2 Tahun R&D Industri',
           sublabel: 'PT Artium Multikarya',
           page: 'pengalaman',
-          positionClass: 'lg:bottom-[15%] lg:right-[4%]',
+          positionClass: 'lg:bottom-[12%] lg:right-[3%]',
           icon: Zap,
         },
       ]
@@ -219,7 +237,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           label: 'Magister S2 (IPK 3.60)',
           sublabel: 'Energi Terbarukan — Tel-U',
           page: 'akademik',
-          positionClass: 'lg:top-[16%] lg:left-[2%]',
+          positionClass: 'lg:top-[14%] lg:left-[1%]',
           icon: GraduationCap,
         },
         {
@@ -227,7 +245,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           label: 'Hybrid BO-DRL MPPT',
           sublabel: 'Optimasi AI Sistem PV',
           page: 'proyek',
-          positionClass: 'lg:bottom-[18%] lg:left-[4%]',
+          positionClass: 'lg:bottom-[14%] lg:left-[3%]',
           icon: Zap,
         },
         {
@@ -235,7 +253,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           label: 'Publikasi Jurnal Emitor',
           sublabel: 'Vol. 26 No. 2 (Juli 2026)',
           page: 'akademik',
-          positionClass: 'lg:top-[20%] lg:right-[2%]',
+          positionClass: 'lg:top-[18%] lg:right-[1%]',
           icon: Sparkles,
         },
         {
@@ -243,7 +261,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           label: 'Simulasi PVSyst & Daya',
           sublabel: 'Sistem Fotovoltaik Dinamis',
           page: 'keahlian',
-          positionClass: 'lg:bottom-[15%] lg:right-[4%]',
+          positionClass: 'lg:bottom-[12%] lg:right-[3%]',
           icon: ShieldCheck,
         },
       ];
@@ -251,7 +269,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-b theme-border pt-8 pb-14 sm:pt-12 sm:pb-20"
+      className="relative overflow-hidden border-b theme-border pt-8 pb-14 sm:pt-10 sm:pb-20"
     >
       {/* Subtle Interactive Pixel Grid Trail */}
       <PixelTrailCanvas />
@@ -260,17 +278,17 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
       <div
         ref={haloRef}
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 w-[520px] h-[520px] rounded-full blur-3xl opacity-35 transition-colors duration-700 will-change-transform no-print"
+        className="pointer-events-none absolute top-0 left-0 w-[560px] h-[560px] rounded-full blur-3xl opacity-35 transition-colors duration-700 will-change-transform no-print"
         style={{
           background: isEmbedded
-            ? 'radial-gradient(circle, color-mix(in oklab, var(--brand-accent) 45%, transparent) 0%, transparent 70%)'
-            : 'radial-gradient(circle, rgba(236, 208, 111, 0.55) 0%, transparent 70%)',
+            ? 'radial-gradient(circle, color-mix(in oklab, var(--brand-accent) 48%, transparent) 0%, transparent 70%)'
+            : 'radial-gradient(circle, rgba(236, 208, 111, 0.58) 0%, transparent 70%)',
         }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
-        {/* Top Greeting Pill (Bazil-style friendly editorial intro) */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border theme-surface shadow-sm text-xs sm:text-sm font-medium mb-5 sm:mb-7">
+        {/* Top Greeting Pill */}
+        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border theme-surface shadow-sm text-xs sm:text-sm font-medium mb-4 sm:mb-6">
           <span
             className="w-2 h-2 rounded-full animate-pulse"
             style={{ backgroundColor: isEmbedded ? 'var(--brand-emerald)' : '#d99b26' }}
@@ -282,16 +300,19 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
         </div>
 
         {/* =================================================================
-            CENTERED INTERACTIVE BAZIL-STYLE PORTRAIT & DUAL TYPOGRAPHY STAGE
+            CENTERED TRANSPARENT CUTOUT PORTRAIT & DUAL TYPOGRAPHY STAGE
            ================================================================= */}
-        <div className="relative w-full max-w-5xl min-h-[390px] sm:min-h-[470px] lg:min-h-[520px] flex items-center justify-center my-2">
-          {/* Layer 1: Giant Interactive Split Display Titles (Behind Portrait) */}
+        <div className="relative w-full max-w-5xl min-h-[430px] sm:min-h-[520px] lg:min-h-[580px] flex items-center justify-center my-1">
+          {/* Layer 1: Giant Interactive Split Display Titles (Behind Cutout) */}
           <h1
             id="page-heading"
             tabIndex={-1}
             className="relative z-10 w-full flex flex-col items-center justify-center gap-1 sm:gap-2 outline-none select-none"
           >
-            <div ref={backTextRef} className="flex flex-col items-center gap-1 sm:gap-2 will-change-transform">
+            <div
+              ref={backTextRef}
+              className="flex flex-col items-center gap-1 sm:gap-2 will-change-transform"
+            >
               <button
                 type="button"
                 onMouseEnter={() => setActivePersona('embedded')}
@@ -320,51 +341,50 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
             </div>
           </h1>
 
-          {/* Layer 2: Cursor-Tracking 3D Framed Portrait of Firas */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-20">
+          {/* Layer 2: Large Background-Free Transparent Cutout Portrait of Firas */}
+          <div className="pointer-events-none absolute inset-0 flex items-end justify-center z-20">
             <div
               ref={portraitRef}
-              onClick={() =>
-                setActivePersona((prev) => (prev === 'embedded' ? 'energy' : 'embedded'))
-              }
-              data-cursor="Firas M. Lasidi"
-              className="pointer-events-auto cursor-pointer relative w-[215px] sm:w-[270px] lg:w-[305px] aspect-[4/5] rounded-[2rem] overflow-hidden bazil-portrait-frame will-change-transform transition-shadow duration-500"
-              style={{
-                backgroundColor: '#f1f3f5',
-              }}
+              className="pointer-events-auto relative group will-change-transform flex items-end justify-center"
             >
-              <img
-                src="/images/firas-portrait.jpg"
-                alt="Potret Firas Maulana Lasidi, S.T., M.T."
-                width={480}
-                height={600}
-                fetchPriority="high"
-                className="w-full h-full object-cover object-top block select-none transition-transform duration-500 hover:scale-[1.03]"
-                draggable={false}
-              />
-
-              {/* Subtle Editorial Bottom Gradient & Live Mode Tag inside Portrait */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex items-end justify-between p-3.5"
+              <button
+                type="button"
+                onClick={openPortraitLightbox}
+                aria-label="Perbesar foto potret Firas Maulana Lasidi"
+                data-cursor="Perbesar Foto"
+                className="relative bg-transparent border-0 p-0 cursor-zoom-in focus-visible:outline-offset-4 rounded-2xl"
               >
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-white/95 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15">
-                  {isEmbedded ? 'Embedded & IoT R&D' : 'Renewable Energy AI'}
-                </span>
-                <span
-                  className="w-2.5 h-2.5 rounded-full border border-white/60"
-                  style={{ backgroundColor: isEmbedded ? '#34d399' : '#ecd06f' }}
+                <img
+                  src="/images/firas-portrait-cutout.png"
+                  alt="Potret Firas Maulana Lasidi, S.T., M.T."
+                  width={613}
+                  height={935}
+                  fetchPriority="high"
+                  draggable={false}
+                  className="bazil-cutout-portrait h-[400px] sm:h-[490px] lg:h-[560px] w-auto object-contain block select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                 />
-              </div>
+
+                {/* Subtle zoom affordance pill on hover/focus */}
+                <span
+                  aria-hidden="true"
+                  className="no-print absolute bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border theme-surface/90 backdrop-blur-md text-[11px] font-mono font-semibold shadow-lg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 whitespace-nowrap"
+                >
+                  <Maximize2 className="w-3 h-3" style={{ color: 'var(--brand-accent)' }} />
+                  <span>Perbesar Foto</span>
+                </span>
+              </button>
             </div>
           </div>
 
-          {/* Layer 3: Crisp Hollow Ghost Outline Typography Weaving IN FRONT of Portrait */}
+          {/* Layer 3: Subtle Hollow Ghost Outline Typography Weaving Across Portrait */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
           >
-            <div ref={ghostTextRef} className="flex flex-col items-center gap-1 sm:gap-2 will-change-transform">
+            <div
+              ref={ghostTextRef}
+              className="flex flex-col items-center gap-1 sm:gap-2 will-change-transform"
+            >
               <span className="bazil-ghost-overlay">Embedded Engineer</span>
               <span className="bazil-ghost-overlay">&amp; Energy Researcher</span>
             </div>
@@ -439,14 +459,14 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           </button>
         </div>
 
-        {/* Subtitle & Location Tagline */}
+        {/* Subtitle & Tagline */}
         <p className="mt-5 text-sm sm:text-base theme-text-secondary max-w-2xl leading-relaxed">
           {isEmbedded
             ? 'Merancang perangkat keras elektronika, PCB kustom, dan firmware sistem tertanam berpresisi tinggi untuk instrumen pemantauan lingkungan tersertifikasi KLH.'
             : 'Lulusan Magister (S2) Teknik Elektro spesialisasi Energi Terbarukan — riset optimasi MPPT fotovoltaik berbasis AI (Hybrid BO-DRL) dan simulasi sistem energi PVSyst.'}
         </p>
 
-        {/* Bazil-Inspired Centered Magnetic Action Row */}
+        {/* Centered Magnetic Action Row */}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Magnetic strength={0.22}>
             <button
@@ -511,9 +531,57 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
           <span>{portfolioData.contact.location}</span>
           <span className="hidden sm:inline opacity-40">•</span>
-          <span className="hidden sm:inline">Arahkan kursor pada judul &amp; foto untuk interaksi</span>
+          <span className="hidden sm:inline">Klik foto untuk memperbesar</span>
         </div>
       </div>
+
+      {/* Native <dialog> Full-Size Portrait Lightbox */}
+      <dialog
+        ref={lightboxRef}
+        data-lenis-prevent
+        className="spec-dialog"
+        aria-labelledby="portrait-lightbox-title"
+        onClose={() => setIsLightboxOpen(false)}
+        onClick={(e) => {
+          if (e.target === lightboxRef.current) {
+            closePortraitLightbox();
+          }
+        }}
+      >
+        {isLightboxOpen && (
+          <div className="p-5 sm:p-6 space-y-4">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h2 id="portrait-lightbox-title" className="font-bold text-base sm:text-lg">
+                  {portfolioData.name}
+                </h2>
+                <p className="text-xs sm:text-sm theme-text-secondary">
+                  {portfolioData.titles.join(' · ')}
+                </p>
+              </div>
+              <form method="dialog">
+                <button
+                  type="submit"
+                  aria-label="Tutup pratinjau foto"
+                  className="p-2 rounded-full border theme-elevated hover:opacity-80"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </form>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden border theme-border theme-elevated flex items-center justify-center p-4">
+              <img
+                src="/images/firas-portrait-cutout.png"
+                alt="Potret penuh Firas Maulana Lasidi, S.T., M.T."
+                width={613}
+                height={935}
+                className="max-h-[72dvh] w-auto object-contain block"
+              />
+            </div>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 };

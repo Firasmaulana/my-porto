@@ -208,6 +208,12 @@ p, li {
   -webkit-text-stroke: 1.5px transparent;
 }
 
+.bazil-cutout-portrait {
+  mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
+  filter: drop-shadow(0 26px 40px rgba(11, 11, 15, 0.34));
+}
+
 .bazil-ghost-overlay {
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   font-size: clamp(2.5rem, 6.8vw, 6.2rem);
@@ -215,14 +221,9 @@ p, li {
   line-height: 0.98;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1.2px color-mix(in oklab, #ffffff 78%, transparent);
+  -webkit-text-stroke: 1.2px color-mix(in oklab, var(--text-primary) 42%, transparent);
   user-select: none;
   pointer-events: none;
-}
-
-.bazil-portrait-frame {
-  box-shadow: 0 32px 70px -24px rgba(11, 11, 15, 0.42);
-  border: 1px solid color-mix(in oklab, var(--border-accent) 75%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
