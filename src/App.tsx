@@ -504,8 +504,14 @@ export const App: React.FC = () => {
               {portfolioData.contact.email}
             </a>
             <span>·</span>
-            <a href={`tel:${portfolioData.contact.phone}`} className="hover:underline">
-              {portfolioData.contact.phone}
+            <a
+              href={portfolioData.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Chat WA ↗"
+              className="hover:underline"
+            >
+              WhatsApp {portfolioData.contact.phone}
             </a>
             <span>·</span>
             <a

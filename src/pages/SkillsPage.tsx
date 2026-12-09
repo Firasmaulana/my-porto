@@ -309,26 +309,23 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
               </div>
             </button>
 
-            <button
-              type="button"
-              onClick={() => onCopy(portfolioData.contact.phone, 'Nomor Telepon')}
-              data-cursor={copiedField === 'Nomor Telepon' ? 'Tersalin ✓' : 'Salin'}
-              className="p-4 rounded-2xl border theme-elevated text-left space-y-1.5 hover:opacity-90 transition-opacity"
+            <a
+              href={portfolioData.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Chat WA ↗"
+              className="p-4 rounded-2xl border theme-elevated text-left space-y-1.5 hover:opacity-90 transition-opacity block"
             >
               <div className="flex items-center justify-between text-xs theme-text-muted">
                 <span className="inline-flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5" aria-hidden="true" /> Telepon / WhatsApp
+                  <Phone className="w-3.5 h-3.5" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" /> WhatsApp Chat
                 </span>
-                {copiedField === 'Nomor Telepon' ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
-                )}
+                <ExternalLink className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
               </div>
-              <div className="font-mono text-xs font-semibold">
-                {copiedField === 'Nomor Telepon' ? 'Berhasil Disalin!' : portfolioData.contact.phone}
+              <div className="font-mono text-xs font-semibold" style={{ color: 'var(--brand-emerald)' }}>
+                {portfolioData.contact.phone}
               </div>
-            </button>
+            </a>
 
             <a
               href={portfolioData.contact.linkedinUrl}

@@ -164,19 +164,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </Magnetic>
 
                 <Magnetic strength={0.16}>
-                  <button
-                    type="button"
-                    onClick={() => onCopy(portfolioData.contact.phone, 'Nomor Telepon')}
-                    data-cursor={copiedField === 'Nomor Telepon' ? 'Tersalin ✓' : 'Salin HP'}
-                    className="inline-flex items-center gap-2 px-4 py-3 rounded-full border text-xs font-mono theme-surface hover:opacity-90 transition-opacity"
+                  <a
+                    href={portfolioData.contact.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="Chat WA ↗"
+                    className="kinetic-trigger interactive-pill inline-flex items-center gap-2 px-4 py-3 rounded-full border text-xs font-mono theme-surface hover:opacity-90 transition-opacity"
                   >
-                    {copiedField === 'Nomor Telepon' ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-                    ) : (
-                      <Phone className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
-                    )}
-                    <span>{copiedField === 'Nomor Telepon' ? 'Tersalin!' : portfolioData.contact.phone}</span>
-                  </button>
+                    <Phone className="w-3.5 h-3.5" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
+                    <KineticText text={`WhatsApp (${portfolioData.contact.phone})`} />
+                    <ExternalLink className="w-3 h-3 opacity-55" aria-hidden="true" />
+                  </a>
                 </Magnetic>
 
                 <Magnetic strength={0.16}>
@@ -209,8 +207,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
-          {/* 4 Key Impact Metrics Strip */}
-          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4" role="list">
+          {/* 3 Key Credentials Strip (Pengalaman Kerja, IPK S2, IPK S1) */}
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4" role="list">
             {portfolioData.stats.map((stat, idx) => (
               <li key={stat.label}>
                 <Reveal delayMs={idx * 60}>

@@ -1,5 +1,6 @@
 export interface ContactInfo {
   phone: string;
+  whatsappUrl: string;
   email: string;
   location: string;
   linkedinLabel: string;
@@ -120,6 +121,8 @@ export const portfolioData: PortfolioData = {
     'Merancang, mengembangkan, dan menguji instrumen pemantauan lingkungan berpresisi tinggi serta optimasi sistem energi terbarukan berbasis kecerdasan buatan.',
   contact: {
     phone: '+628112000137',
+    whatsappUrl:
+      'https://wa.me/628112000137?text=Halo%20Firas%2C%20saya%20tertarik%20untuk%20berdiskusi%20mengenai%20portofolio%20Anda.',
     email: 'Firas.maulana29@gmail.com',
     location: 'Tarogong Kaler, Kabupaten Garut, 44151',
     linkedinLabel: 'www.linkedin.com/in/firasmaulana21',
@@ -130,23 +133,18 @@ export const portfolioData: PortfolioData = {
   stats: [
     {
       value: '2 Tahun',
-      label: 'Pengalaman R&D Profesional',
-      sublabel: 'Embedded Systems, Elektronika & IoT',
-    },
-    {
-      value: 'KLH RI',
-      label: 'Sertifikasi Konektivitas AQMS',
-      sublabel: 'Lulus Uji Resmi Agustus 2025',
+      label: 'Pengalaman Kerja Profesional',
+      sublabel: 'R&D Embedded Systems, Elektronika & IoT',
     },
     {
       value: '3.60 / 4.00',
-      label: 'IPK Magister (S2)',
-      sublabel: 'Spesialisasi Energi Terbarukan — Tel-U',
+      label: 'IPK Magister (S2) Teknik Elektro',
+      sublabel: 'Spesialisasi Energi Terbarukan — Universitas Telkom',
     },
     {
-      value: '96,67%',
-      label: 'Akurasi Computer Vision',
-      sublabel: '29 dari 30 Data Uji Berhasil Dikenali',
+      value: '3.49 / 4.00',
+      label: 'IPK Sarjana (S1) Teknik Elektro',
+      sublabel: 'Spesialisasi Sistem Tertanam — Universitas Telkom',
     },
   ],
   featuredProjects: [

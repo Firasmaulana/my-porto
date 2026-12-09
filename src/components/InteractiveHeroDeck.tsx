@@ -15,9 +15,14 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [pixelWaveKey, setPixelWaveKey] = useState<number>(0);
   const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
+  const [dragOffset, setDragOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+
   const containerRef = useRef<HTMLDivElement>(null);
+  const dragStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
 
   const total = projects.length;
+  const activeProject = projects[activeIndex];
 
   const triggerCycle = (nextIdx: number) => {
     const normalized = ((nextIdx % total) + total) % total;
@@ -28,23 +33,74 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!hasFinePointer() || prefersReducedMotion() || !containerRef.current) return;
+    if (isDragging || !hasFinePointer() || prefersReducedMotion() || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
     setTilt({
-      rx: (0.5 - py) * 8,
-      ry: (px - 0.5) * 8,
+      rx: (0.5 - py) * 7,
+      ry: (px - 0.5) * 7,
     });
   };
 
   const handleMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0 });
+    if (!isDragging) {
+      setTilt({ rx: 0, ry: 0 });
+    }
   };
 
-  const activeProject = projects[activeIndex];
+  // Real pointer drag & click-to-inspect on the active front card
+  const handleFrontPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Ignore pointer down originating on buttons/links inside the card
+    if ((e.target as HTMLElement).closest('button, a')) return;
+    if (e.button !== 0) return;
 
-  // Pixel transition grid cells (6x4 = 24 micro-blocks for crisp Eduard Bodak pixel flash)
+    dragStartRef.current = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+    setIsDragging(true);
+    setTilt({ rx: 0, ry: 0 });
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handleFrontPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStartRef.current || dragStartRef.current.pointerId !== e.pointerId) return;
+    const dx = e.clientX - dragStartRef.current.x;
+    const dy = e.clientY - dragStartRef.current.y;
+    setDragOffset({ x: dx, y: dy });
+  };
+
+  const finishDrag = (e: React.PointerEvent<HTMLDivElement>, cancelled = false) => {
+    if (!dragStartRef.current || dragStartRef.current.pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - dragStartRef.current.x;
+    const dy = e.clientY - dragStartRef.current.y;
+    const distance = Math.hypot(dx, dy);
+
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+
+    dragStartRef.current = null;
+    setIsDragging(false);
+    setDragOffset({ x: 0, y: 0 });
+
+    if (cancelled) return;
+
+    // Horizontal swipe/drag past threshold cycles the card deck
+    if (Math.abs(dx) >= 65) {
+      if (dx < 0) {
+        triggerCycle(activeIndex + 1);
+      } else {
+        triggerCycle(activeIndex - 1);
+      }
+      return;
+    }
+
+    // Minimal movement counts as an intentional click/tap -> open spec dialog ("Bedah")
+    if (distance < 8) {
+      onInspect(activeProject);
+    }
+  };
+
   const pixelCells = Array.from({ length: 24 }, (_, idx) => idx);
 
   return (
@@ -100,22 +156,37 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
           const opacity = offset > 2 ? 0 : 1 - offset * 0.18;
           const zIndex = total - offset;
 
+          const dragRotate = Math.max(-12, Math.min(12, dragOffset.x * 0.055));
           const frontTransform = isFront
-            ? `perspective(1000px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) translate3d(0, 0, 0) scale(1)`
+            ? isDragging
+              ? `perspective(1000px) translate3d(${dragOffset.x.toFixed(1)}px, ${(dragOffset.y * 0.2).toFixed(1)}px, 0) rotateZ(${dragRotate.toFixed(2)}deg) scale(1.01)`
+              : `perspective(1000px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) translate3d(0, 0, 0) scale(1)`
             : `perspective(1000px) translate3d(${translateX}px, ${translateY}px, 0) rotateZ(${rotateZ}deg) scale(${scale})`;
 
           return (
             <div
               key={project.id}
+              onPointerDown={isFront ? handleFrontPointerDown : undefined}
+              onPointerMove={isFront ? handleFrontPointerMove : undefined}
+              onPointerUp={isFront ? (e) => finishDrag(e, false) : undefined}
+              onPointerCancel={isFront ? (e) => finishDrag(e, true) : undefined}
               onClick={() => {
                 if (!isFront) {
                   triggerCycle(idx);
                 }
               }}
-              data-cursor={isFront ? 'Tarik / Bedah' : 'Pilih Kartu'}
-              className={`absolute inset-x-0 top-0 rounded-2xl border p-6 sm:p-7 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-clip ${
+              data-cursor={
                 isFront
-                  ? 'theme-surface shadow-xl cursor-default'
+                  ? isDragging
+                    ? Math.abs(dragOffset.x) >= 65
+                      ? 'Lepas →'
+                      : 'Geser...'
+                    : 'Tarik / Bedah'
+                  : 'Pilih Kartu'
+              }
+              className={`absolute inset-x-0 top-0 rounded-2xl border p-6 sm:p-7 flex flex-col justify-between overflow-clip ${
+                isFront
+                  ? `theme-surface shadow-xl ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`
                   : 'theme-elevated cursor-pointer hover:brightness-95'
               }`}
               style={{
@@ -123,9 +194,14 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
                 transform: frontTransform,
                 opacity,
                 zIndex,
+                touchAction: isFront ? 'pan-y' : 'auto',
+                transition:
+                  isFront && isDragging
+                    ? 'none'
+                    : 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, border-color 0.25s ease',
                 pointerEvents: offset > 2 ? 'none' : 'auto',
                 borderColor: isFront
-                  ? 'color-mix(in oklab, var(--brand-accent) 35%, var(--border-subtle))'
+                  ? 'color-mix(in oklab, var(--brand-accent) 42%, var(--border-subtle))'
                   : undefined,
               }}
               aria-hidden={!isFront}
