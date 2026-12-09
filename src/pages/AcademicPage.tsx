@@ -1,9 +1,11 @@
 import React, { useState, useRef } from 'react';
 import { ArrowLeft, ArrowRight, Award, GraduationCap, Wrench, Zap } from 'lucide-react';
-import { portfolioData } from '../data/portfolio';
+import { getPortfolioData } from '../data/portfolio';
 import { ActivityPhotoGallery } from '../components/ActivityPhotoGallery';
 import { KineticText, Magnetic, Reveal, TiltCard } from '../components/MotionPrimitives';
 import { PageId } from './types';
+import { useLanguage } from '../i18n/LanguageContext';
+import { uiTextByLang } from '../i18n/uiText';
 
 interface AcademicPageProps {
   onNavigate: (page: PageId) => void;
@@ -16,14 +18,19 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
   onNavigate,
   runScopedTransition,
 }) => {
+  const { lang } = useLanguage();
+  const data = getPortfolioData(lang);
+  const ui = uiTextByLang[lang];
+  const acadUi = ui.academic;
+
   const [activeTab, setActiveTab] = useState<AcademicTab>('ALL');
   const scopeRef = useRef<HTMLDivElement>(null);
 
   const tabs: { id: AcademicTab; label: string }[] = [
-    { id: 'ALL', label: 'Semua' },
-    { id: 'pendidikan', label: 'Pendidikan (3)' },
-    { id: 'publikasi', label: 'Publikasi Jurnal (2)' },
-    { id: 'organisasi', label: 'Laboratorium & Riset (2)' },
+    { id: 'ALL', label: acadUi.tabs.all },
+    { id: 'pendidikan', label: acadUi.tabs.education },
+    { id: 'publikasi', label: acadUi.tabs.publications },
+    { id: 'organisasi', label: acadUi.tabs.organizations },
   ];
 
   return (
@@ -35,22 +42,22 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
             className="font-mono text-xs font-semibold uppercase tracking-widest block"
             style={{ color: 'var(--brand-accent)' }}
           >
-            Halaman 04 — Akademik, Publikasi &amp; Laboratorium
+            {acadUi.eyebrow}
           </span>
           <h1
             id="page-heading"
             tabIndex={-1}
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight outline-none"
           >
-            Pendidikan, Jurnal &amp; Riset
+            {acadUi.heading}
           </h1>
           <p className="text-sm sm:text-base theme-text-secondary prose-measure">
-            Riwayat pendidikan S2 &amp; S1 Teknik Elektro Universitas Telkom, publikasi jurnal ilmiah terakreditasi, serta kontribusi di laboratorium riset.
+            {acadUi.subtitle}
           </p>
         </div>
 
         {/* Interactive Sub-Filter Tabs */}
-        <div className="flex flex-wrap gap-1.5 no-print" role="group" aria-label="Filter bagian akademik">
+        <div className="flex flex-wrap gap-1.5 no-print" role="group" aria-label={acadUi.filterAria}>
           {tabs.map((tab) => {
             const isSelected = activeTab === tab.id;
             return (
@@ -81,11 +88,11 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
           <section className="space-y-5">
             <h2 className="text-xl font-bold flex items-center gap-2">
               <GraduationCap className="w-5 h-5" style={{ color: 'var(--brand-accent)' }} aria-hidden="true" />
-              <span>Pendidikan Formal</span>
+              <span>{acadUi.educationHeading}</span>
             </h2>
 
             <ul className="grid grid-cols-1 md:grid-cols-3 gap-6" role="list">
-              {portfolioData.education.map((edu, idx) => (
+              {data.education.map((edu, idx) => (
                 <li key={edu.id}>
                   <Reveal delayMs={idx * 70} className="h-full">
                     <TiltCard
@@ -102,7 +109,7 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
                               className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full text-white"
                               style={{ backgroundColor: 'var(--brand-accent)' }}
                             >
-                              IPK {edu.gpa}
+                              {acadUi.gpaPrefix} {edu.gpa}
                             </span>
                           )}
                         </div>
@@ -166,11 +173,11 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
           <section className="space-y-5">
             <h2 className="text-xl font-bold flex items-center gap-2">
               <Award className="w-5 h-5" style={{ color: 'var(--brand-accent)' }} aria-hidden="true" />
-              <span>Publikasi Jurnal Ilmiah</span>
+              <span>{acadUi.publicationsHeading}</span>
             </h2>
 
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
-              {portfolioData.publications.map((pub, idx) => (
+              {data.publications.map((pub, idx) => (
                 <li key={pub.id}>
                   <Reveal delayMs={idx * 70} className="h-full">
                     <TiltCard
@@ -230,11 +237,11 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
           <section className="space-y-5">
             <h2 className="text-xl font-bold flex items-center gap-2">
               <Wrench className="w-5 h-5" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
-              <span>Laboratorium &amp; Kelompok Riset</span>
+              <span>{acadUi.organizationsHeading}</span>
             </h2>
 
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
-              {portfolioData.organizations.map((org, idx) => (
+              {data.organizations.map((org, idx) => (
                 <li key={org.id}>
                   <Reveal delayMs={idx * 70} className="h-full">
                     <div className="rounded-3xl border theme-surface p-6 sm:p-7 space-y-5 flex flex-col justify-between h-full shadow-sm">
@@ -276,11 +283,11 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('proyek')}
-            data-cursor="← Produk R&D"
+            data-cursor={`← ${ui.routes.proyek.label}`}
             className="kinetic-trigger inline-flex items-center gap-2 px-4 py-2.5 rounded-full border theme-surface text-xs sm:text-sm font-semibold"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <KineticText text="Produk R&D" />
+            <KineticText text={acadUi.prevBtn} />
           </button>
         </Magnetic>
 
@@ -288,11 +295,11 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('keahlian')}
-            data-cursor="Keahlian →"
+            data-cursor={`${ui.routes.keahlian.label} →`}
             className="kinetic-trigger inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white shadow-sm"
             style={{ backgroundColor: 'var(--brand-accent)' }}
           >
-            <KineticText text="Lanjut: Keahlian & Kontak" />
+            <KineticText text={acadUi.nextBtn} />
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </Magnetic>

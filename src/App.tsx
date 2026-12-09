@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { flushSync } from 'react-dom';
 import Lenis from 'lenis';
 import { Printer, X } from 'lucide-react';
-import { portfolioData, ProjectDetail } from './data/portfolio';
+import { getPortfolioData, ProjectDetail } from './data/portfolio';
 import { ThemeToggle } from './components/ThemeToggle';
 import {
   CustomCursor,
@@ -23,8 +23,14 @@ import { ExperiencePage } from './pages/ExperiencePage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { AcademicPage } from './pages/AcademicPage';
 import { SkillsPage } from './pages/SkillsPage';
+import { LanguageToggle, useLanguage } from './i18n/LanguageContext';
+import { uiTextByLang } from './i18n/uiText';
 
 export const App: React.FC = () => {
+  const { lang } = useLanguage();
+  const data = getPortfolioData(lang);
+  const ui = uiTextByLang[lang];
+
   const [activePage, setActivePage] = useState<PageId>(() =>
     typeof window !== 'undefined' ? parseHashToPage(window.location.hash) : 'beranda'
   );
@@ -36,11 +42,11 @@ export const App: React.FC = () => {
     status: 'idle',
     direction: 'forward',
     code: '01',
-    label: 'Beranda',
+    label: ui.routes.beranda.label,
     key: 0,
   });
 
-  const [selectedProject, setSelectedProject] = useState<ProjectDetail | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>('');
 
@@ -49,7 +55,14 @@ export const App: React.FC = () => {
   const activePageRef = useRef<PageId>(activePage);
   activePageRef.current = activePage;
 
+  const uiRef = useRef(ui);
+  uiRef.current = ui;
+
   const transitionTimersRef = useRef<{ swap?: number; finish?: number }>({});
+
+  const selectedProject: ProjectDetail | null = selectedProjectId
+    ? data.featuredProjects.find((p) => p.id === selectedProjectId) ?? null
+    : null;
 
   // Initialize Lenis buttery-smooth inertial scroll (and auto-pause when any <dialog> is open)
   useEffect(() => {
@@ -125,11 +138,10 @@ export const App: React.FC = () => {
     }
   }, []);
 
-  // Update <title> on page change for accessibility
+  // Update <title> on page OR language change for accessibility
   useEffect(() => {
-    const meta = ROUTES.find((r) => r.id === activePage) ?? ROUTES[0];
-    document.title = meta.pageTitle;
-  }, [activePage]);
+    document.title = ui.routes[activePage].pageTitle;
+  }, [activePage, ui]);
 
   // Cleanup any active transition timers on unmount
   useEffect(() => {
@@ -140,7 +152,7 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  // Full-Screen Staggered Pixel-Curtain Page Transition (Eduard Bodak / Bazil style)
+  // Full-Screen Staggered Pixel-Curtain Page Transition
   const navigateToPage = useCallback((nextPage: PageId, updateHash = true) => {
     const current = activePageRef.current;
     if (nextPage === current) {
@@ -156,10 +168,11 @@ export const App: React.FC = () => {
     const nextIdx = ROUTES.find((r) => r.id === nextPage)?.index ?? 0;
     const direction: 'forward' | 'backward' = nextIdx >= currentIdx ? 'forward' : 'backward';
     const nextMeta = ROUTES[nextIdx] ?? ROUTES[0];
+    const nextLabel = uiRef.current.routes[nextPage].label;
 
     const commitPageSwap = () => {
       setActivePage(nextPage);
-      setLiveAnnouncement(`Berpindah ke halaman ${nextMeta.label}.`);
+      setLiveAnnouncement(uiRef.current.navAnnouncement(nextLabel));
 
       if (lenisRef.current) {
         lenisRef.current.scrollTo(0, { immediate: true });
@@ -180,28 +193,24 @@ export const App: React.FC = () => {
       });
     };
 
-    // Bypass curtain instantaneously under reduced motion
     if (prefersReducedMotion()) {
       commitPageSwap();
       return;
     }
 
-    // Cancel any mid-flight transition cleanly
     if (transitionTimersRef.current.swap) window.clearTimeout(transitionTimersRef.current.swap);
     if (transitionTimersRef.current.finish) window.clearTimeout(transitionTimersRef.current.finish);
 
     const transitionKey = Date.now();
 
-    // Phase 1: Staggered Pixel Curtain sweeps IN with destination chapter label
     setCurtainState({
       status: 'entering',
       direction,
       code: nextMeta.code,
-      label: nextMeta.label,
+      label: nextLabel,
       key: transitionKey,
     });
 
-    // Midpoint (380ms): Screen is fully covered -> swap page content & begin Curtain OUT
     transitionTimersRef.current.swap = window.setTimeout(() => {
       commitPageSwap();
 
@@ -209,11 +218,10 @@ export const App: React.FC = () => {
         status: 'exiting',
         direction,
         code: nextMeta.code,
-        label: nextMeta.label,
+        label: nextLabel,
         key: transitionKey,
       });
 
-      // Phase 2 complete (460ms after swap): Hide overlay cleanly
       transitionTimersRef.current.finish = window.setTimeout(() => {
         setCurtainState((prev) => ({ ...prev, status: 'idle' }));
       }, 460);
@@ -262,7 +270,7 @@ export const App: React.FC = () => {
   }, []);
 
   const openProjectModal = useCallback((project: ProjectDetail) => {
-    setSelectedProject(project);
+    setSelectedProjectId(project.id);
     requestAnimationFrame(() => {
       if (dialogRef.current && !dialogRef.current.open) {
         dialogRef.current.showModal();
@@ -280,12 +288,12 @@ export const App: React.FC = () => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedField(label);
-      setLiveAnnouncement(`${label} berhasil disalin ke papan klip.`);
+      setLiveAnnouncement(uiRef.current.copiedAnnouncement(label));
       setTimeout(() => {
         setCopiedField(null);
       }, 2500);
     } catch {
-      setLiveAnnouncement(`Gagal menyalin ${label}.`);
+      setLiveAnnouncement(uiRef.current.copyFailedAnnouncement(label));
     }
   }, []);
 
@@ -299,7 +307,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col relative selection:bg-indigo-500/20 pb-20">
-      {/* 1. Opening Editorial Preloader Curtain (Initial Load Intro) */}
+      {/* 1. Opening Editorial Preloader Curtain */}
       <OpeningPreloader
         onRevealStart={handlePreloaderRevealStart}
         onComplete={handlePreloaderComplete}
@@ -322,7 +330,7 @@ export const App: React.FC = () => {
 
       {/* Skip Link */}
       <a href="#page-heading" className="skip-link visually-hidden">
-        Lewati ke konten utama
+        {ui.skipToContent}
       </a>
 
       {/* =================================================================
@@ -336,7 +344,7 @@ export const App: React.FC = () => {
               e.preventDefault();
               navigateToPage('beranda');
             }}
-            data-cursor="Beranda"
+            data-cursor={ui.cursorHome}
             className="kinetic-trigger inline-flex items-center gap-2.5 font-display font-bold text-sm sm:text-base tracking-tight shrink-0"
           >
             <span
@@ -348,10 +356,11 @@ export const App: React.FC = () => {
           </a>
 
           {/* Primary Top Page Links (Desktop) */}
-          <nav aria-label="Utama" className="hidden md:block">
+          <nav aria-label={ui.navMainAria} className="hidden md:block">
             <ul className="flex items-center gap-1" role="list">
               {ROUTES.map((route) => {
                 const isActive = activePage === route.id;
+                const routeLabel = ui.routes[route.id].label;
                 return (
                   <li key={route.id}>
                     <a
@@ -377,7 +386,7 @@ export const App: React.FC = () => {
                       }
                     >
                       <span className="font-mono text-[10px] opacity-60">{route.code}</span>
-                      <KineticText text={route.label} />
+                      <KineticText text={routeLabel} />
                     </a>
                   </li>
                 );
@@ -385,17 +394,19 @@ export const App: React.FC = () => {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2 no-print shrink-0">
+          {/* Language (ID/EN), Theme, and Print Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2 no-print shrink-0">
+            <LanguageToggle />
             <ThemeToggle />
             <Magnetic strength={0.18}>
               <button
                 type="button"
                 onClick={() => window.print()}
-                data-cursor="Cetak"
+                data-cursor={ui.cursorPrint}
                 className="kinetic-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold theme-surface hover:opacity-90 transition-opacity"
               >
                 <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-                <KineticText text="Cetak" className="hidden sm:inline-flex" />
+                <KineticText text={ui.printLabel} className="hidden sm:inline-flex" />
               </button>
             </Magnetic>
           </div>
@@ -465,7 +476,7 @@ export const App: React.FC = () => {
         data-lenis-prevent
         className="spec-dialog"
         aria-labelledby="modal-project-title"
-        onClose={() => setSelectedProject(null)}
+        onClose={() => setSelectedProjectId(null)}
         onClick={(e) => {
           if (e.target === dialogRef.current) {
             closeProjectModal();
@@ -495,7 +506,7 @@ export const App: React.FC = () => {
               <form method="dialog">
                 <button
                   type="submit"
-                  aria-label="Tutup dialog spesifikasi"
+                  aria-label={ui.modal.closeAria}
                   className="p-2 rounded-full border theme-elevated hover:opacity-80"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
@@ -513,7 +524,7 @@ export const App: React.FC = () => {
                   className="font-mono text-xs uppercase tracking-wider font-bold"
                   style={{ color: 'var(--brand-accent)' }}
                 >
-                  Arsitektur Teknis &amp; Implementasi R&amp;D
+                  {ui.modal.archHeading}
                 </h3>
                 <ul className="space-y-2 text-sm theme-text-secondary list-disc pl-5">
                   {selectedProject.architectureHighlights.map((hl, idx) => (
@@ -529,7 +540,7 @@ export const App: React.FC = () => {
                   className="font-mono text-xs uppercase tracking-wider font-bold"
                   style={{ color: 'var(--brand-accent)' }}
                 >
-                  Spesifikasi Perangkat Keras &amp; Modul
+                  {ui.modal.specsHeading}
                 </h3>
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {selectedProject.hardwareSpecs.map((spec) => (
@@ -550,7 +561,7 @@ export const App: React.FC = () => {
                   className="font-mono text-xs font-bold"
                   style={{ color: 'var(--brand-emerald)' }}
                 >
-                  OUTPUT &amp; VALIDASI:
+                  {ui.modal.outputLabel}
                 </span>
                 <span className="text-xs sm:text-sm font-semibold">{selectedProject.impact}</span>
               </div>
@@ -563,7 +574,7 @@ export const App: React.FC = () => {
                   className="px-5 py-2 rounded-full text-xs font-semibold text-white"
                   style={{ backgroundColor: 'var(--brand-accent)' }}
                 >
-                  Tutup Spesifikasi
+                  {ui.modal.closeBtn}
                 </button>
               </form>
             </div>
@@ -577,25 +588,25 @@ export const App: React.FC = () => {
       <footer className="border-t theme-border theme-surface mt-auto">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs theme-text-muted">
           <p className="font-medium">
-            © {new Date().getFullYear()} {portfolioData.name}
+            © {new Date().getFullYear()} {data.name}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 font-mono">
-            <a href={`mailto:${portfolioData.contact.email}`} className="hover:underline">
-              {portfolioData.contact.email}
+            <a href={`mailto:${data.contact.email}`} className="hover:underline">
+              {data.contact.email}
             </a>
             <span>·</span>
             <a
-              href={portfolioData.contact.whatsappUrl}
+              href={data.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              data-cursor="Chat WA ↗"
+              data-cursor={ui.cursorChatWa}
               className="hover:underline"
             >
-              WhatsApp {portfolioData.contact.phone}
+              WhatsApp {data.contact.phone}
             </a>
             <span>·</span>
             <a
-              href={portfolioData.contact.linkedinUrl}
+              href={data.contact.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:underline"

@@ -1,8 +1,10 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
-import { portfolioData, ProjectDetail } from '../data/portfolio';
+import { getPortfolioData, ProjectDetail } from '../data/portfolio';
 import { KineticText, Magnetic, Reveal, TiltCard } from '../components/MotionPrimitives';
 import { PageId } from './types';
+import { useLanguage } from '../i18n/LanguageContext';
+import { uiTextByLang } from '../i18n/uiText';
 
 interface ProjectsPageProps {
   onNavigate: (page: PageId) => void;
@@ -13,6 +15,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   onNavigate,
   onInspectProject,
 }) => {
+  const { lang } = useLanguage();
+  const data = getPortfolioData(lang);
+  const ui = uiTextByLang[lang];
+  const projUi = ui.projects;
+
   return (
     <div className="page-view-shell max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
       {/* Page Header */}
@@ -22,32 +29,32 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             className="font-mono text-xs font-semibold uppercase tracking-widest block"
             style={{ color: 'var(--brand-accent)' }}
           >
-            Halaman 03 — Produk R&amp;D &amp; Sistem Kendali
+            {projUi.eyebrow}
           </span>
           <h1
             id="page-heading"
             tabIndex={-1}
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight outline-none"
           >
-            Instrumen &amp; Riset Unggulan
+            {projUi.heading}
           </h1>
           <p className="text-sm sm:text-base theme-text-secondary prose-measure">
-            Klik pada kartu proyek untuk membedah spesifikasi perangkat keras, arsitektur firmware, serta validasi sertifikasi secara lengkap.
+            {projUi.subtitle}
           </p>
         </div>
         <span className="font-mono text-xs theme-text-muted shrink-0">
-          {portfolioData.featuredProjects.length} Sistem Teruji
+          {projUi.testedCount(data.featuredProjects.length)}
         </span>
       </div>
 
       {/* 3D Tactile Project Cards Grid */}
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
-        {portfolioData.featuredProjects.map((project, idx) => (
+        {data.featuredProjects.map((project, idx) => (
           <li key={project.id}>
             <Reveal delayMs={idx * 70} className="h-full">
               <TiltCard
                 maxTilt={4.2}
-                cursorLabel="Bedah →"
+                cursorLabel={ui.deck.cursorSpecs}
                 onClick={() => onInspectProject(project)}
                 className="rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6 h-full cursor-pointer"
               >
@@ -106,11 +113,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                         e.stopPropagation();
                         onInspectProject(project);
                       }}
-                      aria-label={`Bedah arsitektur ${project.title}`}
+                      aria-label={projUi.inspectAria(project.title)}
                       className="kinetic-trigger shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white shadow-sm"
                       style={{ backgroundColor: 'var(--brand-accent)' }}
                     >
-                      <KineticText text="Spesifikasi" />
+                      <KineticText text={projUi.ctaSpecs} />
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
                   </div>
@@ -127,11 +134,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('pengalaman')}
-            data-cursor="← Pengalaman"
+            data-cursor={`← ${ui.routes.pengalaman.label}`}
             className="kinetic-trigger inline-flex items-center gap-2 px-4 py-2.5 rounded-full border theme-surface text-xs sm:text-sm font-semibold"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <KineticText text="Pengalaman Kerja" />
+            <KineticText text={projUi.prevBtn} />
           </button>
         </Magnetic>
 
@@ -139,11 +146,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('akademik')}
-            data-cursor="Akademik →"
+            data-cursor={`${ui.routes.akademik.label} →`}
             className="kinetic-trigger inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white shadow-sm"
             style={{ backgroundColor: 'var(--brand-accent)' }}
           >
-            <KineticText text="Lanjut: Akademik & Riset" />
+            <KineticText text={projUi.nextBtn} />
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </Magnetic>

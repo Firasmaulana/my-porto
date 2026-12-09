@@ -2,6 +2,8 @@ import React, { useState, useRef } from 'react';
 import { Camera, ImagePlus, RotateCcw, Maximize2, X } from 'lucide-react';
 import { ActivityPhotoSlot } from '../data/portfolio';
 import { TiltCard, KineticText } from './MotionPrimitives';
+import { useLanguage } from '../i18n/LanguageContext';
+import { uiTextByLang } from '../i18n/uiText';
 
 interface ActivityPhotoGalleryProps {
   photos: ActivityPhotoSlot[];
@@ -12,6 +14,8 @@ export const ActivityPhotoGallery: React.FC<ActivityPhotoGalleryProps> = ({
   photos,
   sectionLabel,
 }) => {
+  const { lang } = useLanguage();
+  const ui = uiTextByLang[lang].gallery;
   const [previewUrls, setPreviewUrls] = useState<Record<string, string>>({});
   const [lightboxItem, setLightboxItem] = useState<{
     title: string;
@@ -85,11 +89,9 @@ export const ActivityPhotoGallery: React.FC<ActivityPhotoGalleryProps> = ({
           style={{ color: 'var(--brand-accent)' }}
         >
           <Camera className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Dokumentasi Kegiatan</span>
+          <span>{ui.heading}</span>
         </div>
-        <span className="text-xs theme-text-muted no-print">
-          Klik tombol di dalam bingkai untuk pratinjau foto lokal
-        </span>
+        <span className="text-xs theme-text-muted no-print">{ui.hint}</span>
       </div>
 
       <ul className={`grid ${gridColsClass} gap-4`} role="list">
@@ -101,7 +103,7 @@ export const ActivityPhotoGallery: React.FC<ActivityPhotoGalleryProps> = ({
             <li key={slot.id} className="flex flex-col">
               <TiltCard
                 maxTilt={3.2}
-                cursorLabel={activeImageUrl ? 'Perbesar' : 'Unggah Foto'}
+                cursorLabel={activeImageUrl ? ui.cursorEnlarge : ui.cursorUpload}
                 className="rounded-xl flex flex-col justify-between h-full"
               >
                 <figure className="flex flex-col justify-between h-full relative z-10">
@@ -130,17 +132,17 @@ export const ActivityPhotoGallery: React.FC<ActivityPhotoGalleryProps> = ({
                             <button
                               type="button"
                               onClick={() => fileInputRefs.current[slot.id]?.click()}
-                              aria-label={`Ganti foto untuk ${slot.title}`}
+                              aria-label={ui.replacePhotoAria(slot.title)}
                               className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-sm text-white text-xs font-medium hover:bg-black inline-flex items-center gap-1 border border-white/15"
                             >
                               <ImagePlus className="w-3 h-3" aria-hidden="true" />
-                              <span>Ganti</span>
+                              <span>{ui.replacePhoto}</span>
                             </button>
                             {isLocalPreview && (
                               <button
                                 type="button"
                                 onClick={() => handleResetSlot(slot.id)}
-                                aria-label={`Reset pratinjau foto ${slot.title}`}
+                                aria-label={ui.resetPhotoAria(slot.title)}
                                 className="p-1.5 rounded-full bg-rose-950/85 text-rose-200 hover:bg-rose-900 border border-rose-400/30"
                               >
                                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -152,11 +154,11 @@ export const ActivityPhotoGallery: React.FC<ActivityPhotoGalleryProps> = ({
                             <button
                               type="button"
                               onClick={() => openLightbox(slot.title, slot.caption, activeImageUrl)}
-                              aria-label={`Perbesar foto ${slot.title}`}
+                              aria-label={ui.enlargePhotoAria(slot.title)}
                               className="px-3 py-1 rounded-full bg-white text-slate-900 text-xs font-semibold hover:bg-white/90 inline-flex items-center gap-1.5 shadow-sm"
                             >
                               <Maximize2 className="w-3 h-3" aria-hidden="true" />
-                              <span>Perbesar</span>
+                              <span>{ui.enlargePhoto}</span>
                             </button>
                           </div>
                         </div>
@@ -173,12 +175,12 @@ export const ActivityPhotoGallery: React.FC<ActivityPhotoGalleryProps> = ({
                           <button
                             type="button"
                             onClick={() => fileInputRefs.current[slot.id]?.click()}
-                            aria-label={`Pilih foto pratinjau untuk ${slot.title} (${sectionLabel})`}
+                            aria-label={ui.addPhotoAria(slot.title, sectionLabel)}
                             className="kinetic-trigger no-print inline-flex items-center gap-2 px-3.5 py-2 rounded-full border theme-surface text-xs font-semibold shadow-sm transition-transform hover:scale-[1.03] active:scale-95"
                             style={{ color: 'var(--brand-accent)' }}
                           >
                             <ImagePlus className="w-3.5 h-3.5" aria-hidden="true" />
-                            <KineticText text="Tambah Foto" />
+                            <KineticText text={ui.addPhoto} />
                           </button>
                           <span className="text-[11px] font-mono theme-text-muted px-2 truncate max-w-full">
                             {slot.suggestedPath}
@@ -186,7 +188,7 @@ export const ActivityPhotoGallery: React.FC<ActivityPhotoGalleryProps> = ({
                         </div>
 
                         <div className="text-[10px] font-mono theme-text-muted text-right">
-                          Template Siap Isi
+                          {ui.readySlot}
                         </div>
                       </div>
                     )}
@@ -246,7 +248,7 @@ export const ActivityPhotoGallery: React.FC<ActivityPhotoGalleryProps> = ({
               <form method="dialog">
                 <button
                   type="submit"
-                  aria-label="Tutup pratinjau foto"
+                  aria-label={ui.closeLightboxAria}
                   className="p-2 rounded-full border theme-elevated hover:opacity-80"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />

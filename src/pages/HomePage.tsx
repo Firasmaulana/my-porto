@@ -6,7 +6,7 @@ import {
   GraduationCap,
   Layers,
 } from 'lucide-react';
-import { portfolioData, ProjectDetail } from '../data/portfolio';
+import { getPortfolioData, ProjectDetail } from '../data/portfolio';
 import {
   KineticText,
   TiltCard,
@@ -15,6 +15,8 @@ import {
 import { InteractivePortraitHero } from '../components/InteractivePortraitHero';
 import { InteractiveHeroDeck } from '../components/InteractiveHeroDeck';
 import { PageId } from './types';
+import { useLanguage } from '../i18n/LanguageContext';
+import { uiTextByLang } from '../i18n/uiText';
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
@@ -24,51 +26,15 @@ interface HomePageProps {
   introReady: boolean;
 }
 
-const portalCards: {
-  page: PageId;
-  code: string;
-  title: string;
-  description: string;
-  highlight: string;
-  icon: React.FC<{ className?: string; 'aria-hidden'?: boolean }>;
-}[] = [
-  {
-    page: 'pengalaman',
-    code: '02',
-    title: 'Pengalaman Kerja & Foto',
-    description:
-      'PT Artium Multikarya Indonesia (R&D Staff), PT PLN (Persero) UP3 Bandung, & Wirausaha Mandiri — lengkap dengan galeri dokumentasi kegiatan.',
-    highlight: '3 Pengalaman • 7 Slot Foto Kegiatan',
-    icon: Briefcase,
-  },
-  {
-    page: 'proyek',
-    code: '03',
-    title: 'Produk R&D & Sistem Kendali',
-    description:
-      'Bedah arsitektur AQMS tersertifikasi KLH, HVAS Digital Flow Recorder (DFR25-A0), Personal Air Pump PID/OTA, dan Hybrid BO-DRL MPPT.',
-    highlight: '4 Sistem Unggulan • Spesifikasi Lengkap',
-    icon: Cpu,
-  },
-  {
-    page: 'akademik',
-    code: '04',
-    title: 'Pendidikan, Publikasi & Lab',
-    description:
-      'S2 Energi Terbarukan (IPK 3.60) & S1 Sistem Tertanam Universitas Telkom, publikasi Emitor & Serambi Engineering, serta Lab Sensor & APTRG.',
-    highlight: '2 Jurnal Ilmiah • 2 Laboratorium Riset',
-    icon: GraduationCap,
-  },
-  {
-    page: 'keahlian',
-    code: '05',
-    title: 'Matriks Keahlian & Kontak',
-    description:
-      'Telusuri 6 modul kompetensi interaktif (Energi Terbarukan, Embedded Systems, PCB EasyEDA, PID/MPC/AI, CAD/3D/CNC) dan kanal kolaborasi langsung.',
-    highlight: '6 Modul Kompetensi • Pencarian Instan',
-    icon: Layers,
-  },
-];
+const portalIcons: Record<
+  Exclude<PageId, 'beranda'>,
+  React.FC<{ className?: string; 'aria-hidden'?: boolean }>
+> = {
+  pengalaman: Briefcase,
+  proyek: Cpu,
+  akademik: GraduationCap,
+  keahlian: Layers,
+};
 
 export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
@@ -77,11 +43,13 @@ export const HomePage: React.FC<HomePageProps> = ({
   onCopy,
   introReady,
 }) => {
+  const { lang } = useLanguage();
+  const data = getPortfolioData(lang);
+  const ui = uiTextByLang[lang];
+
   return (
     <div className="page-view-shell">
-      {/* =================================================================
-          1. BAZIL-INSPIRED INTERACTIVE PORTRAIT & CURSOR PARALLAX HERO
-         ================================================================= */}
+      {/* 1. Interactive Portrait & Cursor/Scroll Parallax Hero */}
       <InteractivePortraitHero
         onNavigate={onNavigate}
         copiedField={copiedField}
@@ -89,13 +57,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         introReady={introReady}
       />
 
-      {/* =================================================================
-          2. KEY CREDENTIALS + PROFILE SUMMARY & DRAGGABLE SHOWCASE DECK
-         ================================================================= */}
+      {/* 2. Key Credentials + Profile Summary & Draggable Showcase Deck */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6 space-y-14">
-        {/* 3 Key Credentials Strip (Pengalaman Kerja, IPK S2, IPK S1) */}
         <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4" role="list">
-          {portfolioData.stats.map((stat, idx) => (
+          {data.stats.map((stat, idx) => (
             <li key={stat.label}>
               <Reveal delayMs={idx * 60}>
                 <TiltCard
@@ -120,7 +85,6 @@ export const HomePage: React.FC<HomePageProps> = ({
           ))}
         </ul>
 
-        {/* Profile Overview + Interactive Draggable Project Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-4">
           <div className="lg:col-span-6 space-y-4">
             <Reveal>
@@ -128,13 +92,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="font-mono text-xs font-semibold uppercase tracking-widest block"
                 style={{ color: 'var(--brand-accent)' }}
               >
-                Profil Profesional
+                {ui.home.profileEyebrow}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
-                Menghubungkan Rekayasa Perangkat Keras, Firmware &amp; Kecerdasan Buatan
+                {ui.home.profileHeading}
               </h2>
               <p className="text-sm sm:text-base leading-relaxed theme-text-secondary mt-3 prose-measure">
-                {portfolioData.summary}
+                {data.summary}
               </p>
             </Reveal>
           </div>
@@ -142,7 +106,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="lg:col-span-6">
             <Reveal delayMs={100}>
               <InteractiveHeroDeck
-                projects={portfolioData.featuredProjects}
+                projects={data.featuredProjects}
                 onInspect={onInspectProject}
               />
             </Reveal>
@@ -150,9 +114,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* =================================================================
-          3. EXPLORE PORTFOLIO CHAPTERS (Interactive Multi-Page Directory)
-         ================================================================= */}
+      {/* 3. Explore Portfolio Chapters */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-t pt-12 theme-border">
           <div className="space-y-1">
@@ -160,26 +122,26 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="font-mono text-xs font-semibold uppercase tracking-widest block"
               style={{ color: 'var(--brand-accent)' }}
             >
-              Eksplorasi Halaman
+              {ui.home.exploreEyebrow}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Pilih Bagian yang Ingin Anda Telusuri
+              {ui.home.exploreHeading}
             </h2>
           </div>
           <p className="text-xs sm:text-sm theme-text-secondary max-w-sm">
-            Setiap bagian dipisahkan dalam halaman khusus agar nyaman dibaca, lapang, dan tetap interaktif.
+            {ui.home.exploreSub}
           </p>
         </div>
 
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-5" role="list">
-          {portalCards.map((card, idx) => {
-            const Icon = card.icon;
+          {ui.home.portals.map((card, idx) => {
+            const Icon = portalIcons[card.page as Exclude<PageId, 'beranda'>];
             return (
               <li key={card.page}>
                 <Reveal delayMs={idx * 60} className="h-full">
                   <TiltCard
                     maxTilt={3.8}
-                    cursorLabel="Buka →"
+                    cursorLabel={ui.cursorOpen}
                     className="rounded-3xl p-6 sm:p-7 h-full flex flex-col justify-between gap-5"
                   >
                     <button
@@ -197,7 +159,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                               <Icon className="w-4 h-4" aria-hidden={true} />
                             </span>
                             <span className="font-mono text-xs font-semibold theme-text-muted">
-                              HALAMAN {card.code}
+                              {ui.home.pageBadge(card.code)}
                             </span>
                           </div>
 
@@ -221,7 +183,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                           {card.highlight}
                         </span>
                         <span style={{ color: 'var(--brand-accent)' }} className="font-semibold">
-                          <KineticText text="Buka Halaman" />
+                          <KineticText text={ui.home.openPage} />
                         </span>
                       </div>
                     </button>

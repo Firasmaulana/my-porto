@@ -16,7 +16,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import { portfolioData } from '../data/portfolio';
+import { getPortfolioData } from '../data/portfolio';
 import {
   KineticText,
   Magnetic,
@@ -25,6 +25,8 @@ import {
   prefersReducedMotion,
 } from './MotionPrimitives';
 import { PageId } from '../pages/types';
+import { useLanguage } from '../i18n/LanguageContext';
+import { uiTextByLang } from '../i18n/uiText';
 
 type HeroPersona = 'embedded' | 'energy';
 
@@ -41,6 +43,11 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
   onCopy,
   introReady,
 }) => {
+  const { lang } = useLanguage();
+  const data = getPortfolioData(lang);
+  const ui = uiTextByLang[lang];
+  const heroUi = ui.hero;
+
   const [activePersona, setActivePersona] = useState<HeroPersona>('embedded');
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
 
@@ -251,82 +258,26 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
 
   const isEmbedded = activePersona === 'embedded';
 
-  const floatingBadges: {
-    id: string;
-    label: string;
-    sublabel: string;
-    page: PageId;
-    positionClass: string;
-    icon: React.FC<{ className?: string; 'aria-hidden'?: boolean }>;
-  }[] = isEmbedded
-    ? [
-        {
-          id: 'b-aqms',
-          label: 'AQMS Tersertifikasi KLH',
-          sublabel: 'Lulus Uji Resmi Agu 2025',
-          page: 'proyek',
-          positionClass: 'lg:top-[14%] lg:left-[1%]',
-          icon: ShieldCheck,
-        },
-        {
-          id: 'b-hvas',
-          label: 'HVAS & Flow Recorder',
-          sublabel: 'Custom PCB & Firmware C++17',
-          page: 'pengalaman',
-          positionClass: 'lg:bottom-[14%] lg:left-[3%]',
-          icon: Cpu,
-        },
-        {
-          id: 'b-rtos',
-          label: 'FreeRTOS + LVGL GUI',
-          sublabel: 'Closed-Loop PID & OTA',
-          page: 'keahlian',
-          positionClass: 'lg:top-[18%] lg:right-[1%]',
-          icon: Sparkles,
-        },
-        {
-          id: 'b-exp',
-          label: '2 Tahun R&D Industri',
-          sublabel: 'PT Artium Multikarya',
-          page: 'pengalaman',
-          positionClass: 'lg:bottom-[12%] lg:right-[3%]',
-          icon: Zap,
-        },
-      ]
-    : [
-        {
-          id: 'b-s2',
-          label: 'Magister S2 (IPK 3.60)',
-          sublabel: 'Energi Terbarukan — Tel-U',
-          page: 'akademik',
-          positionClass: 'lg:top-[14%] lg:left-[1%]',
-          icon: GraduationCap,
-        },
-        {
-          id: 'b-mppt',
-          label: 'Hybrid BO-DRL MPPT',
-          sublabel: 'Optimasi AI Sistem PV',
-          page: 'proyek',
-          positionClass: 'lg:bottom-[14%] lg:left-[3%]',
-          icon: Zap,
-        },
-        {
-          id: 'b-jurnal',
-          label: 'Publikasi Jurnal Emitor',
-          sublabel: 'Vol. 26 No. 2 (Juli 2026)',
-          page: 'akademik',
-          positionClass: 'lg:top-[18%] lg:right-[1%]',
-          icon: Sparkles,
-        },
-        {
-          id: 'b-pvsyst',
-          label: 'Simulasi PVSyst & Daya',
-          sublabel: 'Sistem Fotovoltaik Dinamis',
-          page: 'keahlian',
-          positionClass: 'lg:bottom-[12%] lg:right-[3%]',
-          icon: ShieldCheck,
-        },
-      ];
+  const badgeIconsEmbedded = [ShieldCheck, Cpu, Sparkles, Zap];
+  const badgeIconsEnergy = [GraduationCap, Zap, Sparkles, ShieldCheck];
+  const badgePositions = [
+    'lg:top-[14%] lg:left-[1%]',
+    'lg:bottom-[14%] lg:left-[3%]',
+    'lg:top-[18%] lg:right-[1%]',
+    'lg:bottom-[12%] lg:right-[3%]',
+  ];
+
+  const activeBadgeList = isEmbedded ? heroUi.badgesEmbedded : heroUi.badgesEnergy;
+  const activeIcons = isEmbedded ? badgeIconsEmbedded : badgeIconsEnergy;
+
+  const floatingBadges = activeBadgeList.map((b, idx) => ({
+    id: `${activePersona}-b-${idx}`,
+    label: b.label,
+    sublabel: b.sublabel,
+    page: b.page,
+    positionClass: badgePositions[idx],
+    icon: activeIcons[idx],
+  }));
 
   return (
     <section
@@ -366,13 +317,13 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
             Firas Maulana Lasidi, S.T., M.T.
           </p>
           <div className="flex items-center gap-3 text-xs sm:text-sm theme-text-secondary">
-            <span>Embedded Systems &amp; IoT R&amp;D</span>
+            <span>{heroUi.roleLeft}</span>
             <span
               className="w-6 h-[1.5px] inline-block transition-colors duration-500"
               style={{ backgroundColor: isEmbedded ? 'var(--brand-accent)' : '#d99b26' }}
               aria-hidden="true"
             />
-            <span>Magister Teknik Elektro</span>
+            <span>{heroUi.roleRight}</span>
           </div>
         </div>
 
@@ -392,7 +343,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                 onMouseEnter={() => setActivePersona('embedded')}
                 onFocus={() => setActivePersona('embedded')}
                 onClick={() => setActivePersona('embedded')}
-                data-cursor="Embedded R&D"
+                data-cursor={heroUi.cursorEmbedded}
                 className={`bazil-display-word cursor-pointer bg-transparent border-0 p-0 ${
                   introReady ? 'hero-line-reveal' : 'opacity-0'
                 } ${isEmbedded ? 'is-solid' : 'is-outlined'}`}
@@ -408,7 +359,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                 onMouseEnter={() => setActivePersona('energy')}
                 onFocus={() => setActivePersona('energy')}
                 onClick={() => setActivePersona('energy')}
-                data-cursor="Energi Terbarukan"
+                data-cursor={heroUi.cursorEnergy}
                 className={`bazil-display-word cursor-pointer bg-transparent border-0 p-0 ${
                   introReady ? 'hero-line-reveal' : 'opacity-0'
                 } ${!isEmbedded ? 'is-solid' : 'is-outlined'}`}
@@ -428,8 +379,8 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               <button
                 type="button"
                 onClick={openPortraitLightbox}
-                aria-label="Perbesar foto potret Firas Maulana Lasidi"
-                data-cursor="Perbesar Foto"
+                aria-label={heroUi.zoomPhotoAria}
+                data-cursor={heroUi.cursorZoomPhoto}
                 className={`relative bg-transparent border-0 p-0 cursor-zoom-in focus-visible:outline-offset-4 rounded-2xl active:scale-[0.98] transition-transform ${
                   introReady ? 'hero-portrait-enter' : 'opacity-0'
                 }`}
@@ -453,7 +404,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                   className="no-print absolute bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border floating-glass-surface backdrop-blur-md text-[11px] font-mono font-semibold shadow-lg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 whitespace-nowrap"
                 >
                   <Maximize2 className="w-3 h-3" style={{ color: 'var(--brand-accent)' }} />
-                  <span>Perbesar Foto</span>
+                  <span>{heroUi.zoomPhotoLabel}</span>
                 </span>
               </button>
             </div>
@@ -484,7 +435,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                   }}
                   type="button"
                   onClick={() => onNavigate(badge.page)}
-                  data-cursor="Buka →"
+                  data-cursor={ui.cursorOpen}
                   className={`pointer-events-auto absolute ${badge.positionClass} max-w-[235px] text-left p-3.5 rounded-2xl border floating-glass-surface backdrop-blur-md shadow-xl hover:scale-105 transition-shadow will-change-transform ${
                     introReady ? 'hero-badge-enter' : 'opacity-0'
                   }`}
@@ -515,7 +466,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           <div
             className="grid grid-cols-2 gap-1.5 p-1 rounded-full border theme-surface shadow-sm"
             role="tablist"
-            aria-label="Pilih fokus keahlian"
+            aria-label={heroUi.modeSwitcherAria}
           >
             <button
               type="button"
@@ -527,7 +478,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               }`}
               style={isEmbedded ? { backgroundColor: 'var(--brand-accent)' } : undefined}
             >
-              Embedded R&amp;D
+              {heroUi.modeEmbedded}
             </button>
             <button
               type="button"
@@ -539,7 +490,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               }`}
               style={!isEmbedded ? { backgroundColor: '#ecd06f' } : undefined}
             >
-              Energi Terbarukan
+              {heroUi.modeEnergy}
             </button>
           </div>
 
@@ -575,9 +526,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
 
         {/* Subtitle & Tagline */}
         <p className="mt-5 text-sm sm:text-base theme-text-secondary max-w-2xl leading-relaxed">
-          {isEmbedded
-            ? 'Merancang perangkat keras elektronika, PCB kustom, dan firmware sistem tertanam berpresisi tinggi untuk instrumen pemantauan lingkungan tersertifikasi KLH.'
-            : 'Lulusan Magister (S2) Teknik Elektro spesialisasi Energi Terbarukan — riset optimasi MPPT fotovoltaik berbasis AI (Hybrid BO-DRL) dan simulasi sistem energi PVSyst.'}
+          {isEmbedded ? heroUi.subtitleEmbedded : heroUi.subtitleEnergy}
         </p>
 
         {/* Centered Magnetic Action Row */}
@@ -586,25 +535,25 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
             <button
               type="button"
               onClick={() => onNavigate('pengalaman')}
-              data-cursor="Jelajahi →"
+              data-cursor={ui.cursorOpen}
               className="kinetic-trigger inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold text-xs sm:text-sm text-white shadow-lg transition-transform active:scale-95"
               style={{ backgroundColor: 'var(--brand-accent)' }}
             >
-              <KineticText text="Lihat Pengalaman & Foto" />
+              <KineticText text={heroUi.ctaExperience} />
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </Magnetic>
 
           <Magnetic strength={0.18}>
             <a
-              href={portfolioData.contact.whatsappUrl}
+              href={data.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              data-cursor="Chat WA ↗"
+              data-cursor={ui.cursorChatWa}
               className="kinetic-trigger interactive-pill inline-flex items-center gap-2 px-5 py-3.5 rounded-full border theme-surface text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity shadow-sm"
             >
               <Phone className="w-4 h-4" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
-              <KineticText text="Chat WhatsApp" />
+              <KineticText text={heroUi.ctaWhatsApp} />
               <ExternalLink className="w-3.5 h-3.5 opacity-55" aria-hidden="true" />
             </a>
           </Magnetic>
@@ -612,8 +561,8 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           <Magnetic strength={0.16}>
             <button
               type="button"
-              onClick={() => onCopy(portfolioData.contact.email, 'Email')}
-              data-cursor={copiedField === 'Email' ? 'Tersalin ✓' : 'Salin Email'}
+              onClick={() => onCopy(data.contact.email, 'Email')}
+              data-cursor={copiedField === 'Email' ? ui.cursorCopied : ui.cursorEmailCopy}
               className="inline-flex items-center gap-2 px-4 py-3.5 rounded-full border theme-surface text-xs font-mono hover:opacity-90 transition-opacity"
             >
               {copiedField === 'Email' ? (
@@ -621,14 +570,14 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               ) : (
                 <Mail className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
               )}
-              <span>{copiedField === 'Email' ? 'Email Tersalin!' : portfolioData.contact.email}</span>
+              <span>{copiedField === 'Email' ? heroUi.emailCopied : data.contact.email}</span>
               {copiedField !== 'Email' && <Copy className="w-3 h-3 opacity-45" aria-hidden="true" />}
             </button>
           </Magnetic>
 
           <Magnetic strength={0.16}>
             <a
-              href={portfolioData.contact.linkedinUrl}
+              href={data.contact.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="LinkedIn ↗"
@@ -643,9 +592,9 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
 
         <div className="mt-5 inline-flex items-center gap-2 text-xs font-mono theme-text-muted">
           <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
-          <span>{portfolioData.contact.location}</span>
+          <span>{data.contact.location}</span>
           <span className="opacity-40">•</span>
-          <span>Ketuk foto untuk memperbesar</span>
+          <span>{heroUi.tapToZoomHint}</span>
         </div>
       </div>
 
@@ -667,16 +616,16 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 id="portrait-lightbox-title" className="font-bold text-base sm:text-lg">
-                  {portfolioData.name}
+                  {data.name}
                 </h2>
                 <p className="text-xs sm:text-sm theme-text-secondary">
-                  {portfolioData.titles.join(' · ')}
+                  {data.titles.join(' · ')}
                 </p>
               </div>
               <form method="dialog">
                 <button
                   type="submit"
-                  aria-label="Tutup pratinjau foto"
+                  aria-label={heroUi.closePhotoAria}
                   className="p-2 rounded-full border theme-elevated hover:opacity-80"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />

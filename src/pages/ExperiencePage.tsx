@@ -1,9 +1,11 @@
 import React, { useState, useRef } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { portfolioData } from '../data/portfolio';
+import { getPortfolioData } from '../data/portfolio';
 import { ActivityPhotoGallery } from '../components/ActivityPhotoGallery';
 import { KineticText, Magnetic, Reveal } from '../components/MotionPrimitives';
 import { PageId } from './types';
+import { useLanguage } from '../i18n/LanguageContext';
+import { uiTextByLang } from '../i18n/uiText';
 
 interface ExperiencePageProps {
   onNavigate: (page: PageId) => void;
@@ -14,10 +16,15 @@ export const ExperiencePage: React.FC<ExperiencePageProps> = ({
   onNavigate,
   runScopedTransition,
 }) => {
+  const { lang } = useLanguage();
+  const data = getPortfolioData(lang);
+  const ui = uiTextByLang[lang];
+  const expUi = ui.experience;
+
   const [activeExpId, setActiveExpId] = useState<string>('ALL');
   const expScopeRef = useRef<HTMLDivElement>(null);
 
-  const visibleExperiences = portfolioData.experiences.filter(
+  const visibleExperiences = data.experiences.filter(
     (exp) => activeExpId === 'ALL' || exp.id === activeExpId
   );
 
@@ -30,22 +37,22 @@ export const ExperiencePage: React.FC<ExperiencePageProps> = ({
             className="font-mono text-xs font-semibold uppercase tracking-widest block"
             style={{ color: 'var(--brand-accent)' }}
           >
-            Halaman 02 — Pengalaman Kerja Profesional
+            {expUi.eyebrow}
           </span>
           <h1
             id="page-heading"
             tabIndex={-1}
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight outline-none"
           >
-            Rekam Jejak &amp; Dokumentasi
+            {expUi.heading}
           </h1>
           <p className="text-sm sm:text-base theme-text-secondary prose-measure">
-            Pengalaman R&amp;D sistem tertanam, kerja praktek kelistrikan di PT PLN, dan jasa kreatif visual — dilengkapi slot foto dokumentasi kegiatan.
+            {expUi.subtitle}
           </p>
         </div>
 
         {/* Interactive Company Filter Pills */}
-        <div className="flex flex-wrap gap-1.5 no-print" role="group" aria-label="Filter perusahaan">
+        <div className="flex flex-wrap gap-1.5 no-print" role="group" aria-label={expUi.filterAria}>
           <button
             type="button"
             aria-pressed={activeExpId === 'ALL'}
@@ -59,16 +66,18 @@ export const ExperiencePage: React.FC<ExperiencePageProps> = ({
                 : undefined
             }
           >
-            <KineticText text={`Semua (${portfolioData.experiences.length})`} />
+            <KineticText text={expUi.allLabel(data.experiences.length)} />
           </button>
-          {portfolioData.experiences.map((exp) => {
+          {data.experiences.map((exp) => {
             const isSelected = activeExpId === exp.id;
             return (
               <button
                 key={exp.id}
                 type="button"
                 aria-pressed={isSelected}
-                onClick={() => runScopedTransition(expScopeRef.current, () => setActiveExpId(exp.id))}
+                onClick={() =>
+                  runScopedTransition(expScopeRef.current, () => setActiveExpId(exp.id))
+                }
                 className={`kinetic-trigger px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${
                   isSelected ? 'text-white shadow-sm' : 'theme-surface theme-text-secondary'
                 }`}
@@ -147,7 +156,6 @@ export const ExperiencePage: React.FC<ExperiencePageProps> = ({
                 ))}
               </ul>
 
-              {/* Activity Photo Templates Gallery */}
               <ActivityPhotoGallery photos={exp.activityPhotos} sectionLabel={exp.company} />
             </article>
           </Reveal>
@@ -160,11 +168,11 @@ export const ExperiencePage: React.FC<ExperiencePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('beranda')}
-            data-cursor="← Beranda"
+            data-cursor={`← ${ui.routes.beranda.label}`}
             className="kinetic-trigger inline-flex items-center gap-2 px-4 py-2.5 rounded-full border theme-surface text-xs sm:text-sm font-semibold"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <KineticText text="Kembali ke Beranda" />
+            <KineticText text={expUi.prevBtn} />
           </button>
         </Magnetic>
 
@@ -172,11 +180,11 @@ export const ExperiencePage: React.FC<ExperiencePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('proyek')}
-            data-cursor="Produk R&D →"
+            data-cursor={`${ui.routes.proyek.label} →`}
             className="kinetic-trigger inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white shadow-sm"
             style={{ backgroundColor: 'var(--brand-accent)' }}
           >
-            <KineticText text="Lanjut: Produk R&D" />
+            <KineticText text={expUi.nextBtn} />
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </Magnetic>

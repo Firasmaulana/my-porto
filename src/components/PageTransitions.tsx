@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { prefersReducedMotion } from './MotionPrimitives';
+import { useLanguage } from '../i18n/LanguageContext';
+import { uiTextByLang } from '../i18n/uiText';
 
 /* ==========================================================================
    1. Opening Preloader Curtain (Bazil / Eduard Bodak Style Intro)
@@ -14,6 +16,8 @@ export const OpeningPreloader: React.FC<OpeningPreloaderProps> = ({
   onRevealStart,
   onComplete,
 }) => {
+  const { lang } = useLanguage();
+  const ui = uiTextByLang[lang];
   const [progress, setProgress] = useState<number>(0);
   const [phase, setPhase] = useState<'counting' | 'exiting' | 'done'>(() =>
     prefersReducedMotion() ? 'done' : 'counting'
@@ -104,7 +108,7 @@ export const OpeningPreloader: React.FC<OpeningPreloaderProps> = ({
             className="w-2 h-2 rounded-full"
             style={{ backgroundColor: '#ecd06f' }}
           />
-          <span>Portfolio 2026</span>
+          <span>{ui.preloader.badge}</span>
         </div>
 
         {/* Masked Name Reveal */}
@@ -119,7 +123,7 @@ export const OpeningPreloader: React.FC<OpeningPreloaderProps> = ({
               className="hero-line-reveal font-mono text-xs sm:text-sm text-[#a6a198]"
               style={{ animationDelay: '100ms' }}
             >
-              Embedded Systems &amp; Renewable Energy R&amp;D
+              {ui.preloader.subtitle}
             </span>
           </div>
         </div>
@@ -127,7 +131,7 @@ export const OpeningPreloader: React.FC<OpeningPreloaderProps> = ({
         {/* Big Bold Editorial Progress Counter */}
         <div className="w-full max-w-xs space-y-2.5 pt-2">
           <div className="flex items-baseline justify-between font-mono text-xs text-[#a6a198]">
-            <span>MEMUAT PORTOFOLIO</span>
+            <span>{ui.preloader.loading}</span>
             <span
               className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums"
               style={{ color: '#ecd06f' }}
@@ -172,6 +176,8 @@ const ROWS = 5;
 const TOTAL_CELLS = COLS * ROWS;
 
 export const PageTransitionCurtain: React.FC<PageTransitionCurtainProps> = ({ state }) => {
+  const { lang } = useLanguage();
+  const ui = uiTextByLang[lang];
   if (state.status === 'idle') return null;
 
   const isEntering = state.status === 'entering';
@@ -224,7 +230,7 @@ export const PageTransitionCurtain: React.FC<PageTransitionCurtainProps> = ({ st
             className="font-mono text-xs font-semibold uppercase tracking-[0.25em]"
             style={{ color: '#ecd06f' }}
           >
-            HALAMAN {state.code}
+            {ui.curtain.pagePrefix} {state.code}
           </span>
           <span className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#f9f4ec]">
             {state.label}

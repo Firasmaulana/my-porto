@@ -1,3 +1,5 @@
+import { Language } from '../i18n/LanguageContext';
+
 export interface ContactInfo {
   phone: string;
   whatsappUrl: string;
@@ -111,7 +113,7 @@ export interface PortfolioData {
   skillCategories: SkillCategory[];
 }
 
-export const portfolioData: PortfolioData = {
+const portfolioId: PortfolioData = {
   name: 'FIRAS MAULANA LASIDI, S.T., M.T.',
   titles: [
     'Embedded Systems & IoT R&D Engineer',
@@ -562,3 +564,466 @@ export const portfolioData: PortfolioData = {
     },
   ],
 };
+
+const portfolioEn: PortfolioData = {
+  name: 'FIRAS MAULANA LASIDI, S.T., M.T.',
+  titles: [
+    'Embedded Systems & IoT R&D Engineer',
+    'M.Eng. in Electrical Engineering (Renewable Energy Specialization)',
+  ],
+  tagline:
+    'Designing, developing, and validating high-precision environmental monitoring instruments and AI-driven renewable energy optimization systems.',
+  contact: {
+    phone: '+628112000137',
+    whatsappUrl:
+      'https://wa.me/628112000137?text=Hello%20Firas%2C%20I%20would%20like%20to%20connect%20regarding%20your%20engineering%20portfolio.',
+    email: 'Firas.maulana29@gmail.com',
+    location: 'Tarogong Kaler, Garut Regency, West Java 44151, Indonesia',
+    linkedinLabel: 'www.linkedin.com/in/firasmaulana21',
+    linkedinUrl: 'https://www.linkedin.com/in/firasmaulana21',
+  },
+  summary:
+    'Bachelor of Electrical Engineering (Embedded Systems specialization) and Master of Electrical Engineering (Renewable Energy specialization) graduate, as well as an Embedded Systems, Electronics, and IoT R&D Engineer with 2 years of professional experience designing, developing, and testing high-precision environmental monitoring instruments. Proficient in 32-bit microcontroller architectures, C++17 and FreeRTOS firmware development in PlatformIO, custom PCB schematic and layout design (EasyEDA), advanced control algorithms (PID, MPC), Machine Learning, and PLC automation. Experienced in engineering hardware and firmware for High Volume Air Sampler (HVAS) units and KLH-certified Air Quality Monitoring Systems (AQMS), alongside AI-based Maximum Power Point Tracking (MPPT) optimization for photovoltaic systems and PVSyst energy simulations.',
+  stats: [
+    {
+      value: '2 Years',
+      label: 'Professional R&D Experience',
+      sublabel: 'Embedded Systems, Electronics & IoT',
+    },
+    {
+      value: '3.60 / 4.00',
+      label: 'Master (M.Eng.) Electrical Engineering GPA',
+      sublabel: 'Renewable Energy Specialization — Telkom University',
+    },
+    {
+      value: '3.49 / 4.00',
+      label: 'Bachelor (B.Eng.) Electrical Engineering GPA',
+      sublabel: 'Embedded Systems Specialization — Telkom University',
+    },
+  ],
+  featuredProjects: [
+    {
+      id: 'aqms-klh',
+      title: 'Air Quality Monitoring System (AQMS) & AirScanner Pro',
+      codeName: 'SYS-AQMS-KLH25',
+      badge: 'KLH Certified (August 2025)',
+      summary:
+        'Electronics architecture, multi-gas module integration, GPS tracking, precision battery management, and MQTT telemetry for AirScanner Pro & Portable AQMS.',
+      description:
+        'Designed the electronics hardware, multi-gas sensor integration, GPS location tracking, precision battery management, and MQTT telemetry communication for air quality monitoring units (including AirScanner Pro and Portable AQMS), successfully passing official connectivity certification by Indonesia’s Ministry of Environment and Forestry (KLH) in August 2025.',
+      architectureHighlights: [
+        'Developed 32-bit microcontroller firmware featuring responsive LVGL embedded graphical user interfaces.',
+        'Integrated multi-gas modules, optical laser particulate sensors (PM1, PM2.5, PM10, TSP), and environmental sensors (temperature, humidity, pressure) for Portable Weather Stations (AWS).',
+        'Implemented real-time MQTT telemetry with GPS tracking, precision battery fuel-gauge management, and integrated current/power monitoring.',
+        'Passed official connectivity certification testing by the Ministry of Environment and Forestry (KLH) in August 2025.',
+      ],
+      hardwareSpecs: [
+        { label: 'Core MCU', value: '32-bit Dual-Core Microcontroller' },
+        { label: 'RTOS & GUI', value: 'FreeRTOS + LVGL GUI (C++17)' },
+        { label: 'Sensors', value: 'Multi-gas, Laser PM (1/2.5/10/TSP), Env.' },
+        { label: 'Power & Telemetry', value: 'Battery Fuel Gauge, PMIC, MQTT, GPS' },
+      ],
+      techStack: ['32-bit MCU', 'C++17', 'FreeRTOS', 'LVGL GUI', 'MQTT', 'Power Management', 'Multi-Gas'],
+      impact: 'Officially Certified for Connectivity by Ministry of Environment (KLH RI, Aug 2025).',
+    },
+    {
+      id: 'dfr25-hvas',
+      title: 'Digital Flow Recorder (DFR25-A0) & High Volume Air Sampler (HVAS)',
+      codeName: 'HW-DFR25-HVAS',
+      badge: 'HVAS Instrument & Custom PCB',
+      summary:
+        'Electronics hardware engineering, custom PCB schematic & layout design, and embedded firmware for the HVAS Digital Flow Recorder.',
+      description:
+        'Designed the electronics hardware, created custom PCB schematics and layouts, and programmed real-time firmware for the Digital Flow Recorder (DFR25-A0) instrument integrated into High Volume Air Sampler (HVAS) units.',
+      architectureHighlights: [
+        'Authored custom PCB schematics and layouts using EasyEDA and carried out SMD prototype assembly.',
+        'Integrated high-precision differential pressure airflow sensors for accurate digital volumetric flow logging.',
+        'Programmed real-time firmware, sensor calibration routines, and high-precision industrial Real-Time Clock (RTC) timestamping.',
+        'Executed hardware/firmware debugging while collaborating with mechanical (CAD/3D Printing) and assembly teams.',
+      ],
+      hardwareSpecs: [
+        { label: 'Instrument ID', value: 'Digital Flow Recorder (DFR25-A0) & HVAS' },
+        { label: 'Flow Sensing', value: 'Differential Pressure Airflow Sensor' },
+        { label: 'Timekeeping', value: 'High-Precision Industrial RTC' },
+        { label: 'PCB & Assembly', value: 'Custom PCB Layout (EasyEDA) & SMD' },
+      ],
+      techStack: ['Embedded C++', 'EasyEDA PCB', 'Airflow Sensing', 'Industrial RTC', 'SMD Prototyping', 'GitHub Actions'],
+      impact: 'Digital Flow Recorder (DFR25-A0) fully integrated into commercial HVAS units.',
+    },
+    {
+      id: 'personal-air-pump',
+      title: 'High-Precision Personal Air Pump Instrument',
+      codeName: 'CTRL-PUMP-PID',
+      badge: 'Closed-Loop PID + Encrypted OTA',
+      summary:
+        'Closed-loop PID airflow control, high-precision 16-bit analog acquisition, audio alert system, custom charger PCB, and encrypted Wi-Fi/BLE OTA.',
+      description:
+        'Engineered a closed-loop PID airflow regulation system, high-precision 16-bit external ADC analog sensing, an integrated audio warning indicator system, custom battery charging PCB, and encrypted wireless firmware update pipeline (Wi-Fi/BLE OTA).',
+      architectureHighlights: [
+        'Developed a closed-loop PID airflow controller to stabilize intake flow rates under varying filter loads.',
+        'Implemented high-precision 16-bit external ADC analog acquisition alongside precision power monitoring.',
+        'Designed an integrated audio alert subsystem and custom battery charging PCB.',
+        'Built encrypted Wi-Fi/BLE Over-The-Air (OTA) firmware updates automated via GitHub Actions CI/CD.',
+      ],
+      hardwareSpecs: [
+        { label: 'Control Loop', value: 'Closed-Loop PID Algorithm' },
+        { label: 'Analog Front-End', value: 'High-Precision 16-bit External ADC' },
+        { label: 'Audio & Power', value: 'Audio Alert Codec + Custom Charger PCB' },
+        { label: 'Firmware Update', value: 'Encrypted Wi-Fi / BLE OTA' },
+      ],
+      techStack: ['PID Control', '16-bit Precision ADC', 'Audio Alert System', 'Encrypted OTA', 'BLE / Wi-Fi', 'GitHub Actions'],
+      impact: 'High-stability airflow regulation backed by secure encrypted wireless firmware updates.',
+    },
+    {
+      id: 'hybrid-bo-drl-mppt',
+      title: 'Hybrid Bayesian Optimization & Deep Reinforcement Learning MPPT',
+      codeName: 'RE-PV-MPPT26',
+      badge: 'Emitor: Journal of Electrical Eng. (July 2026)',
+      summary:
+        'AI-driven Maximum Power Point Tracking (MPPT) optimization for photovoltaic (PV) systems operating under dynamic irradiance conditions.',
+      description:
+        'Master’s thesis research in Renewable Energy at Telkom University and published journal paper in Emitor: Jurnal Teknik Elektro — Vol. 26, No. 2 (July 2026), combining Bayesian Optimization (BO) with Deep Reinforcement Learning (DRL) to enhance PV MPPT performance.',
+      architectureHighlights: [
+        'Combined Bayesian Optimization (BO) exploration with Deep Reinforcement Learning (DRL) policy adaptation for PV MPPT.',
+        'Achieved rapid convergence under dynamic solar irradiance shifts and partial shading scenarios.',
+        'Integrated solar energy system modeling in PVSyst with an end-to-end Machine Learning workflow from data processing to deployment.',
+        'Published in Emitor: Jurnal Teknik Elektro — Vol. 26, No. 2 (July 2026).',
+      ],
+      hardwareSpecs: [
+        { label: 'Specialization', value: 'Renewable Energy & Photovoltaic Systems' },
+        { label: 'Algorithm', value: 'Hybrid Bayesian Optimization + DRL' },
+        { label: 'Simulation & Power', value: 'PVSyst & Dynamic MPPT PV Control' },
+        { label: 'Journal Venue', value: 'Emitor: Jurnal Teknik Elektro Vol. 26 No. 2' },
+      ],
+      techStack: ['Renewable Energy', 'MPPT PV', 'Bayesian Optimization', 'Deep Reinforcement Learning', 'PVSyst'],
+      impact: 'M.Eng. Thesis in Renewable Energy (GPA 3.60) & Published in Emitor Vol. 26 No. 2 (July 2026).',
+    },
+  ],
+  experiences: [
+    {
+      id: 'exp-artium',
+      company: 'PT Artium Multikarya Indonesia',
+      role: 'Research & Development (R&D) Staff — Embedded Systems & Electronics',
+      period: '2024 – Present (2 Years)',
+      type: 'fulltime',
+      highlights: [
+        {
+          title: 'Digital Flow Recorder (DFR25-A0) & HVAS Development',
+          description:
+            'Designed electronics hardware, authored custom PCB schematics and layouts, and programmed embedded firmware for the Digital Flow Recorder instrument inside High Volume Air Sampler (HVAS) units.',
+          tags: ['DFR25-A0', 'HVAS', 'Custom PCB (EasyEDA)', 'Embedded Firmware'],
+        },
+        {
+          title: 'Air Quality Monitoring System (AQMS) Engineering',
+          description:
+            'Engineered electronics architecture, multi-gas module integration, GPS tracking, precision battery management, and MQTT telemetry for air quality monitors (including AirScanner Pro and Portable AQMS) that passed official KLH connectivity certification in August 2025.',
+          tags: ['AQMS', 'KLH Certified', 'Multi-Gas', 'MQTT', 'Battery Management', 'GPS'],
+        },
+        {
+          title: 'Personal Air Pump Instrument Engineering',
+          description:
+            'Developed closed-loop PID airflow control, high-precision 16-bit external ADC sensing, integrated audio warning indicators, custom battery charging PCB layout, and encrypted Wi-Fi/BLE Over-The-Air (OTA) firmware updates.',
+          tags: ['PID Control', '16-bit Precision ADC', 'Audio Alert System', 'Encrypted OTA'],
+        },
+        {
+          title: 'Sensor Integration & Embedded Graphical User Interface (GUI)',
+          description:
+            'Developed 32-bit microcontroller firmware running LVGL embedded GUIs, integrating optical laser particulate sensors (PM1, PM2.5, PM10, TSP), differential pressure airflow sensors, precision current/power monitors, PMIC power management, and environmental sensors for Portable Weather Stations (AWS).',
+          tags: ['32-bit MCU', 'LVGL GUI', 'Differential Flow Sensor', 'Power Monitoring', 'PMIC', 'Environmental Sensors'],
+        },
+        {
+          title: 'Testing & Cross-Functional R&D Collaboration',
+          description:
+            'Conducted SMD prototype assembly, hardware and firmware debugging, automated code release workflows via GitHub Actions, and collaborated closely with mechanical (CAD/3D Printing), production assembly, and software/server teams.',
+          tags: ['SMD Prototyping', 'Hardware/Firmware Debugging', 'GitHub Actions CI/CD', 'CAD/3D Printing'],
+        },
+      ],
+      activityPhotos: [
+        {
+          id: 'photo-artium-1',
+          slotCode: 'DOC_ARTIUM // 01',
+          title: 'PCB Design & HVAS / DFR25-A0 Prototype Assembly',
+          caption: 'Custom PCB layout, SMD component assembly, and validation testing of the Digital Flow Recorder (DFR25-A0) on HVAS units.',
+          suggestedPath: '/images/dokumentasi/artium-hvas-dfr25.jpg',
+          imageUrl: '',
+        },
+        {
+          id: 'photo-artium-2',
+          slotCode: 'DOC_ARTIUM // 02',
+          title: 'AQMS Integration & KLH Connectivity Certification',
+          caption: 'Testing AirScanner Pro & Portable AQMS units during official Ministry of Environment (KLH) connectivity certification (August 2025).',
+          suggestedPath: '/images/dokumentasi/artium-aqms-klh.jpg',
+          imageUrl: '',
+        },
+        {
+          id: 'photo-artium-3',
+          slotCode: 'DOC_ARTIUM // 03',
+          title: 'Personal Air Pump & Portable Weather Station (AWS) Testing',
+          caption: 'Validation of closed-loop PID airflow control, LVGL embedded GUI interfaces, and Portable Weather Station (AWS) hardware.',
+          suggestedPath: '/images/dokumentasi/artium-pump-aws.jpg',
+          imageUrl: '',
+        },
+      ],
+    },
+    {
+      id: 'exp-pln',
+      company: 'PT PLN (Persero) UP3 Bandung',
+      role: 'Electrical Engineering Intern',
+      period: 'Internship Program',
+      type: 'internship',
+      highlights: [
+        {
+          title: 'Power Distribution & Substation Maintenance',
+          description:
+            'Contributed to resolving load balancing across distribution substations and performed field observations on main substation load balancing and maintenance operations.',
+          tags: ['Power Distribution', 'Load Balancing', 'Substations', 'High Voltage'],
+        },
+      ],
+      activityPhotos: [
+        {
+          id: 'photo-pln-1',
+          slotCode: 'DOC_PLN // 01',
+          title: 'Distribution Substation Load Balancing',
+          caption: 'Field measurement and load balancing work on power distribution substations at PT PLN (Persero) UP3 Bandung.',
+          suggestedPath: '/images/dokumentasi/pln-gardu-distribusi.jpg',
+          imageUrl: '',
+        },
+        {
+          id: 'photo-pln-2',
+          slotCode: 'DOC_PLN // 02',
+          title: 'Main Substation Observation & Maintenance',
+          caption: 'Technical field observation of power transformers, load distribution, and substation maintenance routines.',
+          suggestedPath: '/images/dokumentasi/pln-gardu-induk.jpg',
+          imageUrl: '',
+        },
+      ],
+    },
+    {
+      id: 'exp-wirausaha',
+      company: 'Independent Venture',
+      role: 'Digital Product & Photo Editor',
+      period: '2021 – Present',
+      type: 'freelance',
+      highlights: [
+        {
+          title: 'Visual Editing & Export Brand Assets',
+          description:
+            'Provided tailored professional photo editing services for clients across digital platforms, and designed commercial brochure layouts and brand visual assets for export products.',
+          tags: ['Adobe Photoshop', 'Brand Visual Assets', 'Export Brochure Layout'],
+        },
+      ],
+      activityPhotos: [
+        {
+          id: 'photo-wirausaha-1',
+          slotCode: 'DOC_CREATIVE // 01',
+          title: 'Export Brochure & Brand Visual Assets',
+          caption: 'Commercial brochure layout design and visual brand identity developed for export-oriented products.',
+          suggestedPath: '/images/dokumentasi/wirausaha-aset-ekspor.jpg',
+          imageUrl: '',
+        },
+        {
+          id: 'photo-wirausaha-2',
+          slotCode: 'DOC_CREATIVE // 02',
+          title: 'Commercial Product Photo Editing',
+          caption: 'Professional photo retouching and digital product visuals delivered for clients on digital platforms.',
+          suggestedPath: '/images/dokumentasi/wirausaha-photo-editing.jpg',
+          imageUrl: '',
+        },
+      ],
+    },
+  ],
+  education: [
+    {
+      id: 'edu-s2',
+      institution: 'Telkom University',
+      degree: 'M.Eng. in Electrical Engineering',
+      specialization: 'Specialization: Renewable Energy',
+      gpa: '3.60 / 4.00',
+      period: 'August 2024 – July 2026',
+      yudisium: 'Graduation Clearance: July 27, 2026',
+      researchType: 'Master’s Thesis',
+      researchTitle:
+        'Hybrid Bayesian Optimization and Deep Reinforcement Learning for Enhanced MPPT in PV Systems Under Dynamic Conditions.',
+    },
+    {
+      id: 'edu-s1',
+      institution: 'Telkom University',
+      degree: 'B.Eng. in Electrical Engineering',
+      specialization: 'Specialization: Embedded Systems',
+      gpa: '3.49 / 4.00',
+      period: 'August 2020 – August 2024',
+      researchType: 'Undergraduate Thesis',
+      researchTitle:
+        'Automated Gate System Integrating Vehicle License Plate Recognition and Driver Facial Recognition.',
+      accuracyMetric: 'Test Accuracy: 96.67%',
+    },
+    {
+      id: 'edu-sma',
+      institution: 'SMA Negeri 1 Garut',
+      degree: 'Senior High School',
+      period: 'July 2017 – June 2020',
+    },
+  ],
+  publications: [
+    {
+      id: 'pub-emitor',
+      venue: 'Emitor: Jurnal Teknik Elektro — Vol. 26, No. 2',
+      role: 'Peer-Reviewed Journal',
+      title:
+        'Hybrid Bayesian Optimization and Deep Reinforcement Learning for Enhanced MPPT in PV Systems Under Dynamic Conditions',
+      date: 'July 2026',
+      tags: ['Renewable Energy', 'Bayesian Optimization', 'Deep Reinforcement Learning', 'MPPT PV Systems'],
+    },
+    {
+      id: 'pub-serambi',
+      venue: 'Jurnal Serambi Engineering — Vol. 9, No. 4',
+      role: 'Peer-Reviewed Journal',
+      title:
+        'Implementation of an Automated Gate System Combining License Plate Recognition and Facial Recognition Technologies',
+      date: 'October 2024',
+      note: 'Achieved 96.67% system recognition accuracy (29 out of 30 test cases accurately identified).',
+      tags: ['Computer Vision', 'License Plate Recognition', 'Face Recognition', 'Embedded Systems'],
+    },
+  ],
+  organizations: [
+    {
+      id: 'org-lsa',
+      name: 'Sensor & Actuator Laboratory',
+      institution: 'Telkom University',
+      role: 'Academic Division & Practicum Assistant',
+      points: [
+        'Authored laboratory practicum modules, trained fellow lab assistants, and coordinated Running Module (Runmod) preparations.',
+        'Taught sensor and actuator practicum courses to undergraduate students and contributed to recruiting prospective laboratory assistants.',
+      ],
+      activityPhotos: [
+        {
+          id: 'photo-lsa-1',
+          slotCode: 'DOC_LAB_LSA // 01',
+          title: 'Practicum Teaching & Running Module Sessions',
+          caption: 'Teaching Sensor & Actuator laboratory practicums and conducting module training sessions at Telkom University.',
+          suggestedPath: '/images/dokumentasi/lab-sensor-aktuator.jpg',
+          imageUrl: '',
+        },
+      ],
+    },
+    {
+      id: 'org-aptrg',
+      name: 'LAB APTRG (Aeromodelling and Payload Telemetry Research Group)',
+      institution: 'Telkom University',
+      role: 'Mechanical Division Intern',
+      points: [
+        'Conducted independent studies in aeromodelling, designed UAV aircraft concepts in SOLIDWORKS, and fabricated functional prototypes.',
+        'Contributed to manufacturing Fixed-wing UAVs for the Indonesian Flying Robot Contest (KRTI).',
+      ],
+      activityPhotos: [
+        {
+          id: 'photo-aptrg-1',
+          slotCode: 'DOC_UAV_APTRG // 01',
+          title: 'SOLIDWORKS CAD & KRTI Fixed-Wing UAV Manufacturing',
+          caption: 'Mechanical UAV structural design and Fixed-wing aircraft fabrication for the Indonesian Flying Robot Contest (KRTI).',
+          suggestedPath: '/images/dokumentasi/aptrg-uav-krti.jpg',
+          imageUrl: '',
+        },
+      ],
+    },
+  ],
+  skillCategories: [
+    {
+      id: 'skill-renewable',
+      category: 'Renewable Energy & Power Systems',
+      code: 'MOD_01 // RENEWABLE_PWR',
+      description: 'Photovoltaic MPPT power optimization, solar system simulation, and precision power monitoring.',
+      skills: [
+        'Photovoltaic (PV) MPPT Optimization',
+        'PVSyst Energy Simulation',
+        'High-Voltage & Low-Voltage Electrical Systems',
+        'Precision Power Management & Monitoring (Battery Fuel Gauge, PMIC, Power Monitor)',
+      ],
+    },
+    {
+      id: 'skill-embedded',
+      category: 'Embedded Systems & Firmware',
+      code: 'MOD_02 // FW_ARCH',
+      description: 'Real-time 32-bit microcontroller architecture, embedded GUIs, and IoT telemetry protocols.',
+      skills: [
+        '32-bit Microcontroller Architecture',
+        'FreeRTOS',
+        'C/C++ (C++17)',
+        'VS Code + PlatformIO',
+        'Arduino IDE',
+        'LVGL Embedded GUI',
+        'Encrypted OTA (Wi-Fi/BLE)',
+        'MQTT',
+        'LoRa (Long-Range Telemetry)',
+        'Multi-GNSS / GPS',
+      ],
+    },
+    {
+      id: 'skill-hardware',
+      category: 'Hardware, PCB & Sensor Integration',
+      code: 'MOD_03 // HW_PCB',
+      description: 'Custom PCB schematics & layout, SMD prototyping, precision analog acquisition, and industrial sensors.',
+      skills: [
+        'Custom PCB Schematic & Layout (EasyEDA)',
+        'SMD Prototype Assembly & Debugging',
+        'Precision 16-bit Analog Acquisition (ADC)',
+        'Laser Particulate & Differential Pressure Airflow Sensors',
+        'Environmental Sensors (Temp, Humidity & Pressure)',
+        'High-Precision Real-Time Clock (RTC)',
+      ],
+    },
+    {
+      id: 'skill-control',
+      category: 'Control Systems, Automation & AI',
+      code: 'MOD_04 // CTRL_AI',
+      description: 'Dynamic control algorithms, Computer Vision, AI optimization, and PLC automation.',
+      skills: [
+        'PID Control',
+        'Model Predictive Control (MPC / Explicit MPC)',
+        'Machine Learning (Data Processing to Deployment)',
+        'Computer Vision (Facial & License Plate Recognition)',
+        'Bayesian Optimization',
+        'Deep Reinforcement Learning (DRL)',
+        'PLC (CX-Programmer, CX-Designer)',
+      ],
+    },
+    {
+      id: 'skill-software-fab',
+      category: 'Software Engineering & Digital Fabrication',
+      code: 'MOD_05 // SW_FAB',
+      description: 'CI/CD release automation, mechanical CAD modeling, and 3D printing / CNC prototyping.',
+      skills: [
+        'Git & GitHub Actions (CI/CD)',
+        'Kodular',
+        'Antares',
+        'Firebase',
+        'Excalidraw & Draw.io',
+        'SOLIDWORKS',
+        '3D Printing (Bambu Lab, Creality, Snapmaker) & Desktop CNC Prototyping',
+        'Adobe Photoshop',
+      ],
+    },
+    {
+      id: 'skill-management',
+      category: 'Leadership & Soft Skills',
+      code: 'MOD_06 // SOFT_SKILLS',
+      description: 'Technical leadership, cross-disciplinary Agile/Scrum collaboration, and problem solving.',
+      skills: [
+        'Technical Leadership',
+        'Cross-Disciplinary Teamwork (Agile/Scrum)',
+        'Commitment & Technical Problem Solving',
+      ],
+    },
+  ],
+};
+
+export const portfolioDataByLang: Record<Language, PortfolioData> = {
+  id: portfolioId,
+  en: portfolioEn,
+};
+
+export function getPortfolioData(lang: Language): PortfolioData {
+  return portfolioDataByLang[lang];
+}
+
+export const portfolioData: PortfolioData = portfolioId;

@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, ShieldCheck, Layers } from 'lucide-react';
 import { ProjectDetail } from '../data/portfolio';
 import { hasFinePointer, prefersReducedMotion, KineticText } from './MotionPrimitives';
+import { useLanguage } from '../i18n/LanguageContext';
+import { uiTextByLang } from '../i18n/uiText';
 
 interface InteractiveHeroDeckProps {
   projects: ProjectDetail[];
@@ -14,6 +16,8 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
   projects,
   onInspect,
 }) => {
+  const { lang } = useLanguage();
+  const ui = uiTextByLang[lang].deck;
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [pixelWaveKey, setPixelWaveKey] = useState<number>(0);
   const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
@@ -191,7 +195,7 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
       onMouseLeave={handleMouseLeave}
       onDragStart={(e) => e.preventDefault()}
       className="relative select-none"
-      aria-label="Kartu interaktif proyek unggulan"
+      aria-label={ui.ariaLabel}
     >
       {/* Top Bar: Counter & Controls */}
       <div className="flex items-center justify-between mb-3 px-1">
@@ -206,7 +210,7 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
           <button
             type="button"
             onClick={() => triggerCycle(activeIndex - 1)}
-            aria-label="Proyek sebelumnya"
+            aria-label={ui.prevAria}
             data-cursor="Prev"
             className="w-8 h-8 rounded-full border theme-surface flex items-center justify-center hover:scale-105 active:scale-95 transition-transform"
           >
@@ -215,7 +219,7 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
           <button
             type="button"
             onClick={() => triggerCycle(activeIndex + 1)}
-            aria-label="Proyek berikutnya"
+            aria-label={ui.nextAria}
             data-cursor="Next"
             className="w-8 h-8 rounded-full border theme-surface flex items-center justify-center hover:scale-105 active:scale-95 transition-transform"
           >
@@ -268,11 +272,11 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
                   ? isDragging
                     ? willCycleOnRelease
                       ? dragOffset.x < 0
-                        ? 'Lepas: Berikutnya →'
-                        : '← Lepas: Sebelumnya'
-                      : 'Geser Kiri/Kanan'
-                    : 'Tarik / Bedah'
-                  : 'Pilih Kartu'
+                        ? ui.cursorReleaseNext
+                        : ui.cursorReleasePrev
+                      : ui.cursorDragMove
+                    : ui.cursorDragInspect
+                  : ui.cursorSelectCard
               }
               className={`absolute inset-x-0 top-0 rounded-2xl border p-6 sm:p-7 flex flex-col justify-between overflow-clip ${
                 isFront
@@ -327,7 +331,7 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
                   className="pointer-events-none absolute top-3 right-3 z-30 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold text-white shadow-md"
                   style={{ backgroundColor: 'var(--brand-accent)' }}
                 >
-                  {dragOffset.x < 0 ? 'Lepas → Berikutnya' : '← Sebelumnya'}
+                  {dragOffset.x < 0 ? ui.pillReleaseNext : ui.pillReleasePrev}
                 </div>
               )}
 
@@ -387,11 +391,11 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
                       e.stopPropagation();
                       onInspect(activeProject);
                     }}
-                    data-cursor="Bedah →"
+                    data-cursor={ui.cursorSpecs}
                     className="kinetic-trigger shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-white shadow-sm transition-transform active:scale-95"
                     style={{ backgroundColor: 'var(--brand-accent)' }}
                   >
-                    <KineticText text="Detail Teknis" />
+                    <KineticText text={ui.ctaSpecs} />
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 )}
@@ -403,9 +407,7 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
 
       {/* Bottom Interactive Dots Indicator + Subtle Gesture Hint */}
       <div className="flex items-center justify-between gap-2 mt-4 px-1">
-        <span className="text-[11px] font-mono theme-text-muted">
-          Geser kartu untuk ganti • Klik untuk detail
-        </span>
+        <span className="text-[11px] font-mono theme-text-muted">{ui.gestureHint}</span>
         <div className="flex items-center gap-2">
           {projects.map((p, idx) => {
             const isActive = idx === activeIndex;
@@ -414,7 +416,7 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
                 key={p.id}
                 type="button"
                 onClick={() => triggerCycle(idx)}
-                aria-label={`Tampilkan kartu ${p.title}`}
+                aria-label={ui.dotAria(p.title)}
                 aria-pressed={isActive}
                 className="h-2 rounded-full transition-all duration-300"
                 style={{

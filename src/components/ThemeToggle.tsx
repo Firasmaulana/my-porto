@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { uiTextByLang } from '../i18n/uiText';
 
 type StoredTheme = 'light' | 'dark' | null;
 
@@ -19,6 +21,8 @@ function getStoredTheme(): StoredTheme {
 }
 
 export const ThemeToggle: React.FC = () => {
+  const { lang } = useLanguage();
+  const ui = uiTextByLang[lang];
   const [stored, setStored] = useState<StoredTheme>(() => getStoredTheme());
   const [systemTheme, setSystemTheme] = useState<'light' | 'dark'>(() => getSystemTheme());
 
@@ -79,20 +83,26 @@ export const ThemeToggle: React.FC = () => {
     <button
       type="button"
       onClick={handleToggle}
-      data-cursor="Tema"
+      data-cursor={ui.cursorTheme}
       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border theme-surface hover:opacity-85 transition-opacity text-xs font-semibold"
     >
       {resolvedTheme === 'dark' ? (
         <>
           <Sun className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Terang</span>
-          <span className="visually-hidden"> (Saat ini tema gelap{stored ? ', disematkan' : ', mengikuti sistem'})</span>
+          <span>{ui.themeLight}</span>
+          <span className="visually-hidden">
+            {' '}
+            ({ui.themeStatusDark}, {stored ? ui.themePinned : ui.themeSystem})
+          </span>
         </>
       ) : (
         <>
           <Moon className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Gelap</span>
-          <span className="visually-hidden"> (Saat ini tema terang{stored ? ', disematkan' : ', mengikuti sistem'})</span>
+          <span>{ui.themeDark}</span>
+          <span className="visually-hidden">
+            {' '}
+            ({ui.themeStatusLight}, {stored ? ui.themePinned : ui.themeSystem})
+          </span>
         </>
       )}
     </button>
