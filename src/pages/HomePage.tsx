@@ -21,6 +21,7 @@ interface HomePageProps {
   onInspectProject: (project: ProjectDetail) => void;
   copiedField: string | null;
   onCopy: (text: string, label: string) => void;
+  introReady: boolean;
 }
 
 const portalCards: {
@@ -74,6 +75,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onInspectProject,
   copiedField,
   onCopy,
+  introReady,
 }) => {
   return (
     <div className="page-view-shell">
@@ -84,6 +86,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         onNavigate={onNavigate}
         copiedField={copiedField}
         onCopy={onCopy}
+        introReady={introReady}
       />
 
       {/* =================================================================

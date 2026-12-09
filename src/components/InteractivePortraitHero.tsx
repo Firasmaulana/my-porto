@@ -32,12 +32,14 @@ interface InteractivePortraitHeroProps {
   onNavigate: (page: PageId) => void;
   copiedField: string | null;
   onCopy: (text: string, label: string) => void;
+  introReady: boolean;
 }
 
 export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = ({
   onNavigate,
   copiedField,
   onCopy,
+  introReady,
 }) => {
   const [activePersona, setActivePersona] = useState<HeroPersona>('embedded');
   const [isLightboxOpen, setIsLightboxOpen] = useState<boolean>(false);
@@ -313,31 +315,37 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               ref={backTextRef}
               className="flex flex-col items-center gap-1 sm:gap-2 will-change-transform"
             >
-              <button
-                type="button"
-                onMouseEnter={() => setActivePersona('embedded')}
-                onFocus={() => setActivePersona('embedded')}
-                onClick={() => setActivePersona('embedded')}
-                data-cursor="Embedded R&D"
-                className={`bazil-display-word cursor-pointer bg-transparent border-0 p-0 ${
-                  isEmbedded ? 'is-solid' : 'is-outlined'
-                }`}
-              >
-                Embedded Engineer
-              </button>
+              <span className="hero-mask">
+                <button
+                  type="button"
+                  onMouseEnter={() => setActivePersona('embedded')}
+                  onFocus={() => setActivePersona('embedded')}
+                  onClick={() => setActivePersona('embedded')}
+                  data-cursor="Embedded R&D"
+                  className={`bazil-display-word cursor-pointer bg-transparent border-0 p-0 ${
+                    introReady ? 'hero-line-reveal' : 'opacity-0'
+                  } ${isEmbedded ? 'is-solid' : 'is-outlined'}`}
+                  style={{ animationDelay: '60ms' }}
+                >
+                  Embedded Engineer
+                </button>
+              </span>
 
-              <button
-                type="button"
-                onMouseEnter={() => setActivePersona('energy')}
-                onFocus={() => setActivePersona('energy')}
-                onClick={() => setActivePersona('energy')}
-                data-cursor="Energi Terbarukan"
-                className={`bazil-display-word cursor-pointer bg-transparent border-0 p-0 ${
-                  !isEmbedded ? 'is-solid' : 'is-outlined'
-                }`}
-              >
-                &amp; Energy Researcher
-              </button>
+              <span className="hero-mask">
+                <button
+                  type="button"
+                  onMouseEnter={() => setActivePersona('energy')}
+                  onFocus={() => setActivePersona('energy')}
+                  onClick={() => setActivePersona('energy')}
+                  data-cursor="Energi Terbarukan"
+                  className={`bazil-display-word cursor-pointer bg-transparent border-0 p-0 ${
+                    introReady ? 'hero-line-reveal' : 'opacity-0'
+                  } ${!isEmbedded ? 'is-solid' : 'is-outlined'}`}
+                  style={{ animationDelay: '180ms' }}
+                >
+                  &amp; Energy Researcher
+                </button>
+              </span>
             </div>
           </h1>
 
@@ -352,7 +360,9 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                 onClick={openPortraitLightbox}
                 aria-label="Perbesar foto potret Firas Maulana Lasidi"
                 data-cursor="Perbesar Foto"
-                className="relative bg-transparent border-0 p-0 cursor-zoom-in focus-visible:outline-offset-4 rounded-2xl"
+                className={`relative bg-transparent border-0 p-0 cursor-zoom-in focus-visible:outline-offset-4 rounded-2xl ${
+                  introReady ? 'hero-portrait-enter' : 'opacity-0'
+                }`}
               >
                 <img
                   src="/images/firas-portrait-cutout.png"
@@ -403,7 +413,10 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                   type="button"
                   onClick={() => onNavigate(badge.page)}
                   data-cursor="Buka →"
-                  className={`pointer-events-auto absolute ${badge.positionClass} max-w-[235px] text-left p-3.5 rounded-2xl border theme-surface/95 backdrop-blur-md shadow-xl hover:scale-105 transition-shadow will-change-transform`}
+                  className={`pointer-events-auto absolute ${badge.positionClass} max-w-[235px] text-left p-3.5 rounded-2xl border theme-surface/95 backdrop-blur-md shadow-xl hover:scale-105 transition-shadow will-change-transform ${
+                    introReady ? 'hero-badge-enter' : 'opacity-0'
+                  }`}
+                  style={{ animationDelay: `${260 + idx * 85}ms` }}
                 >
                   <div className="flex items-start gap-2.5">
                     <span

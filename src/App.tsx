@@ -11,6 +11,11 @@ import {
   prefersReducedMotion,
 } from './components/MotionPrimitives';
 import { FloatingMinimap } from './components/FloatingMinimap';
+import {
+  OpeningPreloader,
+  PageTransitionCurtain,
+  PageCurtainState,
+} from './components/PageTransitions';
 import { PageId, ROUTES, parseHashToPage } from './pages/types';
 import { HomePage } from './pages/HomePage';
 import { ExperiencePage } from './pages/ExperiencePage';
@@ -18,14 +23,22 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { AcademicPage } from './pages/AcademicPage';
 import { SkillsPage } from './pages/SkillsPage';
 
-type StartViewTransitionFn = (
-  callbackOrOptions: (() => void) | { update: () => void; types?: string[] }
-) => { ready: Promise<void>; finished: Promise<void> };
-
 export const App: React.FC = () => {
   const [activePage, setActivePage] = useState<PageId>(() =>
     typeof window !== 'undefined' ? parseHashToPage(window.location.hash) : 'beranda'
   );
+  const [introReady, setIntroReady] = useState<boolean>(() => prefersReducedMotion());
+  const [isPreloaderActive, setIsPreloaderActive] = useState<boolean>(
+    () => !prefersReducedMotion()
+  );
+  const [curtainState, setCurtainState] = useState<PageCurtainState>({
+    status: 'idle',
+    direction: 'forward',
+    code: '01',
+    label: 'Beranda',
+    key: 0,
+  });
+
   const [selectedProject, setSelectedProject] = useState<ProjectDetail | null>(null);
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>('');
@@ -34,6 +47,8 @@ export const App: React.FC = () => {
   const lenisRef = useRef<Lenis | null>(null);
   const activePageRef = useRef<PageId>(activePage);
   activePageRef.current = activePage;
+
+  const transitionTimersRef = useRef<{ swap?: number; finish?: number }>({});
 
   // Initialize Lenis buttery-smooth inertial scroll (and auto-pause when any <dialog> is open)
   useEffect(() => {
@@ -78,6 +93,18 @@ export const App: React.FC = () => {
     };
   }, []);
 
+  // Pause Lenis while opening preloader or full-screen page curtain is active
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    const hasOpenDialog = Boolean(document.querySelector('dialog[open]'));
+    if (isPreloaderActive || curtainState.status !== 'idle' || hasOpenDialog) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [isPreloaderActive, curtainState.status]);
+
   // Scroll progress JS fallback for browsers without CSS animation-timeline: scroll()
   useEffect(() => {
     if (typeof window !== 'undefined' && typeof CSS !== 'undefined') {
@@ -103,7 +130,16 @@ export const App: React.FC = () => {
     document.title = meta.pageTitle;
   }, [activePage]);
 
-  // Directional Navigation Transition between pages (directional-navigation-transitions guide)
+  // Cleanup any active transition timers on unmount
+  useEffect(() => {
+    return () => {
+      if (transitionTimersRef.current.swap) window.clearTimeout(transitionTimersRef.current.swap);
+      if (transitionTimersRef.current.finish)
+        window.clearTimeout(transitionTimersRef.current.finish);
+    };
+  }, []);
+
+  // Full-Screen Staggered Pixel-Curtain Page Transition (Eduard Bodak / Bazil style)
   const navigateToPage = useCallback((nextPage: PageId, updateHash = true) => {
     const current = activePageRef.current;
     if (nextPage === current) {
@@ -120,11 +156,9 @@ export const App: React.FC = () => {
     const direction: 'forward' | 'backward' = nextIdx >= currentIdx ? 'forward' : 'backward';
     const nextMeta = ROUTES[nextIdx] ?? ROUTES[0];
 
-    const performUpdate = () => {
-      flushSync(() => {
-        setActivePage(nextPage);
-        setLiveAnnouncement(`Berpindah ke halaman ${nextMeta.label}.`);
-      });
+    const commitPageSwap = () => {
+      setActivePage(nextPage);
+      setLiveAnnouncement(`Berpindah ke halaman ${nextMeta.label}.`);
 
       if (lenisRef.current) {
         lenisRef.current.scrollTo(0, { immediate: true });
@@ -145,23 +179,44 @@ export const App: React.FC = () => {
       });
     };
 
-    const startVT = (document as unknown as { startViewTransition?: StartViewTransitionFn })
-      .startViewTransition;
-    if (typeof startVT === 'function' && !prefersReducedMotion()) {
-      try {
-        const transition = startVT.call(document, {
-          update: performUpdate,
-          types: [direction],
-        });
-        transition.ready.catch(() => {});
-      } catch {
-        // Fallback if browser supports startViewTransition(cb) but not options object
-        const transition = startVT.call(document, performUpdate);
-        transition.ready.catch(() => {});
-      }
-    } else {
-      performUpdate();
+    // Bypass curtain instantaneously under reduced motion
+    if (prefersReducedMotion()) {
+      commitPageSwap();
+      return;
     }
+
+    // Cancel any mid-flight transition cleanly
+    if (transitionTimersRef.current.swap) window.clearTimeout(transitionTimersRef.current.swap);
+    if (transitionTimersRef.current.finish) window.clearTimeout(transitionTimersRef.current.finish);
+
+    const transitionKey = Date.now();
+
+    // Phase 1: Staggered Pixel Curtain sweeps IN with destination chapter label
+    setCurtainState({
+      status: 'entering',
+      direction,
+      code: nextMeta.code,
+      label: nextMeta.label,
+      key: transitionKey,
+    });
+
+    // Midpoint (380ms): Screen is fully covered -> swap page content & begin Curtain OUT
+    transitionTimersRef.current.swap = window.setTimeout(() => {
+      commitPageSwap();
+
+      setCurtainState({
+        status: 'exiting',
+        direction,
+        code: nextMeta.code,
+        label: nextMeta.label,
+        key: transitionKey,
+      });
+
+      // Phase 2 complete (460ms after swap): Hide overlay cleanly
+      transitionTimersRef.current.finish = window.setTimeout(() => {
+        setCurtainState((prev) => ({ ...prev, status: 'idle' }));
+      }, 460);
+    }, 380);
   }, []);
 
   // Listen for browser Back/Forward navigation
@@ -233,9 +288,26 @@ export const App: React.FC = () => {
     }
   }, []);
 
+  const handlePreloaderRevealStart = useCallback(() => {
+    setIntroReady(true);
+  }, []);
+
+  const handlePreloaderComplete = useCallback(() => {
+    setIsPreloaderActive(false);
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col relative selection:bg-indigo-500/20 pb-20">
-      {/* Tactile Magnetic Cursor Follower (Desktop fine pointer only) */}
+      {/* 1. Opening Editorial Preloader Curtain (Initial Load Intro) */}
+      <OpeningPreloader
+        onRevealStart={handlePreloaderRevealStart}
+        onComplete={handlePreloaderComplete}
+      />
+
+      {/* 2. Full-Screen Staggered Pixel-Curtain Page Transition */}
+      <PageTransitionCurtain state={curtainState} />
+
+      {/* 3. Tactile Magnetic Cursor Follower (Desktop fine pointer only) */}
       <CustomCursor />
 
       {/* Top Scroll Progress Indicator */}
@@ -334,15 +406,18 @@ export const App: React.FC = () => {
       <main className="flex-1">
         {activePage === 'beranda' && (
           <HomePage
+            key="page-beranda"
             onNavigate={navigateToPage}
             onInspectProject={openProjectModal}
             copiedField={copiedField}
             onCopy={handleCopy}
+            introReady={introReady}
           />
         )}
 
         {activePage === 'pengalaman' && (
           <ExperiencePage
+            key="page-pengalaman"
             onNavigate={navigateToPage}
             runScopedTransition={runScopedTransition}
           />
@@ -350,6 +425,7 @@ export const App: React.FC = () => {
 
         {activePage === 'proyek' && (
           <ProjectsPage
+            key="page-proyek"
             onNavigate={navigateToPage}
             onInspectProject={openProjectModal}
           />
@@ -357,6 +433,7 @@ export const App: React.FC = () => {
 
         {activePage === 'akademik' && (
           <AcademicPage
+            key="page-akademik"
             onNavigate={navigateToPage}
             runScopedTransition={runScopedTransition}
           />
@@ -364,6 +441,7 @@ export const App: React.FC = () => {
 
         {activePage === 'keahlian' && (
           <SkillsPage
+            key="page-keahlian"
             onNavigate={navigateToPage}
             runScopedTransition={runScopedTransition}
             copiedField={copiedField}

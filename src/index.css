@@ -416,11 +416,11 @@ html:active-view-transition-type(backward)::view-transition-new(root) {
   }
 }
 
-/* Smooth fallback page entry animation for browsers without View Transitions */
+/* Smooth page entry choreography after curtain opens */
 @keyframes page-enter-fallback {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 20px, 0);
   }
   to {
     opacity: 1;
@@ -429,12 +429,135 @@ html:active-view-transition-type(backward)::view-transition-new(root) {
 }
 
 .page-view-shell {
-  animation: page-enter-fallback 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: page-enter-fallback 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   Opening Preloader Curtain & Staggered Pixel Page Transition
+   ========================================================================== */
+@keyframes preloader-panel-up {
+  from {
+    transform: translate3d(0, 0%, 0);
+  }
+  to {
+    transform: translate3d(0, -105%, 0);
+  }
+}
+
+.preloader-panel {
+  transform: translate3d(0, 0%, 0);
+  will-change: transform;
+}
+
+.preloader-panel.is-exiting {
+  animation: preloader-panel-up 0.72s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+@keyframes curtain-cell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes curtain-cell-out {
+  from {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+}
+
+.curtain-cell-in {
+  opacity: 0;
+  animation: curtain-cell-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.curtain-cell-out {
+  opacity: 1;
+  animation: curtain-cell-out 0.3s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes curtain-label-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes curtain-label-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+.curtain-label-in {
+  animation: curtain-label-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.curtain-label-out {
+  animation: curtain-label-out 0.22s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+/* Choreographed Hero Cutout Portrait Entrance */
+@keyframes hero-portrait-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-badge-pop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-portrait-enter {
+  animation: hero-portrait-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.hero-badge-enter {
+  animation: hero-badge-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-view-shell {
-    animation: none;
+  .page-view-shell,
+  .preloader-panel,
+  .curtain-cell-in,
+  .curtain-cell-out,
+  .curtain-label-in,
+  .curtain-label-out,
+  .hero-portrait-enter,
+  .hero-badge-enter {
+    animation: none !important;
   }
 }
 
