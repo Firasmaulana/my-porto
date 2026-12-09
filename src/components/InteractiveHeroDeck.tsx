@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, ShieldCheck, Layers } from 'lucide-react';
 import { ProjectDetail } from '../data/portfolio';
 import { hasFinePointer, prefersReducedMotion, KineticText } from './MotionPrimitives';
@@ -7,6 +7,8 @@ interface InteractiveHeroDeckProps {
   projects: ProjectDetail[];
   onInspect: (project: ProjectDetail) => void;
 }
+
+const SWIPE_THRESHOLD_PX = 40;
 
 export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
   projects,
@@ -19,7 +21,23 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
   const [isDragging, setIsDragging] = useState<boolean>(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const dragStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  const activeIndexRef = useRef<number>(activeIndex);
+  activeIndexRef.current = activeIndex;
+
+  const projectsRef = useRef<ProjectDetail[]>(projects);
+  projectsRef.current = projects;
+
+  const onInspectRef = useRef(onInspect);
+  onInspectRef.current = onInspect;
+
+  const dragMetaRef = useRef<{
+    startX: number;
+    startY: number;
+    lastX: number;
+    lastY: number;
+    startTime: number;
+    pointerId: number;
+  } | null>(null);
 
   const total = projects.length;
   const activeProject = projects[activeIndex];
@@ -31,6 +49,77 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
       setPixelWaveKey((k) => k + 1);
     }
   };
+
+  // Global window pointermove / pointerup listeners while dragging so releasing anywhere works reliably
+  useEffect(() => {
+    if (!isDragging) return;
+
+    const handleWindowPointerMove = (e: PointerEvent) => {
+      const meta = dragMetaRef.current;
+      if (!meta || e.pointerId !== meta.pointerId) return;
+      const dx = e.clientX - meta.startX;
+      const dy = e.clientY - meta.startY;
+      meta.lastX = dx;
+      meta.lastY = dy;
+      setDragOffset({ x: dx, y: dy });
+    };
+
+    const handleWindowPointerEnd = (e: PointerEvent) => {
+      const meta = dragMetaRef.current;
+      if (!meta || e.pointerId !== meta.pointerId) return;
+
+      const dx = e.clientX - meta.startX;
+      const dy = e.clientY - meta.startY;
+      const finalX = Number.isFinite(dx) ? dx : meta.lastX;
+      const finalY = Number.isFinite(dy) ? dy : meta.lastY;
+      const distance = Math.hypot(finalX, finalY);
+      const elapsed = Math.max(1, performance.now() - meta.startTime);
+      const velocityX = Math.abs(finalX) / elapsed;
+
+      dragMetaRef.current = null;
+      setIsDragging(false);
+      setDragOffset({ x: 0, y: 0 });
+
+      const currentIdx = activeIndexRef.current;
+      const count = projectsRef.current.length;
+
+      // 1. Intentional click/tap (< 8px travel) -> open technical specs modal
+      if (distance < 8) {
+        onInspectRef.current(projectsRef.current[currentIdx]);
+        return;
+      }
+
+      // 2. Horizontal swipe/drag past threshold OR fast horizontal flick -> switch card
+      if (Math.abs(finalX) >= SWIPE_THRESHOLD_PX || (Math.abs(finalX) >= 22 && velocityX > 0.3)) {
+        const step = finalX < 0 ? 1 : -1;
+        const normalized = ((currentIdx + step) % count + count) % count;
+        setActiveIndex(normalized);
+        if (!prefersReducedMotion()) {
+          setPixelWaveKey((k) => k + 1);
+        }
+        return;
+      }
+
+      // 3. Strong vertical/diagonal toss -> advance to next card
+      if (distance >= 55) {
+        const normalized = ((currentIdx + 1) % count + count) % count;
+        setActiveIndex(normalized);
+        if (!prefersReducedMotion()) {
+          setPixelWaveKey((k) => k + 1);
+        }
+      }
+    };
+
+    window.addEventListener('pointermove', handleWindowPointerMove, { passive: true });
+    window.addEventListener('pointerup', handleWindowPointerEnd);
+    window.addEventListener('pointercancel', handleWindowPointerEnd);
+
+    return () => {
+      window.removeEventListener('pointermove', handleWindowPointerMove);
+      window.removeEventListener('pointerup', handleWindowPointerEnd);
+      window.removeEventListener('pointercancel', handleWindowPointerEnd);
+    };
+  }, [isDragging]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (isDragging || !hasFinePointer() || prefersReducedMotion() || !containerRef.current) return;
@@ -49,57 +138,29 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
     }
   };
 
-  // Real pointer drag & click-to-inspect on the active front card
   const handleFrontPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     // Ignore pointer down originating on buttons/links inside the card
     if ((e.target as HTMLElement).closest('button, a')) return;
     if (e.button !== 0) return;
 
-    dragStartRef.current = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
-    setIsDragging(true);
+    dragMetaRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      lastX: 0,
+      lastY: 0,
+      startTime: performance.now(),
+      pointerId: e.pointerId,
+    };
     setTilt({ rx: 0, ry: 0 });
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-
-  const handleFrontPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragStartRef.current || dragStartRef.current.pointerId !== e.pointerId) return;
-    const dx = e.clientX - dragStartRef.current.x;
-    const dy = e.clientY - dragStartRef.current.y;
-    setDragOffset({ x: dx, y: dy });
-  };
-
-  const finishDrag = (e: React.PointerEvent<HTMLDivElement>, cancelled = false) => {
-    if (!dragStartRef.current || dragStartRef.current.pointerId !== e.pointerId) return;
-
-    const dx = e.clientX - dragStartRef.current.x;
-    const dy = e.clientY - dragStartRef.current.y;
-    const distance = Math.hypot(dx, dy);
-
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    }
-
-    dragStartRef.current = null;
-    setIsDragging(false);
     setDragOffset({ x: 0, y: 0 });
-
-    if (cancelled) return;
-
-    // Horizontal swipe/drag past threshold cycles the card deck
-    if (Math.abs(dx) >= 65) {
-      if (dx < 0) {
-        triggerCycle(activeIndex + 1);
-      } else {
-        triggerCycle(activeIndex - 1);
-      }
-      return;
-    }
-
-    // Minimal movement counts as an intentional click/tap -> open spec dialog ("Bedah")
-    if (distance < 8) {
-      onInspect(activeProject);
-    }
+    setIsDragging(true);
   };
+
+  const dragProgress = Math.min(1, Math.abs(dragOffset.x) / SWIPE_THRESHOLD_PX);
+  const willCycleOnRelease =
+    isDragging &&
+    (Math.abs(dragOffset.x) >= SWIPE_THRESHOLD_PX ||
+      Math.hypot(dragOffset.x, dragOffset.y) >= 55);
 
   const pixelCells = Array.from({ length: 24 }, (_, idx) => idx);
 
@@ -108,6 +169,7 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      onDragStart={(e) => e.preventDefault()}
       className="relative select-none"
       aria-label="Kartu interaktif proyek unggulan"
     >
@@ -147,29 +209,35 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
         {projects.map((project, idx) => {
           const offset = ((idx - activeIndex) + total) % total;
           const isFront = offset === 0;
+          const isNextUnder = offset === 1;
 
-          // Physical card stack fanning offsets
-          const translateY = offset * 12;
-          const translateX = offset * 6;
-          const scale = 1 - offset * 0.045;
-          const rotateZ = offset === 0 ? 0 : offset === 1 ? 1.8 : offset === 2 ? 3.4 : 4.5;
-          const opacity = offset > 2 ? 0 : 1 - offset * 0.18;
+          // Physical card stack fanning offsets — next card gently rises up while front card is dragged!
+          const liftFactor = isNextUnder && isDragging ? dragProgress : 0;
+          const translateY = offset * 12 - liftFactor * 8;
+          const translateX = offset * 6 - liftFactor * 4;
+          const scale = 1 - offset * 0.045 + liftFactor * 0.035;
+          const rotateZ =
+            offset === 0
+              ? 0
+              : offset === 1
+              ? 1.8 * (1 - liftFactor)
+              : offset === 2
+              ? 3.4
+              : 4.5;
+          const opacity = offset > 2 ? 0 : 1 - offset * 0.18 + liftFactor * 0.14;
           const zIndex = total - offset;
 
-          const dragRotate = Math.max(-12, Math.min(12, dragOffset.x * 0.055));
+          const dragRotate = Math.max(-14, Math.min(14, dragOffset.x * 0.06));
           const frontTransform = isFront
             ? isDragging
-              ? `perspective(1000px) translate3d(${dragOffset.x.toFixed(1)}px, ${(dragOffset.y * 0.2).toFixed(1)}px, 0) rotateZ(${dragRotate.toFixed(2)}deg) scale(1.01)`
+              ? `perspective(1000px) translate3d(${dragOffset.x.toFixed(1)}px, ${(dragOffset.y * 0.25).toFixed(1)}px, 0) rotateZ(${dragRotate.toFixed(2)}deg) scale(1.01)`
               : `perspective(1000px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) translate3d(0, 0, 0) scale(1)`
-            : `perspective(1000px) translate3d(${translateX}px, ${translateY}px, 0) rotateZ(${rotateZ}deg) scale(${scale})`;
+            : `perspective(1000px) translate3d(${translateX.toFixed(1)}px, ${translateY.toFixed(1)}px, 0) rotateZ(${rotateZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
 
           return (
             <div
               key={project.id}
               onPointerDown={isFront ? handleFrontPointerDown : undefined}
-              onPointerMove={isFront ? handleFrontPointerMove : undefined}
-              onPointerUp={isFront ? (e) => finishDrag(e, false) : undefined}
-              onPointerCancel={isFront ? (e) => finishDrag(e, true) : undefined}
               onClick={() => {
                 if (!isFront) {
                   triggerCycle(idx);
@@ -178,9 +246,11 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
               data-cursor={
                 isFront
                   ? isDragging
-                    ? Math.abs(dragOffset.x) >= 65
-                      ? 'Lepas →'
-                      : 'Geser...'
+                    ? willCycleOnRelease
+                      ? dragOffset.x < 0
+                        ? 'Lepas: Berikutnya →'
+                        : '← Lepas: Sebelumnya'
+                      : 'Geser Kiri/Kanan'
                     : 'Tarik / Bedah'
                   : 'Pilih Kartu'
               }
@@ -198,11 +268,14 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
                 transition:
                   isFront && isDragging
                     ? 'none'
-                    : 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, border-color 0.25s ease',
+                    : 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, border-color 0.25s ease',
                 pointerEvents: offset > 2 ? 'none' : 'auto',
-                borderColor: isFront
-                  ? 'color-mix(in oklab, var(--brand-accent) 42%, var(--border-subtle))'
-                  : undefined,
+                borderColor:
+                  isFront && willCycleOnRelease
+                    ? 'var(--brand-accent)'
+                    : isFront
+                    ? 'color-mix(in oklab, var(--brand-accent) 42%, var(--border-subtle))'
+                    : undefined,
               }}
               aria-hidden={!isFront}
             >
@@ -218,10 +291,21 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
                       key={cellIdx}
                       className="pixel-flash-cell"
                       style={{
-                        animationDelay: `${((cellIdx % 6) + Math.floor(cellIdx / 6)) * 28}ms`,
+                        animationDelay: `${((cellIdx % 6) + Math.floor(cellIdx / 6)) * 24}ms`,
                       }}
                     />
                   ))}
+                </div>
+              )}
+
+              {/* Live Swipe Indicator Pill when dragged past threshold */}
+              {isFront && willCycleOnRelease && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-3 right-3 z-30 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold text-white shadow-md"
+                  style={{ backgroundColor: 'var(--brand-accent)' }}
+                >
+                  {dragOffset.x < 0 ? 'Lepas → Berikutnya' : '← Sebelumnya'}
                 </div>
               )}
 
@@ -295,25 +379,30 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
         })}
       </div>
 
-      {/* Bottom Interactive Dots Indicator */}
-      <div className="flex items-center justify-center gap-2 mt-4">
-        {projects.map((p, idx) => {
-          const isActive = idx === activeIndex;
-          return (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => triggerCycle(idx)}
-              aria-label={`Tampilkan kartu ${p.title}`}
-              aria-pressed={isActive}
-              className="h-2 rounded-full transition-all duration-300"
-              style={{
-                width: isActive ? '28px' : '8px',
-                backgroundColor: isActive ? 'var(--brand-accent)' : 'var(--border-accent)',
-              }}
-            />
-          );
-        })}
+      {/* Bottom Interactive Dots Indicator + Subtle Gesture Hint */}
+      <div className="flex items-center justify-between gap-2 mt-4 px-1">
+        <span className="text-[11px] font-mono theme-text-muted">
+          Geser kartu untuk ganti • Klik untuk detail
+        </span>
+        <div className="flex items-center gap-2">
+          {projects.map((p, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => triggerCycle(idx)}
+                aria-label={`Tampilkan kartu ${p.title}`}
+                aria-pressed={isActive}
+                className="h-2 rounded-full transition-all duration-300"
+                style={{
+                  width: isActive ? '26px' : '8px',
+                  backgroundColor: isActive ? 'var(--brand-accent)' : 'var(--border-accent)',
+                }}
+              />
+            );
+          })}
+        </div>
       </div>
     </div>
   );

@@ -129,7 +129,7 @@ export const portfolioData: PortfolioData = {
     linkedinUrl: 'https://www.linkedin.com/in/firasmaulana21',
   },
   summary:
-    'Lulusan Sarjana (S1) Teknik Elektro dengan spesialisasi Sistem Tertanam (Embedded Systems) dan Magister (S2) Teknik Elektro dengan spesialisasi Energi Terbarukan (Renewable Energy), serta Insinyur R&D Sistem Tertanam, Elektronika, dan IoT dengan pengalaman profesional selama 2 tahun dalam merancang, mengembangkan, dan menguji instrumen pemantauan lingkungan berpresisi tinggi. Menguasai arsitektur mikrokontroler berbasis ESP32-S3, pengembangan firmware menggunakan C++17 dan FreeRTOS pada PlatformIO, perancangan skematik dan tata letak PCB kustom (EasyEDA), serta penerapan algoritma kendali lanjut (PID, MPC), Machine Learning, dan PLC. Berpengalaman dalam pengembangan teknis perangkat keras dan firmware untuk unit High Volume Air Sampler (HVAS) dan Air Quality Monitoring System (AQMS) tersertifikasi KLH, serta riset optimasi Maximum Power Point Tracking (MPPT) pada sistem fotovoltaik berbasis kecerdasan buatan dan simulasi sistem energi menggunakan PVSyst.',
+    'Lulusan Sarjana (S1) Teknik Elektro dengan spesialisasi Sistem Tertanam (Embedded Systems) dan Magister (S2) Teknik Elektro dengan spesialisasi Energi Terbarukan (Renewable Energy), serta Insinyur R&D Sistem Tertanam, Elektronika, dan IoT dengan pengalaman profesional selama 2 tahun dalam merancang, mengembangkan, dan menguji instrumen pemantauan lingkungan berpresisi tinggi. Menguasai arsitektur mikrokontroler 32-bit (ESP32), pengembangan firmware menggunakan C++17 dan FreeRTOS pada PlatformIO, perancangan skematik dan tata letak PCB kustom (EasyEDA), serta penerapan algoritma kendali lanjut (PID, MPC), Machine Learning, dan PLC. Berpengalaman dalam pengembangan teknis perangkat keras dan firmware untuk unit High Volume Air Sampler (HVAS) dan Air Quality Monitoring System (AQMS) tersertifikasi KLH, serta riset optimasi Maximum Power Point Tracking (MPPT) pada sistem fotovoltaik berbasis kecerdasan buatan dan simulasi sistem energi menggunakan PVSyst.',
   stats: [
     {
       value: '2 Tahun',
@@ -156,20 +156,20 @@ export const portfolioData: PortfolioData = {
       summary:
         'Sistem elektronika, integrasi modul multi-gas, pelacakan GPS, manajemen daya baterai, dan telemetri MQTT untuk AirScanner Pro & Portable AQMS.',
       description:
-        'Merancang sistem elektronika, integrasi modul multi-gas, pelacakan lokasi GPS, manajemen daya baterai (MAX17048), serta komunikasi telemetri MQTT pada perangkat pemantauan kualitas udara (termasuk unit AirScanner Pro dan Portable AQMS) yang telah lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
+        'Merancang sistem elektronika, integrasi modul multi-gas, pelacakan lokasi GPS, manajemen daya baterai presisi, serta komunikasi telemetri MQTT pada perangkat pemantauan kualitas udara (termasuk unit AirScanner Pro dan Portable AQMS) yang telah lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
       architectureHighlights: [
-        'Pengembangan firmware pada mikrokontroler ESP32-S3 (PSRAM) menggunakan antarmuka grafis LVGL v8.',
-        'Integrasi modul multi-gas, sensor partikulat optik laser (PM1, PM2.5, PM10, TSP), dan sensor lingkungan (BME280/AHT25) pada Portable Weather Station (AWS).',
-        'Komunikasi telemetri MQTT real-time dengan pelacakan lokasi GPS, manajemen daya baterai (MAX17048), IC monitor daya (INA219/INA226), dan PMIC (AXP2101).',
+        'Pengembangan firmware pada mikrokontroler 32-bit (ESP32) menggunakan antarmuka grafis LVGL.',
+        'Integrasi modul multi-gas, sensor partikulat optik laser (PM1, PM2.5, PM10, TSP), dan sensor lingkungan (suhu, kelembapan & tekanan) pada Portable Weather Station (AWS).',
+        'Komunikasi telemetri MQTT real-time dengan pelacakan lokasi GPS, manajemen daya baterai presisi, serta pemantauan arus & daya terintegrasi.',
         'Lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
       ],
       hardwareSpecs: [
-        { label: 'Core MCU', value: 'ESP32-S3 (Octal PSRAM)' },
-        { label: 'RTOS & GUI', value: 'FreeRTOS + LVGL v8 (C++17)' },
-        { label: 'Sensors', value: 'Multi-gas, Laser PM (1/2.5/10/TSP), BME280' },
-        { label: 'Power & Telemetry', value: 'MAX17048, AXP2101, INA226, MQTT, GPS' },
+        { label: 'Core MCU', value: '32-bit Dual-Core MCU (ESP32)' },
+        { label: 'RTOS & GUI', value: 'FreeRTOS + LVGL GUI (C++17)' },
+        { label: 'Sensors', value: 'Multi-gas, Laser PM (1/2.5/10/TSP), Env.' },
+        { label: 'Power & Telemetry', value: 'Battery Fuel Gauge, PMIC, MQTT, GPS' },
       ],
-      techStack: ['ESP32-S3', 'C++17', 'FreeRTOS', 'LVGL v8', 'MQTT', 'MAX17048', 'Multi-Gas'],
+      techStack: ['ESP32', 'C++17', 'FreeRTOS', 'LVGL GUI', 'MQTT', 'Power Management', 'Multi-Gas'],
       impact: 'Lulus Uji Sertifikasi Konektivitas Resmi KLH RI (Agustus 2025).',
     },
     {
@@ -183,17 +183,17 @@ export const portfolioData: PortfolioData = {
         'Merancang perangkat keras elektronika, membuat desain skematik dan tata letak PCB kustom, serta memprogram firmware untuk instrumen Digital Flow Recorder (DFR25-A0) pada unit High Volume Air Sampler (HVAS).',
       architectureHighlights: [
         'Desain skematik dan tata letak PCB kustom menggunakan EasyEDA serta perakitan prototipe komponen SMD.',
-        'Integrasi sensor aliran tekanan diferensial (Omron D6F, seri ADP/AFM) untuk pencatatan laju aliran udara digital.',
-        'Pemrograman firmware real-time dan kalibrasi pembacaan sensor aliran serta waktu nyata menggunakan RTC (DS3231, PCF85063).',
+        'Integrasi sensor aliran tekanan diferensial presisi tinggi untuk pencatatan laju aliran udara digital.',
+        'Pemrograman firmware real-time dan kalibrasi pembacaan sensor aliran serta pencatatan waktu nyata (RTC) presisi tinggi.',
         'Debugging perangkat keras dan firmware serta kolaborasi lintas divisi mekanikal (CAD/3D Printing) dan perakitan.',
       ],
       hardwareSpecs: [
         { label: 'Instrument ID', value: 'Digital Flow Recorder (DFR25-A0) & HVAS' },
-        { label: 'Flow Sensing', value: 'Omron D6F & ADP/AFM Differential Pressure' },
-        { label: 'Timekeeping', value: 'RTC DS3231 / PCF85063' },
+        { label: 'Flow Sensing', value: 'Differential Pressure Airflow Sensor' },
+        { label: 'Timekeeping', value: 'High-Precision Industrial RTC' },
         { label: 'PCB & Assembly', value: 'Custom PCB Layout (EasyEDA) & SMD' },
       ],
-      techStack: ['Embedded C++', 'EasyEDA PCB', 'Omron D6F', 'ADP/AFM Series', 'SMD Prototyping', 'GitHub Actions'],
+      techStack: ['Embedded C++', 'EasyEDA PCB', 'Airflow Sensing', 'Industrial RTC', 'SMD Prototyping', 'GitHub Actions'],
       impact: 'Instrumen Digital Flow Recorder (DFR25-A0) terintegrasi penuh pada unit HVAS.',
     },
     {
@@ -202,22 +202,22 @@ export const portfolioData: PortfolioData = {
       codeName: 'CTRL-PUMP-PID',
       badge: 'Closed-Loop PID + Encrypted OTA',
       summary:
-        'Sistem kendali aliran udara closed-loop berbasis PID, pembacaan ADC 16-bit (ADS1115), indikator peringatan audio (ES8311), dan Wi-Fi/BLE OTA terenkripsi.',
+        'Sistem kendali aliran udara closed-loop berbasis PID, akuisisi sinyal analog 16-bit presisi tinggi, indikator peringatan audio, dan Wi-Fi/BLE OTA terenkripsi.',
       description:
-        'Mengembangkan sistem kendali aliran udara closed-loop berbasis algoritma PID, pembacaan sensor analog presisi tinggi menggunakan ADC 16-bit (ADS1115), sistem indikator peringatan audio (ES8311), desain PCB pengisian daya kustom, serta fitur pembaruan firmware nirkabel (Wi-Fi/BLE OTA) terenkripsi.',
+        'Mengembangkan sistem kendali aliran udara closed-loop berbasis algoritma PID, pembacaan sensor analog presisi tinggi menggunakan ADC 16-bit eksternal, sistem indikator peringatan audio terintegrasi, desain PCB pengisian daya kustom, serta fitur pembaruan firmware nirkabel (Wi-Fi/BLE OTA) terenkripsi.',
       architectureHighlights: [
         'Algoritma kendali aliran udara closed-loop berbasis PID untuk menjaga kestabilan laju aliran hisap.',
-        'Pembacaan sensor analog presisi tinggi menggunakan ADC eksternal 16-bit (ADS1115) dan monitor daya (INA219/INA226).',
-        'Sistem indikator peringatan audio menggunakan codec ES8311 serta perancangan PCB pengisian daya kustom.',
+        'Pembacaan sensor analog presisi tinggi menggunakan ADC eksternal 16-bit dan modul pemantauan daya.',
+        'Sistem indikator peringatan audio terintegrasi serta perancangan PCB pengisian daya baterai kustom.',
         'Fitur pembaruan firmware nirkabel (Wi-Fi/BLE Over-The-Air) terenkripsi dan automasi rilis kode melalui GitHub Actions.',
       ],
       hardwareSpecs: [
         { label: 'Control Loop', value: 'Closed-Loop PID Algorithm' },
-        { label: 'Analog Front-End', value: '16-bit ADC (ADS1115)' },
-        { label: 'Audio & Power', value: 'ES8311 Audio + Custom Charger PCB' },
+        { label: 'Analog Front-End', value: 'High-Precision 16-bit External ADC' },
+        { label: 'Audio & Power', value: 'Audio Alert Codec + Custom Charger PCB' },
         { label: 'Firmware Update', value: 'Encrypted Wi-Fi / BLE OTA' },
       ],
-      techStack: ['PID Control', 'ADS1115 (16-bit ADC)', 'ES8311 Audio', 'Encrypted OTA', 'BLE / Wi-Fi', 'GitHub Actions'],
+      techStack: ['PID Control', '16-bit Precision ADC', 'Audio Alert System', 'Encrypted OTA', 'BLE / Wi-Fi', 'GitHub Actions'],
       impact: 'Kendali aliran presisi tinggi dengan dukungan pembaruan firmware nirkabel terenkripsi.',
     },
     {
@@ -262,20 +262,20 @@ export const portfolioData: PortfolioData = {
         {
           title: 'Pengembangan Air Quality Monitoring System (AQMS)',
           description:
-            'Merancang sistem elektronika, integrasi modul multi-gas, pelacakan lokasi GPS, manajemen daya baterai (MAX17048), serta komunikasi telemetri MQTT pada perangkat pemantauan kualitas udara (termasuk unit AirScanner Pro dan Portable AQMS) yang telah lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
-          tags: ['AQMS', 'Sertifikasi KLH', 'Multi-Gas', 'MQTT', 'MAX17048', 'GPS'],
+            'Merancang sistem elektronika, integrasi modul multi-gas, pelacakan lokasi GPS, manajemen daya baterai presisi, serta komunikasi telemetri MQTT pada perangkat pemantauan kualitas udara (termasuk unit AirScanner Pro dan Portable AQMS) yang telah lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
+          tags: ['AQMS', 'Sertifikasi KLH', 'Multi-Gas', 'MQTT', 'Battery Management', 'GPS'],
         },
         {
           title: 'Rekayasa Instrumen Personal Air Pump',
           description:
-            'Mengembangkan sistem kendali aliran udara closed-loop berbasis algoritma PID, pembacaan sensor analog presisi tinggi menggunakan ADC 16-bit (ADS1115), sistem indikator peringatan audio (ES8311), desain PCB pengisian daya kustom, serta fitur pembaruan firmware nirkabel (Wi-Fi/BLE OTA) terenkripsi.',
-          tags: ['PID Control', 'ADS1115 16-bit', 'ES8311 Audio', 'Encrypted OTA'],
+            'Mengembangkan sistem kendali aliran udara closed-loop berbasis algoritma PID, pembacaan sensor analog presisi tinggi menggunakan ADC 16-bit eksternal, sistem indikator peringatan audio terintegrasi, desain PCB pengisian daya kustom, serta fitur pembaruan firmware nirkabel (Wi-Fi/BLE OTA) terenkripsi.',
+          tags: ['PID Control', '16-bit Precision ADC', 'Audio Alert System', 'Encrypted OTA'],
         },
         {
           title: 'Integrasi Sensor & Antarmuka Grafis (GUI)',
           description:
-            'Mengembangkan firmware pada mikrokontroler ESP32-S3 (PSRAM) menggunakan antarmuka grafis LVGL v8, serta mengintegrasikan sensor partikulat optik laser (PM1, PM2.5, PM10, TSP), sensor aliran tekanan diferensial (Omron D6F, seri ADP/AFM), IC monitor daya (INA219/INA226), PMIC (AXP2101), dan sensor lingkungan (BME280/AHT25) untuk perangkat Portable Weather Station (AWS).',
-          tags: ['ESP32-S3 PSRAM', 'LVGL v8', 'Omron D6F', 'INA219/INA226', 'AXP2101', 'BME280/AHT25'],
+            'Mengembangkan firmware pada mikrokontroler 32-bit (ESP32) menggunakan antarmuka grafis LVGL, serta mengintegrasikan sensor partikulat optik laser (PM1, PM2.5, PM10, TSP), sensor aliran tekanan diferensial, modul pemantau arus & daya presisi, manajemen daya (PMIC), dan sensor lingkungan (suhu, kelembapan & tekanan) untuk perangkat Portable Weather Station (AWS).',
+          tags: ['ESP32', 'LVGL GUI', 'Differential Flow Sensor', 'Power Monitoring', 'PMIC', 'Environmental Sensors'],
         },
         {
           title: 'Pengujian & Kolaborasi Tim R&D',
@@ -305,7 +305,7 @@ export const portfolioData: PortfolioData = {
           id: 'photo-artium-3',
           slotCode: 'DOC_ARTIUM // 03',
           title: 'Pengujian Personal Air Pump & Portable Weather Station (AWS)',
-          caption: 'Dokumentasi pengujian sistem kendali aliran PID Personal Air Pump, antarmuka grafis LVGL v8 pada ESP32-S3, serta perangkat AWS.',
+          caption: 'Dokumentasi pengujian sistem kendali aliran PID Personal Air Pump, antarmuka grafis tertanam LVGL, serta perangkat AWS.',
           suggestedPath: '/images/dokumentasi/artium-pump-aws.jpg',
           imageUrl: '',
         },
@@ -483,7 +483,7 @@ export const portfolioData: PortfolioData = {
         'Optimasi MPPT Sistem Fotovoltaik (PV)',
         'Simulasi PVSyst',
         'Kelistrikan Arus Kuat & Arus Lemah',
-        'Manajemen & Pemantauan Daya Presisi (INA219/INA226, AXP2101, MAX17048)',
+        'Manajemen & Pemantauan Daya Presisi (Battery Fuel Gauge, PMIC, Power Monitor)',
       ],
     },
     {
@@ -492,16 +492,16 @@ export const portfolioData: PortfolioData = {
       code: 'MOD_02 // FW_ARCH',
       description: 'Arsitektur mikrokontroler real-time, GUI tertanam, dan protokol telemetri IoT.',
       skills: [
-        'ESP32-S3 (PSRAM)',
+        'Arsitektur Mikrokontroler 32-bit (ESP32)',
         'FreeRTOS',
         'C/C++ (C++17)',
         'VS Code + PlatformIO',
         'Arduino IDE',
-        'LVGL v8 GUI',
+        'LVGL Embedded GUI',
         'Encrypted OTA (Wi-Fi/BLE)',
         'MQTT',
-        'LoRa (SX1262/SX1276)',
-        'Multi-GNSS',
+        'LoRa (Long-Range Telemetry)',
+        'Multi-GNSS / GPS',
       ],
     },
     {
@@ -512,10 +512,10 @@ export const portfolioData: PortfolioData = {
       skills: [
         'Desain Skematik & Layout PCB (EasyEDA)',
         'Perakitan & Debugging Prototipe SMD',
-        'ADC Presisi (ADS1115)',
-        'Sensor Partikulat Laser & Aliran Udara (Omron D6F, ADP/AFM Series)',
-        'Sensor Lingkungan (BME280, AHT25)',
-        'RTC (DS3231, PCF85063)',
+        'Akuisisi Sinyal Analog & ADC 16-bit Presisi',
+        'Sensor Partikulat Laser & Aliran Udara Tekanan Diferensial',
+        'Sensor Lingkungan (Suhu, Kelembapan & Tekanan)',
+        'Real-Time Clock (RTC) Presisi',
       ],
     },
     {

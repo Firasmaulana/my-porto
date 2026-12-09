@@ -71,7 +71,7 @@ const portalCards: {
     code: '05',
     title: 'Matriks Keahlian & Kontak',
     description:
-      'Telusuri 6 modul kompetensi interaktif (Energi Terbarukan, ESP32-S3, PCB EasyEDA, PID/MPC/AI, CAD/3D/CNC) dan kanal kolaborasi langsung.',
+      'Telusuri 6 modul kompetensi interaktif (Energi Terbarukan, Embedded Systems, PCB EasyEDA, PID/MPC/AI, CAD/3D/CNC) dan kanal kolaborasi langsung.',
     highlight: '6 Modul Kompetensi • Pencarian Instan',
     icon: Layers,
   },

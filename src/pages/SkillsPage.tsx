@@ -24,16 +24,16 @@ interface SkillsPageProps {
 }
 
 const marqueeItems = [
-  'ESP32-S3 (Octal PSRAM)',
+  'Mikrokontroler 32-bit (ESP32)',
   'FreeRTOS & C++17',
   'AQMS Sertifikasi KLH RI',
   'HVAS Digital Flow Recorder (DFR25-A0)',
   'Hybrid BO-DRL MPPT Fotovoltaik',
   'Simulasi PVSyst',
   'Closed-Loop PID & Explicit MPC',
-  'LVGL v8 Embedded GUI',
+  'LVGL Embedded GUI',
   'EasyEDA Custom PCB & SMD',
-  'ADS1115 16-Bit ADC',
+  '16-Bit Precision Analog Acquisition',
   'Encrypted Wi-Fi / BLE OTA',
   'Computer Vision 96,67%',
 ];
@@ -142,7 +142,7 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
               type="search"
               value={skillQuery}
               onChange={(e) => setSkillQuery(e.target.value)}
-              placeholder="Cari: MPPT, ESP32-S3, PID, PCB..."
+              placeholder="Cari: MPPT, FreeRTOS, PID, PCB..."
               className="w-full px-4 py-2.5 rounded-full border theme-surface text-xs sm:text-sm font-mono placeholder:opacity-60"
             />
           </search>
