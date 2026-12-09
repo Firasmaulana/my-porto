@@ -24,7 +24,7 @@ interface SkillsPageProps {
 }
 
 const marqueeItems = [
-  'Mikrokontroler 32-bit (ESP32)',
+  'Mikrokontroler 32-bit',
   'AQMS Sertifikasi KLH RI',
   'HVAS Digital Flow Recorder (DFR25-A0)',
   'Hybrid BO-DRL MPPT Fotovoltaik',

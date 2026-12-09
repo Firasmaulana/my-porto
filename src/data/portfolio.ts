@@ -129,7 +129,7 @@ export const portfolioData: PortfolioData = {
     linkedinUrl: 'https://www.linkedin.com/in/firasmaulana21',
   },
   summary:
-    'Lulusan Sarjana (S1) Teknik Elektro dengan spesialisasi Sistem Tertanam (Embedded Systems) dan Magister (S2) Teknik Elektro dengan spesialisasi Energi Terbarukan (Renewable Energy), serta Insinyur R&D Sistem Tertanam, Elektronika, dan IoT dengan pengalaman profesional selama 2 tahun dalam merancang, mengembangkan, dan menguji instrumen pemantauan lingkungan berpresisi tinggi. Menguasai arsitektur mikrokontroler 32-bit (ESP32), pengembangan firmware menggunakan C++17 dan FreeRTOS pada PlatformIO, perancangan skematik dan tata letak PCB kustom (EasyEDA), serta penerapan algoritma kendali lanjut (PID, MPC), Machine Learning, dan PLC. Berpengalaman dalam pengembangan teknis perangkat keras dan firmware untuk unit High Volume Air Sampler (HVAS) dan Air Quality Monitoring System (AQMS) tersertifikasi KLH, serta riset optimasi Maximum Power Point Tracking (MPPT) pada sistem fotovoltaik berbasis kecerdasan buatan dan simulasi sistem energi menggunakan PVSyst.',
+    'Lulusan Sarjana (S1) Teknik Elektro dengan spesialisasi Sistem Tertanam (Embedded Systems) dan Magister (S2) Teknik Elektro dengan spesialisasi Energi Terbarukan (Renewable Energy), serta Insinyur R&D Sistem Tertanam, Elektronika, dan IoT dengan pengalaman profesional selama 2 tahun dalam merancang, mengembangkan, dan menguji instrumen pemantauan lingkungan berpresisi tinggi. Menguasai arsitektur mikrokontroler 32-bit, pengembangan firmware menggunakan C++17 dan FreeRTOS pada PlatformIO, perancangan skematik dan tata letak PCB kustom (EasyEDA), serta penerapan algoritma kendali lanjut (PID, MPC), Machine Learning, dan PLC. Berpengalaman dalam pengembangan teknis perangkat keras dan firmware untuk unit High Volume Air Sampler (HVAS) dan Air Quality Monitoring System (AQMS) tersertifikasi KLH, serta riset optimasi Maximum Power Point Tracking (MPPT) pada sistem fotovoltaik berbasis kecerdasan buatan dan simulasi sistem energi menggunakan PVSyst.',
   stats: [
     {
       value: '2 Tahun',
@@ -158,18 +158,18 @@ export const portfolioData: PortfolioData = {
       description:
         'Merancang sistem elektronika, integrasi modul multi-gas, pelacakan lokasi GPS, manajemen daya baterai presisi, serta komunikasi telemetri MQTT pada perangkat pemantauan kualitas udara (termasuk unit AirScanner Pro dan Portable AQMS) yang telah lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
       architectureHighlights: [
-        'Pengembangan firmware pada mikrokontroler 32-bit (ESP32) menggunakan antarmuka grafis LVGL.',
+        'Pengembangan firmware pada mikrokontroler 32-bit menggunakan antarmuka grafis LVGL.',
         'Integrasi modul multi-gas, sensor partikulat optik laser (PM1, PM2.5, PM10, TSP), dan sensor lingkungan (suhu, kelembapan & tekanan) pada Portable Weather Station (AWS).',
         'Komunikasi telemetri MQTT real-time dengan pelacakan lokasi GPS, manajemen daya baterai presisi, serta pemantauan arus & daya terintegrasi.',
         'Lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
       ],
       hardwareSpecs: [
-        { label: 'Core MCU', value: '32-bit Dual-Core MCU (ESP32)' },
+        { label: 'Core MCU', value: '32-bit Dual-Core Microcontroller' },
         { label: 'RTOS & GUI', value: 'FreeRTOS + LVGL GUI (C++17)' },
         { label: 'Sensors', value: 'Multi-gas, Laser PM (1/2.5/10/TSP), Env.' },
         { label: 'Power & Telemetry', value: 'Battery Fuel Gauge, PMIC, MQTT, GPS' },
       ],
-      techStack: ['ESP32', 'C++17', 'FreeRTOS', 'LVGL GUI', 'MQTT', 'Power Management', 'Multi-Gas'],
+      techStack: ['32-bit MCU', 'C++17', 'FreeRTOS', 'LVGL GUI', 'MQTT', 'Power Management', 'Multi-Gas'],
       impact: 'Lulus Uji Sertifikasi Konektivitas Resmi KLH RI (Agustus 2025).',
     },
     {
@@ -274,8 +274,8 @@ export const portfolioData: PortfolioData = {
         {
           title: 'Integrasi Sensor & Antarmuka Grafis (GUI)',
           description:
-            'Mengembangkan firmware pada mikrokontroler 32-bit (ESP32) menggunakan antarmuka grafis LVGL, serta mengintegrasikan sensor partikulat optik laser (PM1, PM2.5, PM10, TSP), sensor aliran tekanan diferensial, modul pemantau arus & daya presisi, manajemen daya (PMIC), dan sensor lingkungan (suhu, kelembapan & tekanan) untuk perangkat Portable Weather Station (AWS).',
-          tags: ['ESP32', 'LVGL GUI', 'Differential Flow Sensor', 'Power Monitoring', 'PMIC', 'Environmental Sensors'],
+            'Mengembangkan firmware pada mikrokontroler 32-bit menggunakan antarmuka grafis LVGL, serta mengintegrasikan sensor partikulat optik laser (PM1, PM2.5, PM10, TSP), sensor aliran tekanan diferensial, modul pemantau arus & daya presisi, manajemen daya (PMIC), dan sensor lingkungan (suhu, kelembapan & tekanan) untuk perangkat Portable Weather Station (AWS).',
+          tags: ['32-bit MCU', 'LVGL GUI', 'Differential Flow Sensor', 'Power Monitoring', 'PMIC', 'Environmental Sensors'],
         },
         {
           title: 'Pengujian & Kolaborasi Tim R&D',
@@ -492,7 +492,7 @@ export const portfolioData: PortfolioData = {
       code: 'MOD_02 // FW_ARCH',
       description: 'Arsitektur mikrokontroler real-time, GUI tertanam, dan protokol telemetri IoT.',
       skills: [
-        'Arsitektur Mikrokontroler 32-bit (ESP32)',
+        'Arsitektur Mikrokontroler 32-bit',
         'FreeRTOS',
         'C/C++ (C++17)',
         'VS Code + PlatformIO',

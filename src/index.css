@@ -819,6 +819,34 @@ dialog.spec-dialog::backdrop {
   border-color: var(--border-subtle);
 }
 
+/* Frosted glass surface using standard CSS color-mix (avoids invalid Tailwind opacity suffix on custom classes) */
+.floating-glass-surface {
+  background-color: color-mix(in oklab, var(--bg-surface) 92%, transparent);
+  border-color: var(--border-subtle);
+}
+
+/* Dedicated darker high-contrast floating bottom navigation dock */
+.floating-dock-surface {
+  background-color: rgba(18, 18, 26, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  color: #e4e1db;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .floating-dock-surface {
+  background-color: rgba(5, 5, 9, 0.96);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: 0 22px 48px -8px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .floating-dock-surface {
+    background-color: rgba(5, 5, 9, 0.96);
+    border-color: rgba(148, 163, 184, 0.22);
+    box-shadow: 0 22px 48px -8px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+}
+
 /* Print Stylesheet */
 @media print {
   header,

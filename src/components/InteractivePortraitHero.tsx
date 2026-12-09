@@ -450,7 +450,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                 {/* Subtle zoom affordance pill on hover/focus */}
                 <span
                   aria-hidden="true"
-                  className="no-print absolute bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border theme-surface/90 backdrop-blur-md text-[11px] font-mono font-semibold shadow-lg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 whitespace-nowrap"
+                  className="no-print absolute bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border floating-glass-surface backdrop-blur-md text-[11px] font-mono font-semibold shadow-lg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 whitespace-nowrap"
                 >
                   <Maximize2 className="w-3 h-3" style={{ color: 'var(--brand-accent)' }} />
                   <span>Perbesar Foto</span>
@@ -485,7 +485,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                   type="button"
                   onClick={() => onNavigate(badge.page)}
                   data-cursor="Buka →"
-                  className={`pointer-events-auto absolute ${badge.positionClass} max-w-[235px] text-left p-3.5 rounded-2xl border theme-surface/95 backdrop-blur-md shadow-xl hover:scale-105 transition-shadow will-change-transform ${
+                  className={`pointer-events-auto absolute ${badge.positionClass} max-w-[235px] text-left p-3.5 rounded-2xl border floating-glass-surface backdrop-blur-md shadow-xl hover:scale-105 transition-shadow will-change-transform ${
                     introReady ? 'hero-badge-enter' : 'opacity-0'
                   }`}
                   style={{ animationDelay: `${260 + idx * 85}ms` }}
