@@ -55,7 +55,6 @@ export const CustomCursor: React.FC = () => {
     const onMouseUp = () => setIsPressed(false);
 
     const tick = () => {
-      // Smooth spring lerp for tactile physical weight
       currentX += (mouseX - currentX) * 0.18;
       currentY += (mouseY - currentY) * 0.18;
 
@@ -118,7 +117,49 @@ export const CustomCursor: React.FC = () => {
 };
 
 /* ==========================================================================
-   2. Magnetic Wrapper (Tactile attraction toward pointer)
+   1b. Touch Ripple Feedback (Mobile / Touch Devices Counterpart to CustomCursor)
+   Emits a clean, tasteful expanding ring at every tap location on touchscreens
+   ========================================================================== */
+export const TouchRippleFeedback: React.FC = () => {
+  const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
+
+  useEffect(() => {
+    if (hasFinePointer() || prefersReducedMotion()) return;
+
+    let idCounter = 0;
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'touch') return;
+      const id = ++idCounter;
+      const x = e.clientX;
+      const y = e.clientY;
+
+      setRipples((prev) => [...prev.slice(-4), { id, x, y }]);
+      window.setTimeout(() => {
+        setRipples((prev) => prev.filter((r) => r.id !== id));
+      }, 560);
+    };
+
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    return () => window.removeEventListener('pointerdown', onPointerDown);
+  }, []);
+
+  if (ripples.length === 0) return null;
+
+  return (
+    <div aria-hidden="true" className="no-print pointer-events-none fixed inset-0 z-[95] overflow-hidden">
+      {ripples.map((r) => (
+        <span
+          key={r.id}
+          className="touch-ripple-ring"
+          style={{ left: `${r.x}px`, top: `${r.y}px` }}
+        />
+      ))}
+    </div>
+  );
+};
+
+/* ==========================================================================
+   2. Magnetic Wrapper (Tactile attraction on desktop + spring press on touch)
    ========================================================================== */
 interface MagneticProps {
   children: React.ReactNode;
@@ -151,7 +192,7 @@ export const Magnetic: React.FC<MagneticProps> = ({
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`inline-flex transition-transform duration-300 ease-out will-change-transform ${className}`}
+      className={`inline-flex transition-transform duration-300 ease-out active:scale-[0.96] will-change-transform ${className}`}
     >
       {children}
     </div>
@@ -183,7 +224,7 @@ export const KineticText: React.FC<KineticTextProps> = ({ text, className = '' }
 };
 
 /* ==========================================================================
-   4. Tactile 3D Tilt Card (Mouse-reactive perspective rotation + sheen)
+   4. Tactile 3D Tilt Card (Desktop 3D tilt + Mobile fingertip spotlight & spring press)
    ========================================================================== */
 interface TiltCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
@@ -200,6 +241,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   ...rest
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
+  const [touchActive, setTouchActive] = useState<boolean>(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!hasFinePointer() || prefersReducedMotion() || !cardRef.current) return;
@@ -221,13 +263,31 @@ export const TiltCard: React.FC<TiltCardProps> = ({
       'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
   };
 
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion() || !cardRef.current) return;
+    const touch = e.touches[0];
+    if (touch) {
+      const rect = cardRef.current.getBoundingClientRect();
+      cardRef.current.style.setProperty('--spot-x', `${touch.clientX - rect.left}px`);
+      cardRef.current.style.setProperty('--spot-y', `${touch.clientY - rect.top}px`);
+    }
+    setTouchActive(true);
+  };
+
+  const handleTouchEnd = () => {
+    setTouchActive(false);
+  };
+
   return (
     <div
       ref={cardRef}
       data-cursor={cursorLabel}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`tactile-card ${className}`}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchEnd}
+      className={`tactile-card ${touchActive ? 'is-touch-active' : ''} ${className}`}
       style={style}
       {...rest}
     >
@@ -237,7 +297,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
 };
 
 /* ==========================================================================
-   5. Scroll-Triggered Staggered Reveal (IntersectionObserver)
+   5. Scroll-Triggered Staggered Reveal + Mobile Center-Viewport Focus Glow
    ========================================================================== */
 interface RevealProps {
   children: React.ReactNode;
@@ -252,33 +312,50 @@ export const Reveal: React.FC<RevealProps> = ({
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState<boolean>(() => prefersReducedMotion());
+  const [inCenterFocus, setInCenterFocus] = useState<boolean>(false);
 
   useEffect(() => {
-    if (shown) return;
     const node = ref.current;
-    if (!node) return;
+    if (!node || prefersReducedMotion()) return;
 
-    const observer = new IntersectionObserver(
+    const revealObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setShown(true);
-            observer.unobserve(node);
+            revealObserver.unobserve(node);
             break;
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     );
+    revealObserver.observe(node);
 
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [shown]);
+    // On mobile/touch devices, softly glow cards as they scroll through the center reading zone
+    let centerObserver: IntersectionObserver | null = null;
+    if (!hasFinePointer()) {
+      centerObserver = new IntersectionObserver(
+        ([entry]) => {
+          setInCenterFocus(entry.isIntersecting);
+        },
+        { rootMargin: '-28% 0px -28% 0px', threshold: 0.1 }
+      );
+      centerObserver.observe(node);
+    }
+
+    return () => {
+      revealObserver.disconnect();
+      centerObserver?.disconnect();
+    };
+  }, []);
 
   return (
     <div
       ref={ref}
-      className={`reveal-block ${shown ? 'is-revealed' : ''} ${className}`}
+      className={`reveal-block ${shown ? 'is-revealed' : ''} ${
+        inCenterFocus ? 'is-center-focus' : ''
+      } ${className}`}
       style={{ transitionDelay: `${delayMs}ms` }}
     >
       {children}
@@ -287,23 +364,26 @@ export const Reveal: React.FC<RevealProps> = ({
 };
 
 /* ==========================================================================
-   6. Interactive Pixel Grid Trail Canvas (Inspired by Eduard Bodak's Pixel Motif)
-   Lightweight 2D canvas that illuminates soft architectural pixels on mouse move
+   6. Interactive Pixel Grid Trail Canvas
+   - Desktop: Illuminates architectural pixels following mouse pointer
+   - Mobile/Touch: Ambient organic pixel pulses + tap burst clusters!
    ========================================================================== */
 export const PixelTrailCanvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (!hasFinePointer() || prefersReducedMotion()) return;
+    if (prefersReducedMotion()) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const cellSize = 36;
+    const isDesktop = hasFinePointer();
+    const cellSize = isDesktop ? 36 : 32;
     const activeCells = new Map<string, { col: number; row: number; alpha: number }>();
     let rafId = 0;
     let isVisible = true;
+    let lastAmbientPulse = 0;
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -329,24 +409,36 @@ export const PixelTrailCanvas: React.FC = () => {
     );
     observer.observe(canvas);
 
-    const onMouseMove = (e: MouseEvent) => {
+    const illuminateAt = (clientX: number, clientY: number, burst = false) => {
       if (!isVisible) return;
       const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
       if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
 
       const col = Math.floor(x / cellSize);
       const row = Math.floor(y / cellSize);
 
-      // Illuminate hovered cell + subtle neighboring pixel accent
-      const neighbors = [
-        [col, row, 0.22],
-        [col + 1, row, 0.09],
-        [col, row + 1, 0.09],
-      ] as const;
+      const offsets = burst
+        ? ([
+            [0, 0, 0.28],
+            [-1, 0, 0.16],
+            [1, 0, 0.16],
+            [0, -1, 0.16],
+            [0, 1, 0.16],
+            [1, 1, 0.1],
+            [-1, -1, 0.1],
+          ] as const)
+        : ([
+            [0, 0, 0.22],
+            [1, 0, 0.09],
+            [0, 1, 0.09],
+          ] as const);
 
-      for (const [c, r, a] of neighbors) {
+      for (const [dc, dr, a] of offsets) {
+        const c = col + dc;
+        const r = row + dr;
+        if (c < 0 || r < 0) continue;
         const key = `${c},${r}`;
         const existing = activeCells.get(key);
         if (!existing || existing.alpha < a) {
@@ -355,18 +447,47 @@ export const PixelTrailCanvas: React.FC = () => {
       }
     };
 
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    const onMouseMove = (e: MouseEvent) => illuminateAt(e.clientX, e.clientY, false);
+    const onTouchStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) illuminateAt(t.clientX, t.clientY, true);
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) illuminateAt(t.clientX, t.clientY, false);
+    };
 
-    const render = () => {
+    if (isDesktop) {
+      window.addEventListener('mousemove', onMouseMove, { passive: true });
+    } else {
+      window.addEventListener('touchstart', onTouchStart, { passive: true });
+      window.addEventListener('touchmove', onTouchMove, { passive: true });
+    }
+
+    const render = (now: number) => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+
+      // Mobile ambient gentle pixel pulses so the hero canvas feels alive without a mouse
+      if (!isDesktop && isVisible && width > 0 && height > 0 && now - lastAmbientPulse > 420) {
+        lastAmbientPulse = now;
+        const cols = Math.max(1, Math.floor(width / cellSize));
+        const rows = Math.max(1, Math.floor(height / cellSize));
+        const rc = Math.floor(Math.random() * cols);
+        const rr = Math.floor(Math.random() * rows);
+        const key = `${rc},${rr}`;
+        if (!activeCells.has(key)) {
+          activeCells.set(key, { col: rc, row: rr, alpha: 0.16 });
+        }
+      }
+
       if (isVisible && activeCells.size > 0) {
-        const width = canvas.clientWidth;
-        const height = canvas.clientHeight;
         ctx.clearRect(0, 0, width, height);
 
+        const metaVal = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')?.content;
         const isDark =
-          document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')?.content === 'dark' ||
-          (document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')?.content === 'light dark' &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches);
+          metaVal === 'dark' ||
+          (metaVal === 'light dark' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
         const rgb = isDark ? '129, 140, 248' : '58, 49, 141';
 
@@ -378,13 +499,13 @@ export const PixelTrailCanvas: React.FC = () => {
             cellSize - 4,
             cellSize - 4
           );
-          cell.alpha -= 0.008;
-          if (cell.alpha <= 0.005) {
+          cell.alpha -= isDesktop ? 0.008 : 0.0045;
+          if (cell.alpha <= 0.004) {
             activeCells.delete(key);
           }
         }
-      } else if (activeCells.size === 0) {
-        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      } else if (activeCells.size === 0 && width > 0 && height > 0) {
+        ctx.clearRect(0, 0, width, height);
       }
 
       rafId = requestAnimationFrame(render);
@@ -395,6 +516,8 @@ export const PixelTrailCanvas: React.FC = () => {
     return () => {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
       observer.disconnect();
       cancelAnimationFrame(rafId);
     };

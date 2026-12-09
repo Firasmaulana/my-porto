@@ -6,6 +6,7 @@ import { portfolioData, ProjectDetail } from './data/portfolio';
 import { ThemeToggle } from './components/ThemeToggle';
 import {
   CustomCursor,
+  TouchRippleFeedback,
   Magnetic,
   KineticText,
   prefersReducedMotion,
@@ -307,8 +308,9 @@ export const App: React.FC = () => {
       {/* 2. Full-Screen Staggered Pixel-Curtain Page Transition */}
       <PageTransitionCurtain state={curtainState} />
 
-      {/* 3. Tactile Magnetic Cursor Follower (Desktop fine pointer only) */}
+      {/* 3. Tactile Magnetic Cursor (Desktop) & Touch Tap Ripple Feedback (Mobile) */}
       <CustomCursor />
+      <TouchRippleFeedback />
 
       {/* Top Scroll Progress Indicator */}
       <div id="scroll-progress" aria-hidden="true" />

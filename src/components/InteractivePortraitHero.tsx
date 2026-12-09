@@ -46,9 +46,11 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
 
   const sectionRef = useRef<HTMLElement>(null);
   const haloRef = useRef<HTMLDivElement>(null);
-  const backTextRef = useRef<HTMLDivElement>(null);
+  const lineOneBackRef = useRef<HTMLSpanElement>(null);
+  const lineTwoBackRef = useRef<HTMLSpanElement>(null);
+  const lineOneGhostRef = useRef<HTMLSpanElement>(null);
+  const lineTwoGhostRef = useRef<HTMLSpanElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
-  const ghostTextRef = useRef<HTMLDivElement>(null);
   const badgeRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const lightboxRef = useRef<HTMLDialogElement>(null);
 
@@ -67,12 +69,13 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
     }
   };
 
-  // Smooth spring-lerped multi-layer cursor parallax loop (60/120fps GPU transforms)
+  // Unified Desktop Cursor Parallax + Mobile Scroll-Scrubbed & Touch/Idle Motion Loop
   useEffect(() => {
-    if (!hasFinePointer() || prefersReducedMotion()) return;
+    if (prefersReducedMotion()) return;
     const section = sectionRef.current;
     if (!section) return;
 
+    const isDesktop = hasFinePointer();
     let targetNx = 0;
     let targetNy = 0;
     let currentNx = 0;
@@ -81,6 +84,8 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
     let targetPixelY = 0;
     let currentPixelX = 0;
     let currentPixelY = 0;
+    let targetScrollRatio = 0;
+    let currentScrollRatio = 0;
     let isHovered = false;
     let isVisible = true;
     let rafId = 0;
@@ -88,7 +93,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
     const initCenter = () => {
       const rect = section.getBoundingClientRect();
       targetPixelX = rect.width / 2;
-      targetPixelY = rect.height * 0.45;
+      targetPixelY = rect.height * 0.44;
       currentPixelX = targetPixelX;
       currentPixelY = targetPixelY;
     };
@@ -101,6 +106,12 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
       { threshold: 0 }
     );
     observer.observe(section);
+
+    const updateScrollRatio = () => {
+      const h = Math.max(1, section.offsetHeight);
+      targetScrollRatio = Math.min(1, Math.max(0, window.scrollY / h));
+    };
+    updateScrollRatio();
 
     const onPointerMove = (e: MouseEvent) => {
       if (!isVisible) return;
@@ -123,9 +134,39 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
       targetNy = 0;
     };
 
-    section.addEventListener('mousemove', onPointerMove, { passive: true });
-    section.addEventListener('mouseleave', onMouseLeave);
+    // Mobile touch interaction: touching/sliding nudges the portrait & halo smoothly
+    const onTouchInteraction = (e: TouchEvent) => {
+      if (!isVisible) return;
+      const touch = e.touches[0];
+      if (!touch) return;
+      const rect = section.getBoundingClientRect();
+      const relX = touch.clientX - rect.left;
+      const relY = touch.clientY - rect.top;
+      if (relX >= 0 && relX <= rect.width && relY >= 0 && relY <= rect.height) {
+        isHovered = true;
+        targetNx = (relX / rect.width - 0.5) * 1.4;
+        targetNy = (relY / rect.height - 0.5) * 1.4;
+        targetPixelX = relX;
+        targetPixelY = relY;
+      }
+    };
+
+    const onTouchEnd = () => {
+      isHovered = false;
+      targetNx = 0;
+      targetNy = 0;
+    };
+
+    window.addEventListener('scroll', updateScrollRatio, { passive: true });
     window.addEventListener('resize', initCenter);
+    if (isDesktop) {
+      section.addEventListener('mousemove', onPointerMove, { passive: true });
+      section.addEventListener('mouseleave', onMouseLeave);
+    } else {
+      section.addEventListener('touchstart', onTouchInteraction, { passive: true });
+      section.addEventListener('touchmove', onTouchInteraction, { passive: true });
+      section.addEventListener('touchend', onTouchEnd, { passive: true });
+    }
 
     const badgeDepths = [
       { x: 34, y: 24, r: 4 },
@@ -136,43 +177,58 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
 
     const tick = () => {
       if (isVisible) {
-        const time = performance.now() * 0.0012;
-        const idleX = isHovered ? 0 : Math.sin(time) * 0.14;
-        const idleY = isHovered ? 0 : Math.cos(time * 0.8) * 0.1;
+        const time = performance.now() * 0.0014;
+        // Organic gentle idle motion (stronger on mobile so portrait breathes softly)
+        const idleAmpX = isDesktop ? 0.14 : 0.24;
+        const idleAmpY = isDesktop ? 0.1 : 0.2;
+        const idleX = isHovered ? 0 : Math.sin(time) * idleAmpX;
+        const idleY = isHovered ? 0 : Math.cos(time * 0.85) * idleAmpY;
 
         currentNx += (targetNx + idleX - currentNx) * 0.085;
         currentNy += (targetNy + idleY - currentNy) * 0.085;
         currentPixelX += (targetPixelX - currentPixelX) * 0.1;
         currentPixelY += (targetPixelY - currentPixelY) * 0.1;
+        currentScrollRatio += (targetScrollRatio - currentScrollRatio) * 0.12;
 
-        if (haloRef.current) {
+        // Halo positioning on desktop (mobile uses centered breathing halo + touch nudge)
+        if (haloRef.current && isDesktop) {
           haloRef.current.style.transform = `translate3d(${(currentPixelX - 280).toFixed(1)}px, ${(currentPixelY - 280).toFixed(1)}px, 0)`;
         }
 
-        if (backTextRef.current) {
-          backTextRef.current.style.transform = `translate3d(${(-currentNx * 16).toFixed(1)}px, ${(-currentNy * 9).toFixed(1)}px, 0)`;
-        }
+        // Opposing horizontal scroll-scrubbed headline drift (looks AMAZING on mobile thumb scroll!)
+        const driftX = currentScrollRatio * (isDesktop ? 56 : 44);
+        const line1X = -currentNx * 14 - driftX;
+        const line2X = -currentNx * 14 + driftX;
+        const lineY = -currentNy * 8;
 
+        const t1 = `translate3d(${line1X.toFixed(1)}px, ${lineY.toFixed(1)}px, 0)`;
+        const t2 = `translate3d(${line2X.toFixed(1)}px, ${lineY.toFixed(1)}px, 0)`;
+
+        if (lineOneBackRef.current) lineOneBackRef.current.style.transform = t1;
+        if (lineTwoBackRef.current) lineTwoBackRef.current.style.transform = t2;
+        if (lineOneGhostRef.current) lineOneGhostRef.current.style.transform = t1;
+        if (lineTwoGhostRef.current) lineTwoGhostRef.current.style.transform = t2;
+
+        // Cutout portrait 3D parallax + smooth scroll rise
         if (portraitRef.current) {
-          const rx = (-currentNy * 6.5).toFixed(2);
-          const ry = (currentNx * 7.5).toFixed(2);
-          const tx = (currentNx * 24).toFixed(1);
-          const ty = (currentNy * 14).toFixed(1);
-          portraitRef.current.style.transform = `perspective(1100px) translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg)`;
+          const rx = (-currentNy * (isDesktop ? 6.5 : 4.5)).toFixed(2);
+          const ry = (currentNx * (isDesktop ? 7.5 : 5.5)).toFixed(2);
+          const tx = (currentNx * (isDesktop ? 24 : 14)).toFixed(1);
+          const ty = (currentNy * (isDesktop ? 14 : 10) - currentScrollRatio * 24).toFixed(1);
+          const sc = (1 + currentScrollRatio * 0.045).toFixed(3);
+          portraitRef.current.style.transform = `perspective(1100px) translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc})`;
         }
 
-        if (ghostTextRef.current) {
-          ghostTextRef.current.style.transform = `translate3d(${(-currentNx * 16).toFixed(1)}px, ${(-currentNy * 9).toFixed(1)}px, 0)`;
+        if (isDesktop) {
+          badgeRefs.current.forEach((el, idx) => {
+            if (!el) return;
+            const d = badgeDepths[idx % badgeDepths.length];
+            const bx = (currentNx * d.x).toFixed(1);
+            const by = (currentNy * d.y).toFixed(1);
+            const br = (currentNx * d.r).toFixed(2);
+            el.style.transform = `translate3d(${bx}px, ${by}px, 0) rotate(${br}deg)`;
+          });
         }
-
-        badgeRefs.current.forEach((el, idx) => {
-          if (!el) return;
-          const d = badgeDepths[idx % badgeDepths.length];
-          const bx = (currentNx * d.x).toFixed(1);
-          const by = (currentNy * d.y).toFixed(1);
-          const br = (currentNx * d.r).toFixed(2);
-          el.style.transform = `translate3d(${bx}px, ${by}px, 0) rotate(${br}deg)`;
-        });
       }
 
       rafId = requestAnimationFrame(tick);
@@ -181,9 +237,13 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
     rafId = requestAnimationFrame(tick);
 
     return () => {
+      window.removeEventListener('scroll', updateScrollRatio);
+      window.removeEventListener('resize', initCenter);
       section.removeEventListener('mousemove', onPointerMove);
       section.removeEventListener('mouseleave', onMouseLeave);
-      window.removeEventListener('resize', initCenter);
+      section.removeEventListener('touchstart', onTouchInteraction);
+      section.removeEventListener('touchmove', onTouchInteraction);
+      section.removeEventListener('touchend', onTouchEnd);
       observer.disconnect();
       cancelAnimationFrame(rafId);
     };
@@ -273,14 +333,14 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
       ref={sectionRef}
       className="relative overflow-hidden border-b theme-border pt-8 pb-14 sm:pt-10 sm:pb-20"
     >
-      {/* Subtle Interactive Pixel Grid Trail */}
+      {/* Interactive Pixel Grid Canvas (Desktop mouse trail + Mobile ambient pulses & tap bursts!) */}
       <PixelTrailCanvas />
 
-      {/* Dynamic Cursor-Following Warm Studio Halo Glow */}
+      {/* Desktop Cursor-Following Studio Halo Glow */}
       <div
         ref={haloRef}
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 w-[560px] h-[560px] rounded-full blur-3xl opacity-35 transition-colors duration-700 will-change-transform no-print"
+        className="hidden lg:block pointer-events-none absolute top-0 left-0 w-[560px] h-[560px] rounded-full blur-3xl opacity-35 transition-colors duration-700 will-change-transform no-print"
         style={{
           background: isEmbedded
             ? 'radial-gradient(circle, color-mix(in oklab, var(--brand-accent) 48%, transparent) 0%, transparent 70%)'
@@ -288,8 +348,19 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
         }}
       />
 
+      {/* Mobile Organic Breathing Studio Halo Behind Portrait */}
+      <div
+        aria-hidden="true"
+        className="lg:hidden mobile-halo-breathe pointer-events-none absolute top-[42%] left-1/2 w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full blur-3xl transition-colors duration-700 no-print"
+        style={{
+          background: isEmbedded
+            ? 'radial-gradient(circle, color-mix(in oklab, var(--brand-accent) 52%, transparent) 0%, transparent 70%)'
+            : 'radial-gradient(circle, rgba(236, 208, 111, 0.62) 0%, transparent 70%)',
+        }}
+      />
+
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
-        {/* Clean Editorial Masthead (Borderless, High-Contrast, Zero Cliché Pill/Status Dot) */}
+        {/* Clean Editorial Masthead */}
         <div className="flex flex-col items-center gap-2 mb-5 sm:mb-7">
           <p className="font-display text-lg sm:text-2xl font-bold tracking-tight">
             Firas Maulana Lasidi, S.T., M.T.
@@ -297,7 +368,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           <div className="flex items-center gap-3 text-xs sm:text-sm theme-text-secondary">
             <span>Embedded Systems &amp; IoT R&amp;D</span>
             <span
-              className="w-6 h-[1.5px] inline-block"
+              className="w-6 h-[1.5px] inline-block transition-colors duration-500"
               style={{ backgroundColor: isEmbedded ? 'var(--brand-accent)' : '#d99b26' }}
               aria-hidden="true"
             />
@@ -308,49 +379,44 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
         {/* =================================================================
             CENTERED TRANSPARENT CUTOUT PORTRAIT & DUAL TYPOGRAPHY STAGE
            ================================================================= */}
-        <div className="relative w-full max-w-5xl min-h-[430px] sm:min-h-[520px] lg:min-h-[580px] flex items-center justify-center my-1">
-          {/* Layer 1: Giant Interactive Split Display Titles (Behind Cutout) */}
+        <div className="relative w-full max-w-5xl min-h-[410px] sm:min-h-[520px] lg:min-h-[580px] flex items-center justify-center my-1">
+          {/* Layer 1: Giant Interactive Split Display Titles (Opposing Scroll Drift!) */}
           <h1
             id="page-heading"
             tabIndex={-1}
             className="relative z-10 w-full flex flex-col items-center justify-center gap-1 sm:gap-2 outline-none select-none"
           >
-            <div
-              ref={backTextRef}
-              className="flex flex-col items-center gap-1 sm:gap-2 will-change-transform"
-            >
-              <span className="hero-mask">
-                <button
-                  type="button"
-                  onMouseEnter={() => setActivePersona('embedded')}
-                  onFocus={() => setActivePersona('embedded')}
-                  onClick={() => setActivePersona('embedded')}
-                  data-cursor="Embedded R&D"
-                  className={`bazil-display-word cursor-pointer bg-transparent border-0 p-0 ${
-                    introReady ? 'hero-line-reveal' : 'opacity-0'
-                  } ${isEmbedded ? 'is-solid' : 'is-outlined'}`}
-                  style={{ animationDelay: '60ms' }}
-                >
-                  Embedded Engineer
-                </button>
-              </span>
+            <span ref={lineOneBackRef} className="hero-mask will-change-transform">
+              <button
+                type="button"
+                onMouseEnter={() => setActivePersona('embedded')}
+                onFocus={() => setActivePersona('embedded')}
+                onClick={() => setActivePersona('embedded')}
+                data-cursor="Embedded R&D"
+                className={`bazil-display-word cursor-pointer bg-transparent border-0 p-0 ${
+                  introReady ? 'hero-line-reveal' : 'opacity-0'
+                } ${isEmbedded ? 'is-solid' : 'is-outlined'}`}
+                style={{ animationDelay: '60ms' }}
+              >
+                Embedded Engineer
+              </button>
+            </span>
 
-              <span className="hero-mask">
-                <button
-                  type="button"
-                  onMouseEnter={() => setActivePersona('energy')}
-                  onFocus={() => setActivePersona('energy')}
-                  onClick={() => setActivePersona('energy')}
-                  data-cursor="Energi Terbarukan"
-                  className={`bazil-display-word cursor-pointer bg-transparent border-0 p-0 ${
-                    introReady ? 'hero-line-reveal' : 'opacity-0'
-                  } ${!isEmbedded ? 'is-solid' : 'is-outlined'}`}
-                  style={{ animationDelay: '180ms' }}
-                >
-                  &amp; Energy Researcher
-                </button>
-              </span>
-            </div>
+            <span ref={lineTwoBackRef} className="hero-mask will-change-transform">
+              <button
+                type="button"
+                onMouseEnter={() => setActivePersona('energy')}
+                onFocus={() => setActivePersona('energy')}
+                onClick={() => setActivePersona('energy')}
+                data-cursor="Energi Terbarukan"
+                className={`bazil-display-word cursor-pointer bg-transparent border-0 p-0 ${
+                  introReady ? 'hero-line-reveal' : 'opacity-0'
+                } ${!isEmbedded ? 'is-solid' : 'is-outlined'}`}
+                style={{ animationDelay: '180ms' }}
+              >
+                &amp; Energy Researcher
+              </button>
+            </span>
           </h1>
 
           {/* Layer 2: Large Background-Free Transparent Cutout Portrait of Firas */}
@@ -364,7 +430,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                 onClick={openPortraitLightbox}
                 aria-label="Perbesar foto potret Firas Maulana Lasidi"
                 data-cursor="Perbesar Foto"
-                className={`relative bg-transparent border-0 p-0 cursor-zoom-in focus-visible:outline-offset-4 rounded-2xl ${
+                className={`relative bg-transparent border-0 p-0 cursor-zoom-in focus-visible:outline-offset-4 rounded-2xl active:scale-[0.98] transition-transform ${
                   introReady ? 'hero-portrait-enter' : 'opacity-0'
                 }`}
               >
@@ -377,7 +443,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                     height={1200}
                     fetchPriority="high"
                     draggable={false}
-                    className="bazil-cutout-portrait h-[400px] sm:h-[490px] lg:h-[560px] w-auto object-contain block select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    className="bazil-cutout-portrait h-[390px] sm:h-[490px] lg:h-[560px] w-auto object-contain block select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   />
                 </picture>
 
@@ -396,15 +462,14 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           {/* Layer 3: Subtle Hollow Ghost Outline Typography Weaving Across Portrait */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
+            className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-1 sm:gap-2"
           >
-            <div
-              ref={ghostTextRef}
-              className="flex flex-col items-center gap-1 sm:gap-2 will-change-transform"
-            >
-              <span className="bazil-ghost-overlay">Embedded Engineer</span>
-              <span className="bazil-ghost-overlay">&amp; Energy Researcher</span>
-            </div>
+            <span ref={lineOneGhostRef} className="bazil-ghost-overlay will-change-transform">
+              Embedded Engineer
+            </span>
+            <span ref={lineTwoGhostRef} className="bazil-ghost-overlay will-change-transform">
+              &amp; Energy Researcher
+            </span>
           </div>
 
           {/* Layer 4: Floating Cursor-Parallax Orbital Badges (Desktop) */}
@@ -445,38 +510,67 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           </div>
         </div>
 
-        {/* Mobile/Tablet Compact Mode Pills */}
-        <div className="flex lg:hidden flex-wrap items-center justify-center gap-2 mt-4">
-          <button
-            type="button"
-            onClick={() => setActivePersona('embedded')}
-            aria-pressed={isEmbedded}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
-              isEmbedded ? 'text-white' : 'theme-surface theme-text-secondary'
-            }`}
-            style={
-              isEmbedded
-                ? { backgroundColor: 'var(--brand-accent)', borderColor: 'var(--brand-accent)' }
-                : undefined
-            }
+        {/* Mobile/Tablet Interactive Mode Switcher + Animated 2x2 Highlight Chips */}
+        <div className="w-full max-w-md lg:hidden space-y-3.5 mt-4">
+          <div
+            className="grid grid-cols-2 gap-1.5 p-1 rounded-full border theme-surface shadow-sm"
+            role="tablist"
+            aria-label="Pilih fokus keahlian"
           >
-            Mode: Embedded R&amp;D
-          </button>
-          <button
-            type="button"
-            onClick={() => setActivePersona('energy')}
-            aria-pressed={!isEmbedded}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
-              !isEmbedded ? 'text-slate-950' : 'theme-surface theme-text-secondary'
-            }`}
-            style={
-              !isEmbedded
-                ? { backgroundColor: '#ecd06f', borderColor: '#d9a726' }
-                : undefined
-            }
-          >
-            Mode: Energi Terbarukan
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isEmbedded}
+              onClick={() => setActivePersona('embedded')}
+              className={`px-3 py-2 rounded-full text-xs font-semibold transition-all duration-300 active:scale-95 ${
+                isEmbedded ? 'text-white shadow-sm' : 'theme-text-secondary'
+              }`}
+              style={isEmbedded ? { backgroundColor: 'var(--brand-accent)' } : undefined}
+            >
+              Embedded R&amp;D
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={!isEmbedded}
+              onClick={() => setActivePersona('energy')}
+              className={`px-3 py-2 rounded-full text-xs font-semibold transition-all duration-300 active:scale-95 ${
+                !isEmbedded ? 'text-slate-950 shadow-sm' : 'theme-text-secondary'
+              }`}
+              style={!isEmbedded ? { backgroundColor: '#ecd06f' } : undefined}
+            >
+              Energi Terbarukan
+            </button>
+          </div>
+
+          {/* Animated Mobile Highlight Grid (replaces hidden desktop orbital badges) */}
+          <div key={activePersona} className="grid grid-cols-2 gap-2.5 text-left">
+            {floatingBadges.map((badge, idx) => {
+              const Icon = badge.icon;
+              return (
+                <button
+                  key={badge.id}
+                  type="button"
+                  onClick={() => onNavigate(badge.page)}
+                  className="hero-badge-enter p-3 rounded-2xl border theme-surface shadow-sm active:scale-[0.96] transition-transform flex items-start gap-2"
+                  style={{ animationDelay: `${idx * 65}ms` }}
+                >
+                  <span
+                    className="w-7 h-7 rounded-lg border theme-elevated flex items-center justify-center shrink-0 mt-0.5"
+                    style={{ color: isEmbedded ? 'var(--brand-accent)' : '#b45309' }}
+                  >
+                    <Icon className="w-3.5 h-3.5" aria-hidden={true} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold leading-snug">{badge.label}</div>
+                    <div className="text-[10px] theme-text-secondary leading-tight mt-0.5 truncate">
+                      {badge.sublabel}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Subtitle & Tagline */}
@@ -550,8 +644,8 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
         <div className="mt-5 inline-flex items-center gap-2 text-xs font-mono theme-text-muted">
           <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
           <span>{portfolioData.contact.location}</span>
-          <span className="hidden sm:inline opacity-40">•</span>
-          <span className="hidden sm:inline">Klik foto untuk memperbesar</span>
+          <span className="opacity-40">•</span>
+          <span>Ketuk foto untuk memperbesar</span>
         </div>
       </div>
 

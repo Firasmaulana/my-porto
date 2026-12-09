@@ -19,8 +19,28 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
   const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
   const [dragOffset, setDragOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [hasNudged, setHasNudged] = useState<boolean>(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // Trigger a gentle one-time horizontal swipe nudge on mobile when the deck scrolls into view
+  useEffect(() => {
+    if (hasFinePointer() || prefersReducedMotion() || hasNudged) return;
+    const node = containerRef.current;
+    if (!node) return;
+
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasNudged(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.45 }
+    );
+    obs.observe(node);
+    return () => obs.disconnect();
+  }, [hasNudged]);
   const activeIndexRef = useRef<number>(activeIndex);
   activeIndexRef.current = activeIndex;
 
@@ -256,7 +276,9 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
               }
               className={`absolute inset-x-0 top-0 rounded-2xl border p-6 sm:p-7 flex flex-col justify-between overflow-clip ${
                 isFront
-                  ? `theme-surface shadow-xl ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`
+                  ? `theme-surface shadow-xl ${isDragging ? 'cursor-grabbing' : 'cursor-grab'} ${
+                      hasNudged && !isDragging && activeIndex === 0 ? 'deck-swipe-nudge' : ''
+                    }`
                   : 'theme-elevated cursor-pointer hover:brightness-95'
               }`}
               style={{

@@ -74,16 +74,17 @@ export const OpeningPreloader: React.FC<OpeningPreloaderProps> = ({
       className="no-print fixed inset-0 z-[120] pointer-events-auto flex items-center justify-center overflow-hidden"
       style={{ pointerEvents: isExiting ? 'none' : 'auto' }}
     >
-      {/* 5 Vertical Architectural Curtain Panels lifting in staggered wave */}
+      {/* 5 Vertical Architectural Curtain Panels lifting in staggered wave (subpixel-overlap prevents hairline seams) */}
       <div className="absolute inset-0 grid grid-cols-5">
         {panels.map((idx) => (
           <div
             key={idx}
-            className={`preloader-panel h-full w-full border-r border-white/[0.04] last:border-r-0 ${
+            className={`preloader-panel h-full w-[calc(100%+2px)] -ml-[1px] ${
               isExiting ? 'is-exiting' : ''
             }`}
             style={{
               backgroundColor: '#0b0b0f',
+              boxShadow: '0 0 0 1px #0b0b0f',
               animationDelay: isExiting ? `${idx * 55}ms` : '0ms',
             }}
           />
@@ -204,7 +205,7 @@ export const PageTransitionCurtain: React.FC<PageTransitionCurtainProps> = ({ st
               className={isEntering ? 'curtain-cell-in' : 'curtain-cell-out'}
               style={{
                 backgroundColor: '#0e0e16',
-                boxShadow: 'inset 0 0 0 0.5px rgba(129, 140, 248, 0.12)',
+                boxShadow: '0 0 0 1px #0e0e16',
                 animationDelay: `${delayMs}ms`,
               }}
             />
