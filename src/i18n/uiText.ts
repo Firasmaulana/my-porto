@@ -301,7 +301,7 @@ export const uiTextByLang: Record<Language, UIText> = {
           title: 'Pengalaman Kerja & Foto',
           description:
             'PT Artium Multikarya Indonesia (R&D Staff), PT PLN (Persero) UP3 Bandung, & Wirausaha Mandiri — lengkap dengan galeri dokumentasi kegiatan.',
-          highlight: '3 Pengalaman • 7 Slot Foto Kegiatan',
+          highlight: '3 Pengalaman • 7 Foto Dokumentasi',
         },
         {
           page: 'proyek',
@@ -333,7 +333,7 @@ export const uiTextByLang: Record<Language, UIText> = {
       eyebrow: 'Halaman 02 — Pengalaman Kerja Profesional',
       heading: 'Rekam Jejak & Dokumentasi',
       subtitle:
-        'Pengalaman R&D sistem tertanam, kerja praktek kelistrikan di PT PLN, dan jasa kreatif visual — dilengkapi slot foto dokumentasi kegiatan.',
+        'Pengalaman R&D sistem tertanam, kerja praktek kelistrikan di PT PLN, dan jasa kreatif visual — dilengkapi dokumentasi foto kegiatan.',
       filterAria: 'Filter perusahaan',
       allLabel: (count) => `Semua (${count})`,
       prevBtn: 'Kembali ke Beranda',
@@ -409,7 +409,7 @@ export const uiTextByLang: Record<Language, UIText> = {
     },
     gallery: {
       heading: 'Dokumentasi Kegiatan',
-      hint: 'Klik tombol di dalam bingkai untuk pratinjau foto lokal',
+      hint: 'Klik foto untuk memperbesar',
       addPhoto: 'Tambah Foto',
       replacePhoto: 'Ganti',
       enlargePhoto: 'Perbesar',
@@ -552,7 +552,7 @@ export const uiTextByLang: Record<Language, UIText> = {
           title: 'Work Experience & Photos',
           description:
             'PT Artium Multikarya Indonesia (R&D Staff), PT PLN (Persero) UP3 Bandung, & Independent Studio — complete with activity photo slots.',
-          highlight: '3 Roles • 7 Activity Photo Slots',
+          highlight: '3 Roles • 7 Activity Photos',
         },
         {
           page: 'proyek',
@@ -584,7 +584,7 @@ export const uiTextByLang: Record<Language, UIText> = {
       eyebrow: 'Page 02 — Professional Work Experience',
       heading: 'Career Track & Documentation',
       subtitle:
-        'Industry embedded R&D, power distribution internship at PT PLN, and digital creative work — equipped with visual activity documentation slots.',
+        'Industry embedded R&D, power distribution internship at PT PLN, and digital creative work — featuring real field documentation photos.',
       filterAria: 'Filter by organization',
       allLabel: (count) => `All (${count})`,
       prevBtn: 'Back to Home',
@@ -661,7 +661,7 @@ export const uiTextByLang: Record<Language, UIText> = {
     },
     gallery: {
       heading: 'Activity Documentation',
-      hint: 'Click the button inside any frame to preview a local photo',
+      hint: 'Click any photo to enlarge',
       addPhoto: 'Add Photo',
       replacePhoto: 'Replace',
       enlargePhoto: 'Enlarge',
