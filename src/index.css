@@ -211,7 +211,6 @@ p, li {
 .bazil-cutout-portrait {
   mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
-  filter: drop-shadow(0 26px 40px rgba(11, 11, 15, 0.34));
 }
 
 .bazil-ghost-overlay {
