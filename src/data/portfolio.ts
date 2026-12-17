@@ -372,15 +372,15 @@ const portfolioId: PortfolioData = {
     {
       id: 'exp-wirausaha',
       company: 'Wirausaha Mandiri',
-      role: 'Digital Product & Photo Editor',
+      role: 'Photoshop Manipulation & Photo Editor',
       period: '2021 – Sekarang',
       type: 'freelance',
       highlights: [
         {
-          title: 'Penyuntingan Visual & Desain Aset Ekspor',
+          title: 'Photoshop Manipulation, Poster Film & Visual Fantasi',
           description:
-            'Menawarkan jasa penyuntingan foto profesional sesuai permintaan pelanggan di berbagai platform digital, serta mengembangkan desain tata letak brosur dan aset visual merek untuk produk ekspor.',
-          tags: ['Adobe Photoshop', 'Brand Visual Assets', 'Export Brochure Layout'],
+            'Menyediakan jasa penyuntingan foto kreatif dan manipulasi gambar menggunakan Adobe Photoshop sesuai permintaan pelanggan — mencakup pembuatan poster bergaya film, komposisi sinematik, serta karya visual bertema fantasi lainnya.',
+          tags: ['Adobe Photoshop', 'Photo Manipulation', 'Movie Poster Art', 'Fantasy Compositing'],
         },
       ],
       activityPhotos: [],
@@ -832,15 +832,15 @@ const portfolioEn: PortfolioData = {
     {
       id: 'exp-wirausaha',
       company: 'Independent Venture',
-      role: 'Digital Product & Photo Editor',
+      role: 'Photoshop Manipulation & Photo Editor',
       period: '2021 – Present',
       type: 'freelance',
       highlights: [
         {
-          title: 'Visual Editing & Export Brand Assets',
+          title: 'Photoshop Manipulation, Movie Posters & Fantasy Artwork',
           description:
-            'Provided tailored professional photo editing services for clients across digital platforms, and designed commercial brochure layouts and brand visual assets for export products.',
-          tags: ['Adobe Photoshop', 'Brand Visual Assets', 'Export Brochure Layout'],
+            'Provided tailored photo manipulation and digital compositing services using Adobe Photoshop — crafting cinematic movie-style posters, surreal edits, and custom fantasy visual artwork for clients.',
+          tags: ['Adobe Photoshop', 'Photo Manipulation', 'Movie Poster Art', 'Fantasy Compositing'],
         },
       ],
       activityPhotos: [],

@@ -423,7 +423,7 @@ export const App: React.FC = () => {
               className="cbd-char-trigger inline-flex items-center gap-2.5 font-display font-bold text-sm sm:text-base tracking-tight shrink-0"
             >
               <img
-                src="/favicon.svg"
+                src="/favicon.svg?v=2"
                 alt=""
                 width={26}
                 height={26}

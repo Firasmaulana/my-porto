@@ -1,17 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="f-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#3A318D" />
-      <stop offset="100%" stop-color="#141328" />
-    </linearGradient>
-  </defs>
-  <!-- Rounded square frame matching website palette -->
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#f-bg)" stroke="#818CF8" stroke-opacity="0.4" stroke-width="1.5" />
-  <!-- Clean geometric letter F in warm cream (#F9F4EC) -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#818CF8" />
   <path
-    d="M19 15H46V23.2H27.8V29.6H41.5V37.4H27.8V49H19V15Z"
-    fill="#F9F4EC"
+    d="M21 15H45V23.2H30V29.6H42V37.6H30V49H21V15Z"
+    fill="#FFFFFF"
   />
-  <!-- Subtle energy/node accent dot in signature gold (#ECD06F) -->
-  <circle cx="43.5" cy="44.8" r="4.2" fill="#ECD06F" />
 </svg>
