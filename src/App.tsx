@@ -420,16 +420,8 @@ export const App: React.FC = () => {
                 navigateToPage('beranda');
               }}
               data-cursor={ui.cursorHome}
-              className="cbd-char-trigger inline-flex items-center gap-2.5 font-display font-bold text-sm sm:text-base tracking-tight shrink-0"
+              className="cbd-char-trigger inline-flex items-center font-display font-bold text-sm sm:text-base tracking-tight shrink-0"
             >
-              <img
-                src="/favicon.svg?v=2"
-                alt=""
-                width={26}
-                height={26}
-                className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg shrink-0 shadow-sm"
-                aria-hidden="true"
-              />
               <RollingChars text="Firas Maulana" />
             </a>
 
