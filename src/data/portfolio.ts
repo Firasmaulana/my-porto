@@ -126,7 +126,7 @@ const portfolioId: PortfolioData = {
     whatsappUrl:
       'https://wa.me/628112000137?text=Halo%20Firas%2C%20saya%20tertarik%20untuk%20berdiskusi%20mengenai%20portofolio%20Anda.',
     email: 'Firas.maulana29@gmail.com',
-    location: 'Tarogong Kaler, Kabupaten Garut, 44151',
+    location: 'Garut',
     linkedinLabel: 'www.linkedin.com/in/firasmaulana21',
     linkedinUrl: 'https://www.linkedin.com/in/firasmaulana21',
   },
@@ -576,7 +576,7 @@ const portfolioEn: PortfolioData = {
     whatsappUrl:
       'https://wa.me/628112000137?text=Hello%20Firas%2C%20I%20would%20like%20to%20connect%20regarding%20your%20engineering%20portfolio.',
     email: 'Firas.maulana29@gmail.com',
-    location: 'Tarogong Kaler, Garut Regency, West Java 44151, Indonesia',
+    location: 'Garut, Indonesia',
     linkedinLabel: 'www.linkedin.com/in/firasmaulana21',
     linkedinUrl: 'https://www.linkedin.com/in/firasmaulana21',
   },

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { flushSync } from 'react-dom';
 import Lenis from 'lenis';
-import { Printer, X } from 'lucide-react';
+import { FileDown, X } from 'lucide-react';
 import { getPortfolioData, ProjectDetail } from './data/portfolio';
 import { ThemeToggle } from './components/ThemeToggle';
 import {
@@ -184,6 +184,39 @@ export const App: React.FC = () => {
     };
   }, []);
 
+  const scrollToTopInstant = useCallback(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true, force: true });
+    }
+  }, []);
+
+  // Ensure browser never restores old scroll offsets across page changes
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+  }, []);
+
+  // Guarantee newly opened page always starts cleanly at y = 0 (desktop Lenis + mobile)
+  useEffect(() => {
+    scrollToTopInstant();
+    const raf1 = requestAnimationFrame(() => {
+      scrollToTopInstant();
+    });
+    const raf2 = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        scrollToTopInstant();
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [activePage, scrollToTopInstant]);
+
   // Cleanup any active transition timers on unmount
   useEffect(() => {
     return () => {
@@ -214,12 +247,7 @@ export const App: React.FC = () => {
     const commitPageSwap = () => {
       setActivePage(nextPage);
       setLiveAnnouncement(uiRef.current.navAnnouncement(nextLabel));
-
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { immediate: true });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }
+      scrollToTopInstant();
 
       if (updateHash && typeof window !== 'undefined') {
         const targetHash = `#${nextPage}`;
@@ -229,6 +257,7 @@ export const App: React.FC = () => {
       }
 
       requestAnimationFrame(() => {
+        scrollToTopInstant();
         const heading = document.getElementById('page-heading');
         heading?.focus({ preventScroll: true });
       });
@@ -448,15 +477,15 @@ export const App: React.FC = () => {
               <LanguageToggle />
               <ThemeToggle />
               <Magnetic strength={0.18}>
-                <button
-                  type="button"
-                  onClick={() => window.print()}
+                <a
+                  href="/cv/CV-Firas-Maulana-Lasidi.pdf"
+                  download="CV-Firas-Maulana-Lasidi.pdf"
                   data-cursor={ui.cursorPrint}
                   className="kinetic-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold theme-surface hover:opacity-90 transition-opacity"
                 >
-                  <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+                  <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
                   <KineticText text={ui.printLabel} className="hidden sm:inline-flex" />
-                </button>
+                </a>
               </Magnetic>
             </div>
           </div>
