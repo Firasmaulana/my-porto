@@ -108,7 +108,7 @@ export const ActivityPhotoGallery: React.FC<ActivityPhotoGalleryProps> = ({
                     <span className="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-sm text-white font-mono text-[10px]">
                       0{index + 1} / 0{validPhotos.length}
                     </span>
-                    <span className="px-3 py-1 rounded-full bg-white text-slate-900 text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm">
+                    <span className="px-3 py-1 rounded-full bg-white text-[#020202] text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm">
                       <Maximize2 className="w-3 h-3" />
                       <span>{ui.enlargePhoto}</span>
                     </span>

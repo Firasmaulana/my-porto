@@ -3,42 +3,45 @@
 @tailwind utilities;
 
 /* ==========================================================================
-   Eduard Bodak–Inspired Warm Editorial Palette + Dark Mode Support
+   Finguard-Inspired High-Contrast Swiss Editorial Palette
+   Strict 4-Color Discipline: Jet Black (#020202), Pure White (#FFFFFF),
+   Concrete Gray (#EDEDED), Blaze Orange (#FF4B0C)
    ========================================================================== */
 :root {
-  /* Light Mode: Signature Warm Cream (#F9F4EC), Crisp Ink (#111111), Deep Indigo (#3A318D) */
-  --bg-canvas-light: #f9f4ec;
-  --bg-canvas-dark: #0b0b0f;
+  /* Light Mode: Pure White (#FFFFFF), Concrete Gray (#EDEDED), Jet Black (#020202), Blaze Orange (#FF4B0C) */
+  --bg-canvas-light: #ffffff;
+  --bg-canvas-dark: #020202;
 
-  --bg-surface-light: #fffdf9;
-  --bg-surface-dark: #13131a;
+  --bg-surface-light: #f6f6f6;
+  --bg-surface-dark: #111111;
 
-  --bg-elevated-light: #f0e9dd;
-  --bg-elevated-dark: #1c1c26;
+  --bg-elevated-light: #ededed;
+  --bg-elevated-dark: #1d1d1d;
 
-  --text-primary-light: #111111;
-  --text-primary-dark: #f4efe6;
+  --text-primary-light: #020202;
+  --text-primary-dark: #ffffff;
 
-  --text-secondary-light: #524e47;
-  --text-secondary-dark: #a6a198;
+  --text-secondary-light: #5c5c5c;
+  --text-secondary-dark: #b3b3b3;
 
-  --text-muted-light: #7c776e;
-  --text-muted-dark: #78746c;
+  --text-muted-light: #767676;
+  --text-muted-dark: #858585;
 
-  --border-subtle-light: #e4dccf;
-  --border-subtle-dark: #252533;
+  --border-subtle-light: #dfdfdf;
+  --border-subtle-dark: #262626;
 
-  --border-accent-light: #cfc5b4;
-  --border-accent-dark: #38384d;
+  --border-accent-light: #c4c4c4;
+  --border-accent-dark: #3d3d3d;
 
-  --brand-accent-light: #3a318d;
-  --brand-accent-dark: #818cf8;
+  --brand-accent-light: #ff4b0c;
+  --brand-accent-dark: #ff4b0c;
 
-  --brand-emerald-light: #0f766e;
-  --brand-emerald-dark: #34d399;
+  /* Monochrome high-contrast secondary accent (keeps strict 4-color discipline) */
+  --brand-emerald-light: #020202;
+  --brand-emerald-dark: #f2f2f2;
 
-  --brand-amber-light: #b45309;
-  --brand-amber-dark: #fbbf24;
+  --brand-amber-light: #e03c00;
+  --brand-amber-dark: #ff6229;
 
   /* Fallbacks for browsers without light-dark() */
   --bg-canvas: var(--bg-canvas-light);
@@ -262,8 +265,8 @@ p, li {
 
 @media (prefers-reduced-motion: no-preference) {
   .tactile-card:hover {
-    border-color: color-mix(in oklab, var(--brand-accent) 45%, var(--border-subtle));
-    box-shadow: 0 24px 48px -20px color-mix(in oklab, var(--brand-accent) 20%, rgba(17, 17, 17, 0.14));
+    border-color: color-mix(in oklab, var(--brand-accent) 55%, var(--border-subtle));
+    box-shadow: 0 24px 48px -20px color-mix(in oklab, var(--brand-accent) 22%, rgba(2, 2, 2, 0.16));
   }
 }
 
@@ -304,8 +307,8 @@ p, li {
 /* On touch/mobile devices (no hover), highlight cards as they glide through viewport center */
 @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
   .reveal-block.is-center-focus .tactile-card {
-    border-color: color-mix(in oklab, var(--brand-accent) 42%, var(--border-subtle));
-    box-shadow: 0 18px 38px -18px color-mix(in oklab, var(--brand-accent) 24%, rgba(11, 11, 15, 0.16));
+    border-color: color-mix(in oklab, var(--brand-accent) 48%, var(--border-subtle));
+    box-shadow: 0 18px 38px -18px color-mix(in oklab, var(--brand-accent) 24%, rgba(2, 2, 2, 0.18));
   }
 
   .tactile-card.is-touch-active {
@@ -787,7 +790,7 @@ dialog.spec-dialog {
 }
 
 dialog.spec-dialog::backdrop {
-  background: rgba(11, 11, 15, 0.68);
+  background: rgba(2, 2, 2, 0.72);
   backdrop-filter: blur(6px);
 }
 
@@ -826,26 +829,78 @@ dialog.spec-dialog::backdrop {
 
 /* Dedicated darker smoked frosted-glass floating bottom navigation dock */
 .floating-dock-surface {
-  background-color: rgba(20, 20, 30, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  background-color: rgba(10, 10, 10, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
   box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-  color: #e4e1db;
+  color: #f5f5f5;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .floating-dock-surface {
-  background-color: rgba(8, 8, 14, 0.7);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 22px 48px -8px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+  background-color: rgba(8, 8, 8, 0.78);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 48px -8px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .floating-dock-surface {
-    background-color: rgba(8, 8, 14, 0.7);
-    border-color: rgba(255, 255, 255, 0.15);
-    box-shadow: 0 22px 48px -8px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+    background-color: rgba(8, 8, 8, 0.78);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 22px 48px -8px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
   }
+}
+
+/* Signature Finguard Color-Blocked KPI Cards & Portal Arrow Interaction */
+.finguard-stat-orange {
+  background-color: #ff4b0c !important;
+  border-color: #ff4b0c !important;
+  color: #ffffff;
+}
+
+.finguard-stat-orange::before {
+  background: radial-gradient(
+    460px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.18),
+    transparent 65%
+  );
+}
+
+.finguard-stat-black {
+  background-color: #020202 !important;
+  border-color: #1f1f1f !important;
+  color: #ffffff;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .finguard-stat-black {
+  background-color: #111111 !important;
+  border-color: #2c2c2c !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .finguard-stat-black {
+    background-color: #111111 !important;
+    border-color: #2c2c2c !important;
+  }
+}
+
+.finguard-stat-concrete {
+  background-color: var(--bg-elevated) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary);
+}
+
+.tactile-card:hover .finguard-arrow-circle {
+  background-color: #ff4b0c;
+  border-color: #ff4b0c;
+  color: #ffffff !important;
+}
+
+/* Signature Finguard Full-Bleed Blaze Orange Footer */
+.finguard-footer {
+  background-color: #ff4b0c;
+  color: #ffffff;
+  border-top: 1px solid #e03c00;
 }
 
 /* Print Stylesheet */

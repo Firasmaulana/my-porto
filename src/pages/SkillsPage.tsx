@@ -289,7 +289,7 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" /> {skillsUi.emailCardLabel}
                 </span>
                 {copiedField === 'Email' ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                  <Check className="w-3.5 h-3.5" style={{ color: 'var(--brand-accent)' }} aria-hidden="true" />
                 ) : (
                   <Copy className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
                 )}

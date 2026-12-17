@@ -306,7 +306,7 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col relative selection:bg-indigo-500/20 pb-20">
+    <div className="min-h-screen flex flex-col relative selection:bg-[#ff4b0c]/25 pb-20">
       {/* 1. Opening Editorial Preloader Curtain */}
       <OpeningPreloader
         onRevealStart={handlePreloaderRevealStart}
@@ -583,33 +583,33 @@ export const App: React.FC = () => {
       </dialog>
 
       {/* =================================================================
-          CLEAN COMPACT FOOTER
+          SIGNATURE BLAZE ORANGE FOOTER (Finguard Style)
          ================================================================= */}
-      <footer className="border-t theme-border theme-surface mt-auto">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs theme-text-muted">
-          <p className="font-medium">
+      <footer className="finguard-footer mt-auto">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/85">
+          <p className="font-semibold text-white">
             © {new Date().getFullYear()} {data.name}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 font-mono">
-            <a href={`mailto:${data.contact.email}`} className="hover:underline">
+            <a href={`mailto:${data.contact.email}`} className="hover:text-white hover:underline transition-colors">
               {data.contact.email}
             </a>
-            <span>·</span>
+            <span className="opacity-55">·</span>
             <a
               href={data.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-cursor={ui.cursorChatWa}
-              className="hover:underline"
+              className="hover:text-white hover:underline transition-colors"
             >
               WhatsApp {data.contact.phone}
             </a>
-            <span>·</span>
+            <span className="opacity-55">·</span>
             <a
               href={data.contact.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:underline"
+              className="hover:text-white hover:underline transition-colors"
             >
               LinkedIn
             </a>

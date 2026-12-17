@@ -60,29 +60,48 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 2. Key Credentials + Profile Summary & Draggable Showcase Deck */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6 space-y-14">
         <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4" role="list">
-          {data.stats.map((stat, idx) => (
-            <li key={stat.label}>
-              <Reveal delayMs={idx * 60}>
-                <TiltCard
-                  maxTilt={3.2}
-                  className="rounded-2xl p-6 flex flex-col justify-between gap-2 h-full"
-                >
-                  <span
-                    className="text-3xl sm:text-4xl font-display font-extrabold tracking-tight relative z-10"
-                    style={{ color: 'var(--brand-accent)' }}
+          {data.stats.map((stat, idx) => {
+            const cardVariantClass =
+              idx === 0
+                ? 'finguard-stat-orange'
+                : idx === 1
+                ? 'finguard-stat-black'
+                : 'finguard-stat-concrete';
+            const valueStyle =
+              idx === 0
+                ? { color: '#ffffff' }
+                : idx === 1
+                ? { color: '#ff4b0c' }
+                : { color: 'var(--text-primary)' };
+            const sublabelClass =
+              idx === 0
+                ? 'text-xs sm:text-sm text-white/85 mt-0.5'
+                : idx === 1
+                ? 'text-xs sm:text-sm text-white/75 mt-0.5'
+                : 'text-xs sm:text-sm theme-text-secondary mt-0.5';
+
+            return (
+              <li key={stat.label}>
+                <Reveal delayMs={idx * 60}>
+                  <TiltCard
+                    maxTilt={3.2}
+                    className={`rounded-2xl p-6 flex flex-col justify-between gap-2 h-full ${cardVariantClass}`}
                   >
-                    {stat.value}
-                  </span>
-                  <div className="relative z-10">
-                    <div className="font-bold text-sm sm:text-base">{stat.label}</div>
-                    <div className="text-xs sm:text-sm theme-text-secondary mt-0.5">
-                      {stat.sublabel}
+                    <span
+                      className="text-3xl sm:text-4xl font-display font-extrabold tracking-tight relative z-10"
+                      style={valueStyle}
+                    >
+                      {stat.value}
+                    </span>
+                    <div className="relative z-10">
+                      <div className="font-bold text-sm sm:text-base">{stat.label}</div>
+                      <div className={sublabelClass}>{stat.sublabel}</div>
                     </div>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            </li>
-          ))}
+                  </TiltCard>
+                </Reveal>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-4">
@@ -164,8 +183,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                           </div>
 
                           <span
-                            className="w-9 h-9 rounded-full border theme-elevated flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            style={{ color: 'var(--brand-accent)' }}
+                            className="finguard-arrow-circle w-9 h-9 rounded-full border theme-elevated flex items-center justify-center transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            style={{ color: 'var(--text-primary)' }}
                             aria-hidden="true"
                           >
                             <ArrowUpRight className="w-4 h-4" />

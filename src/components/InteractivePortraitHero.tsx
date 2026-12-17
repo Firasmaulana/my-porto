@@ -294,8 +294,8 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
         className="hidden lg:block pointer-events-none absolute top-0 left-0 w-[560px] h-[560px] rounded-full blur-3xl opacity-35 transition-colors duration-700 will-change-transform no-print"
         style={{
           background: isEmbedded
-            ? 'radial-gradient(circle, color-mix(in oklab, var(--brand-accent) 48%, transparent) 0%, transparent 70%)'
-            : 'radial-gradient(circle, rgba(236, 208, 111, 0.58) 0%, transparent 70%)',
+            ? 'radial-gradient(circle, rgba(255, 75, 12, 0.34) 0%, transparent 70%)'
+            : 'radial-gradient(circle, color-mix(in oklab, var(--text-primary) 18%, transparent) 0%, transparent 70%)',
         }}
       />
 
@@ -305,8 +305,8 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
         className="lg:hidden mobile-halo-breathe pointer-events-none absolute top-[42%] left-1/2 w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full blur-3xl transition-colors duration-700 no-print"
         style={{
           background: isEmbedded
-            ? 'radial-gradient(circle, color-mix(in oklab, var(--brand-accent) 52%, transparent) 0%, transparent 70%)'
-            : 'radial-gradient(circle, rgba(236, 208, 111, 0.62) 0%, transparent 70%)',
+            ? 'radial-gradient(circle, rgba(255, 75, 12, 0.38) 0%, transparent 70%)'
+            : 'radial-gradient(circle, color-mix(in oklab, var(--text-primary) 20%, transparent) 0%, transparent 70%)',
         }}
       />
 
@@ -320,7 +320,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
             <span>{heroUi.roleLeft}</span>
             <span
               className="w-6 h-[1.5px] inline-block transition-colors duration-500"
-              style={{ backgroundColor: isEmbedded ? 'var(--brand-accent)' : '#d99b26' }}
+              style={{ backgroundColor: isEmbedded ? 'var(--brand-accent)' : 'var(--text-primary)' }}
               aria-hidden="true"
             />
             <span>{heroUi.roleRight}</span>
@@ -444,7 +444,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                   <div className="flex items-start gap-2.5">
                     <span
                       className="w-8 h-8 rounded-xl border theme-elevated flex items-center justify-center shrink-0"
-                      style={{ color: isEmbedded ? 'var(--brand-accent)' : '#b45309' }}
+                      style={{ color: isEmbedded ? 'var(--brand-accent)' : 'var(--text-primary)' }}
                     >
                       <Icon className="w-4 h-4" aria-hidden={true} />
                     </span>
@@ -486,9 +486,13 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               aria-selected={!isEmbedded}
               onClick={() => setActivePersona('energy')}
               className={`px-3 py-2 rounded-full text-xs font-semibold transition-all duration-300 active:scale-95 ${
-                !isEmbedded ? 'text-slate-950 shadow-sm' : 'theme-text-secondary'
+                !isEmbedded ? 'shadow-sm' : 'theme-text-secondary'
               }`}
-              style={!isEmbedded ? { backgroundColor: '#ecd06f' } : undefined}
+              style={
+                !isEmbedded
+                  ? { backgroundColor: 'var(--text-primary)', color: 'var(--bg-canvas)' }
+                  : undefined
+              }
             >
               {heroUi.modeEnergy}
             </button>
@@ -508,7 +512,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                 >
                   <span
                     className="w-7 h-7 rounded-lg border theme-elevated flex items-center justify-center shrink-0 mt-0.5"
-                    style={{ color: isEmbedded ? 'var(--brand-accent)' : '#b45309' }}
+                    style={{ color: isEmbedded ? 'var(--brand-accent)' : 'var(--text-primary)' }}
                   >
                     <Icon className="w-3.5 h-3.5" aria-hidden={true} />
                   </span>
@@ -566,7 +570,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               className="inline-flex items-center gap-2 px-4 py-3.5 rounded-full border theme-surface text-xs font-mono hover:opacity-90 transition-opacity"
             >
               {copiedField === 'Email' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                <Check className="w-3.5 h-3.5" style={{ color: 'var(--brand-accent)' }} aria-hidden="true" />
               ) : (
                 <Mail className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
               )}

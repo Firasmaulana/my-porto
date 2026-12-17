@@ -87,8 +87,8 @@ export const OpeningPreloader: React.FC<OpeningPreloaderProps> = ({
               isExiting ? 'is-exiting' : ''
             }`}
             style={{
-              backgroundColor: '#0b0b0f',
-              boxShadow: '0 0 0 1px #0b0b0f',
+              backgroundColor: '#020202',
+              boxShadow: '0 0 0 1px #020202',
               animationDelay: isExiting ? `${idx * 55}ms` : '0ms',
             }}
           />
@@ -103,10 +103,10 @@ export const OpeningPreloader: React.FC<OpeningPreloaderProps> = ({
           transform: isExiting ? 'translate3d(0, -28px, 0) scale(0.97)' : 'translate3d(0, 0, 0)',
         }}
       >
-        <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#a6a198]">
+        <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#a3a3a3]">
           <span
             className="w-2 h-2 rounded-full"
-            style={{ backgroundColor: '#ecd06f' }}
+            style={{ backgroundColor: '#ff4b0c' }}
           />
           <span>{ui.preloader.badge}</span>
         </div>
@@ -114,13 +114,13 @@ export const OpeningPreloader: React.FC<OpeningPreloaderProps> = ({
         {/* Masked Name Reveal */}
         <div className="space-y-1.5">
           <div className="hero-mask">
-            <span className="hero-line-reveal font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-[#f9f4ec]">
+            <span className="hero-line-reveal font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-[#ffffff]">
               Firas Maulana Lasidi, S.T., M.T.
             </span>
           </div>
           <div className="hero-mask">
             <span
-              className="hero-line-reveal font-mono text-xs sm:text-sm text-[#a6a198]"
+              className="hero-line-reveal font-mono text-xs sm:text-sm text-[#a3a3a3]"
               style={{ animationDelay: '100ms' }}
             >
               {ui.preloader.subtitle}
@@ -130,21 +130,21 @@ export const OpeningPreloader: React.FC<OpeningPreloaderProps> = ({
 
         {/* Big Bold Editorial Progress Counter */}
         <div className="w-full max-w-xs space-y-2.5 pt-2">
-          <div className="flex items-baseline justify-between font-mono text-xs text-[#a6a198]">
+          <div className="flex items-baseline justify-between font-mono text-xs text-[#a3a3a3]">
             <span>{ui.preloader.loading}</span>
             <span
               className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums"
-              style={{ color: '#ecd06f' }}
+              style={{ color: '#ff4b0c' }}
             >
               {String(progress).padStart(2, '0')}%
             </span>
           </div>
 
-          <div className="h-[2px] w-full bg-white/10 rounded-full overflow-hidden">
+          <div className="h-[2px] w-full bg-white/15 rounded-full overflow-hidden">
             <div
               className="h-full origin-left rounded-full"
               style={{
-                background: 'linear-gradient(90deg, #818cf8, #ecd06f)',
+                backgroundColor: '#ff4b0c',
                 transform: `scaleX(${progress / 100})`,
               }}
             />
@@ -210,8 +210,8 @@ export const PageTransitionCurtain: React.FC<PageTransitionCurtainProps> = ({ st
               key={idx}
               className={isEntering ? 'curtain-cell-in' : 'curtain-cell-out'}
               style={{
-                backgroundColor: '#0e0e16',
-                boxShadow: '0 0 0 1px #0e0e16',
+                backgroundColor: '#020202',
+                boxShadow: '0 0 0 1px #020202',
                 animationDelay: `${delayMs}ms`,
               }}
             />
@@ -228,11 +228,11 @@ export const PageTransitionCurtain: React.FC<PageTransitionCurtainProps> = ({ st
         >
           <span
             className="font-mono text-xs font-semibold uppercase tracking-[0.25em]"
-            style={{ color: '#ecd06f' }}
+            style={{ color: '#ff4b0c' }}
           >
             {ui.curtain.pagePrefix} {state.code}
           </span>
-          <span className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#f9f4ec]">
+          <span className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#ffffff]">
             {state.label}
           </span>
         </div>
