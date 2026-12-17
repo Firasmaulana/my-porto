@@ -1,7 +1,6 @@
 import React, { useState, useRef } from 'react';
 import {
   ArrowLeft,
-  ArrowUpRight,
   Check,
   Copy,
   Linkedin,
@@ -13,7 +12,13 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { getPortfolioData } from '../data/portfolio';
-import { KineticText, Magnetic, TiltCard } from '../components/MotionPrimitives';
+import { KineticText, Magnetic, Reveal, TiltCard } from '../components/MotionPrimitives';
+import {
+  CodyPillButton,
+  CodyPillLink,
+  DraggableCellMarquee,
+  SectionHeadingRule,
+} from '../components/CodyPrimitives';
 import { PageId } from './types';
 import { useLanguage } from '../i18n/LanguageContext';
 import { uiTextByLang } from '../i18n/uiText';
@@ -53,14 +58,11 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
 
   return (
     <div className="page-view-shell">
-      {/* Interactive Marquee Ticker Ribbon */}
-      <div
-        className="marquee-wrapper border-b theme-border py-3.5 overflow-hidden relative theme-elevated no-print"
-        data-paused={isMarqueePaused ? 'true' : 'false'}
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between mb-2">
+      {/* Architectural Cell-Divided Draggable Ticker Ribbon (Cody Brown Inspired) */}
+      <div className="no-print">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-2.5">
           <span className="font-mono text-[10px] uppercase tracking-widest theme-text-muted">
-            {skillsUi.marqueeHeading}
+            {skillsUi.marqueeHeading} · {ui.home.marqueeDragHint}
           </span>
           <button
             type="button"
@@ -83,62 +85,36 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
           </button>
         </div>
 
-        <div className="marquee-track items-center" aria-label={skillsUi.marqueeAria}>
-          {[...skillsUi.marqueeItems, ...skillsUi.marqueeItems].map((item, i) => (
-            <span
-              key={`${item}-${i}`}
-              aria-hidden={i >= skillsUi.marqueeItems.length ? 'true' : undefined}
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border theme-surface text-xs font-mono font-medium whitespace-nowrap"
-            >
-              <span
-                className="w-1.5 h-1.5 rounded-full"
-                style={{
-                  backgroundColor: i % 2 === 0 ? 'var(--brand-accent)' : 'var(--brand-emerald)',
-                }}
-                aria-hidden="true"
-              />
-              {item}
-            </span>
-          ))}
-        </div>
+        <DraggableCellMarquee
+          items={skillsUi.marqueeItems}
+          paused={isMarqueePaused}
+          ariaLabel={skillsUi.marqueeAria}
+        />
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14">
-        {/* Page Header + Search */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 border-b pb-6 theme-border">
-          <div className="space-y-2">
-            <span
-              className="font-mono text-xs font-semibold uppercase tracking-widest block"
-              style={{ color: 'var(--brand-accent)' }}
-            >
-              {skillsUi.eyebrow}
-            </span>
-            <h1
-              id="page-heading"
-              tabIndex={-1}
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight outline-none"
-            >
-              {skillsUi.heading}
-            </h1>
-            <p className="text-sm sm:text-base theme-text-secondary prose-measure">
-              {skillsUi.subtitle}
-            </p>
-          </div>
-
-          <search className="w-full md:w-72">
-            <label htmlFor="skill-search" className="visually-hidden">
-              {skillsUi.searchLabel}
-            </label>
-            <input
-              id="skill-search"
-              type="search"
-              value={skillQuery}
-              onChange={(e) => setSkillQuery(e.target.value)}
-              placeholder={skillsUi.searchPlaceholder}
-              className="w-full px-4 py-2.5 rounded-full border theme-surface text-xs sm:text-sm font-mono placeholder:opacity-60"
-            />
-          </search>
-        </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+        {/* Editorial Self-Drawing Hairline Header + Search */}
+        <SectionHeadingRule
+          asH1
+          eyebrow={skillsUi.eyebrow}
+          heading={skillsUi.heading}
+          subtitle={skillsUi.subtitle}
+          rightSlot={
+            <search className="w-full md:w-72">
+              <label htmlFor="skill-search" className="visually-hidden">
+                {skillsUi.searchLabel}
+              </label>
+              <input
+                id="skill-search"
+                type="search"
+                value={skillQuery}
+                onChange={(e) => setSkillQuery(e.target.value)}
+                placeholder={skillsUi.searchPlaceholder}
+                className="w-full px-4 py-2.5 rounded-full border theme-surface text-xs sm:text-sm font-mono placeholder:opacity-60"
+              />
+            </search>
+          }
+        />
 
         {/* Category Filter Pills */}
         <div className="flex flex-wrap gap-2" role="group" aria-label={skillsUi.filterAria}>
@@ -206,13 +182,14 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
               </button>
             </div>
           ) : (
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
-              {filteredSkillCategories.map((cat) => (
-                <li key={cat.id}>
-                  <TiltCard
-                    maxTilt={3}
-                    className="rounded-3xl p-6 space-y-4 flex flex-col justify-between h-full"
-                  >
+            <ul className="cbd-spotlight-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+              {filteredSkillCategories.map((cat, idx) => (
+                <li key={cat.id} className="cbd-project-card">
+                  <Reveal delayMs={idx * 55} className="h-full">
+                    <TiltCard
+                      maxTilt={3}
+                      className="rounded-3xl p-6 space-y-4 flex flex-col justify-between h-full"
+                    >
                     <div className="space-y-1.5 relative z-10">
                       <div className="flex items-center justify-between gap-2">
                         <span
@@ -241,7 +218,8 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
                         </li>
                       ))}
                     </ul>
-                  </TiltCard>
+                    </TiltCard>
+                  </Reveal>
                 </li>
               ))}
             </ul>
@@ -263,17 +241,13 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
               </h2>
             </div>
 
-            <Magnetic strength={0.22}>
-              <a
+            <Magnetic strength={0.2}>
+              <CodyPillLink
                 href={`mailto:${data.contact.email}`}
-                data-cursor="Email ↗"
-                className="kinetic-trigger interactive-pill inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white shadow-md"
-                style={{ backgroundColor: 'var(--brand-accent)' }}
-              >
-                <Mail className="w-4 h-4" aria-hidden="true" />
-                <KineticText text={skillsUi.contactCta} />
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+                label={skillsUi.contactCta}
+                variant="primary"
+                cursorLabel="Email ↗"
+              />
             </Magnetic>
           </div>
 
@@ -360,16 +334,12 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
           </Magnetic>
 
           <Magnetic strength={0.18}>
-            <button
-              type="button"
+            <CodyPillButton
+              label={skillsUi.homeBtn}
+              variant="outline"
+              cursorLabel={`${ui.routes.beranda.label} ↺`}
               onClick={() => onNavigate('beranda')}
-              data-cursor={`${ui.routes.beranda.label} ↺`}
-              className="kinetic-trigger inline-flex items-center gap-2 px-5 py-2.5 rounded-full border theme-surface text-xs sm:text-sm font-semibold"
-              style={{ color: 'var(--brand-accent)' }}
-            >
-              <KineticText text={skillsUi.homeBtn} />
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            />
           </Magnetic>
         </div>
       </div>

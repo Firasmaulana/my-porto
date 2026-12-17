@@ -25,6 +25,7 @@ export interface UIText {
   cursorEmailCopy: string;
   cursorCopied: string;
   cursorOpen: string;
+  cursorView: string;
   copiedAnnouncement: (label: string) => string;
   copyFailedAnnouncement: (label: string) => string;
   navAnnouncement: (label: string) => string;
@@ -55,6 +56,8 @@ export interface UIText {
     emailCopied: string;
     tapToZoomHint: string;
     closePhotoAria: string;
+    emblemRingText: string;
+    emblemAria: string;
     badgesEmbedded: { label: string; sublabel: string; page: PageId }[];
     badgesEnergy: { label: string; sublabel: string; page: PageId }[];
   };
@@ -82,6 +85,19 @@ export interface UIText {
     exploreSub: string;
     pageBadge: (code: string) => string;
     openPage: string;
+    workflow: {
+      eyebrow: string;
+      heading: string;
+      intro: string;
+      cta: string;
+      steps: {
+        code: string;
+        title: string;
+        description: string;
+        footnote: string;
+      }[];
+    };
+    marqueeDragHint: string;
     portals: {
       page: PageId;
       code: string;
@@ -177,6 +193,15 @@ export interface UIText {
     outputLabel: string;
     closeBtn: string;
   };
+  footer: {
+    heading: string;
+    ctaWhatsapp: string;
+    orEmail: string;
+    copyBtn: string;
+    copiedBtn: string;
+    exploreLabel: string;
+    connectLabel: string;
+  };
 }
 
 export const uiTextByLang: Record<Language, UIText> = {
@@ -198,6 +223,7 @@ export const uiTextByLang: Record<Language, UIText> = {
     cursorEmailCopy: 'Salin Email',
     cursorCopied: 'Tersalin ✓',
     cursorOpen: 'Buka →',
+    cursorView: 'Lihat',
     copiedAnnouncement: (label) => `${label} berhasil disalin ke papan klip.`,
     copyFailedAnnouncement: (label) => `Gagal menyalin ${label}.`,
     navAnnouncement: (label) => `Berpindah ke halaman ${label}.`,
@@ -256,6 +282,8 @@ export const uiTextByLang: Record<Language, UIText> = {
       emailCopied: 'Email Tersalin!',
       tapToZoomHint: 'Ketuk foto untuk memperbesar',
       closePhotoAria: 'Tutup pratinjau foto',
+      emblemRingText: 'EMBEDDED R&D • RENEWABLE ENERGY • TELKOM UNIV • ',
+      emblemAria: 'Buka halaman produk R&D unggulan',
       badgesEmbedded: [
         { label: 'AQMS Tersertifikasi KLH', sublabel: 'Lulus Uji Resmi Agu 2025', page: 'proyek' },
         { label: 'HVAS & Flow Recorder', sublabel: 'Custom PCB & Firmware C++17', page: 'pengalaman' },
@@ -294,6 +322,37 @@ export const uiTextByLang: Record<Language, UIText> = {
         'Setiap bagian dipisahkan dalam halaman khusus agar nyaman dibaca, lapang, dan tetap interaktif.',
       pageBadge: (code) => `HALAMAN ${code}`,
       openPage: 'Buka Halaman',
+      workflow: {
+        eyebrow: 'Metodologi Rekayasa',
+        heading: 'Dari Skematik PCB Hingga Produk Tersertifikasi',
+        intro:
+          'Setiap instrumen dibangun secara menyeluruh — menyatukan perancangan perangkat keras kustom, firmware waktu-nyata, dan validasi pengujian lapangan yang terukur.',
+        cta: 'Bedah Produk R&D',
+        steps: [
+          {
+            code: '01',
+            title: 'Perancangan Hardware & PCB Kustom',
+            description:
+              'Merancang arsitektur rangkaian elektronika, skematik, tata letak PCB kustom, sistem manajemen daya, serta perakitan dan debugging prototipe SMD presisi.',
+            footnote: 'Skematik • EasyEDA • Prototipe SMD',
+          },
+          {
+            code: '02',
+            title: 'Firmware Waktu-Nyata, Kendali & AI',
+            description:
+              'Mengembangkan firmware C++17 berbasis FreeRTOS, antarmuka grafis LVGL, algoritma kendali closed-loop (PID/MPC), hingga optimasi energi terbarukan berbasis AI (Hybrid BO-DRL).',
+            footnote: 'FreeRTOS • LVGL • PID & Hybrid BO-DRL',
+          },
+          {
+            code: '03',
+            title: 'Integrasi Telemetri & Validasi Regulasi',
+            description:
+              'Mengawal kalibrasi instrumen lapangan, pembaruan firmware OTA terenkripsi, konektivitas telemetri MQTT/cloud, hingga lulus uji sertifikasi konektivitas KLH.',
+            footnote: 'Sertifikasi KLH • Produksi & Kolaborasi Tim',
+          },
+        ],
+      },
+      marqueeDragHint: 'Geser strip untuk menjelajah',
       portals: [
         {
           page: 'pengalaman',
@@ -429,6 +488,15 @@ export const uiTextByLang: Record<Language, UIText> = {
       outputLabel: 'OUTPUT & VALIDASI:',
       closeBtn: 'Tutup Spesifikasi',
     },
+    footer: {
+      heading: 'Tertarik berkolaborasi di riset atau proyek Embedded Systems & Energi Terbarukan?',
+      ctaWhatsapp: 'Diskusi via WhatsApp',
+      orEmail: 'atau email',
+      copyBtn: 'Salin',
+      copiedBtn: 'Tersalin',
+      exploreLabel: 'NAVIGASI',
+      connectLabel: 'KONTAK',
+    },
   },
 
   en: {
@@ -449,6 +517,7 @@ export const uiTextByLang: Record<Language, UIText> = {
     cursorEmailCopy: 'Copy Email',
     cursorCopied: 'Copied ✓',
     cursorOpen: 'Open →',
+    cursorView: 'View',
     copiedAnnouncement: (label) => `${label} copied to clipboard.`,
     copyFailedAnnouncement: (label) => `Failed to copy ${label}.`,
     navAnnouncement: (label) => `Navigated to ${label} page.`,
@@ -507,6 +576,8 @@ export const uiTextByLang: Record<Language, UIText> = {
       emailCopied: 'Email Copied!',
       tapToZoomHint: 'Tap photo to enlarge',
       closePhotoAria: 'Close photo preview',
+      emblemRingText: 'EMBEDDED R&D • RENEWABLE ENERGY • TELKOM UNIV • ',
+      emblemAria: 'Open flagship R&D products page',
       badgesEmbedded: [
         { label: 'KLH-Certified AQMS', sublabel: 'Officially Certified Aug 2025', page: 'proyek' },
         { label: 'HVAS & Flow Recorder', sublabel: 'Custom PCB & C++17 Firmware', page: 'pengalaman' },
@@ -545,6 +616,37 @@ export const uiTextByLang: Record<Language, UIText> = {
         'Each section lives on its own focused page for effortless reading and smooth interactive browsing.',
       pageBadge: (code) => `PAGE ${code}`,
       openPage: 'Open Page',
+      workflow: {
+        eyebrow: 'Engineering Methodology',
+        heading: 'From Custom PCB Schematics to Certified Field Hardware',
+        intro:
+          'Every instrument is engineered end-to-end — unifying custom hardware architecture, deterministic real-time firmware, and measurable field validation.',
+        cta: 'Inspect R&D Products',
+        steps: [
+          {
+            code: '01',
+            title: 'Hardware Architecture & Custom PCB Design',
+            description:
+              'Designing electronic circuits, schematics, custom PCB layouts, power management subsystems, and precision SMD prototype assembly and debugging.',
+            footnote: 'Schematics • EasyEDA • SMD Prototyping',
+          },
+          {
+            code: '02',
+            title: 'Real-Time Firmware, Control & Applied AI',
+            description:
+              'Developing FreeRTOS C++17 firmware, LVGL embedded graphical interfaces, closed-loop PID/MPC control, and AI-enhanced photovoltaic optimization (Hybrid BO-DRL).',
+            footnote: 'FreeRTOS • LVGL • PID & Hybrid BO-DRL',
+          },
+          {
+            code: '03',
+            title: 'Telemetry Integration & Regulatory Validation',
+            description:
+              'Guiding field calibration, encrypted wireless OTA pipelines, reliable MQTT/cloud telemetry, and official Ministry of Environment (KLH) connectivity certification.',
+            footnote: 'KLH Certification • Cross-Team Delivery',
+          },
+        ],
+      },
+      marqueeDragHint: 'Drag strip to explore',
       portals: [
         {
           page: 'pengalaman',
@@ -680,6 +782,15 @@ export const uiTextByLang: Record<Language, UIText> = {
       specsHeading: 'Hardware & Module Specifications',
       outputLabel: 'OUTPUT & VALIDATION:',
       closeBtn: 'Close Specifications',
+    },
+    footer: {
+      heading: 'Looking to collaborate on Embedded Systems, IoT, or Renewable Energy R&D?',
+      ctaWhatsapp: 'Chat on WhatsApp',
+      orEmail: 'or email',
+      copyBtn: 'Copy',
+      copiedBtn: 'Copied',
+      exploreLabel: 'EXPLORE',
+      connectLabel: 'CONNECT',
     },
   },
 };

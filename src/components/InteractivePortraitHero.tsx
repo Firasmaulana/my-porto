@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  ArrowUpRight,
   Check,
   Copy,
   Cpu,
@@ -10,7 +9,6 @@ import {
   Mail,
   MapPin,
   Maximize2,
-  Phone,
   ShieldCheck,
   Sparkles,
   X,
@@ -24,6 +22,11 @@ import {
   hasFinePointer,
   prefersReducedMotion,
 } from './MotionPrimitives';
+import {
+  CodyPillButton,
+  CodyPillLink,
+  InteractiveEmblemBadge,
+} from './CodyPrimitives';
 import { PageId } from '../pages/types';
 import { useLanguage } from '../i18n/LanguageContext';
 import { uiTextByLang } from '../i18n/uiText';
@@ -407,6 +410,16 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                   <span>{heroUi.zoomPhotoLabel}</span>
                 </span>
               </button>
+
+              {/* Scroll-Rotating Circular Seal overlapping bottom-left of Portrait (Cody Brown inspired) */}
+              <div className="no-print absolute bottom-3 -left-4 sm:-left-10 z-30">
+                <InteractiveEmblemBadge
+                  ringText={heroUi.emblemRingText}
+                  centerLabel="R&D"
+                  ariaLabel={heroUi.emblemAria}
+                  onClick={() => onNavigate('proyek')}
+                />
+              </div>
             </div>
           </div>
 
@@ -529,33 +542,26 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
           {isEmbedded ? heroUi.subtitleEmbedded : heroUi.subtitleEnergy}
         </p>
 
-        {/* Centered Magnetic Action Row */}
+        {/* Centered Magnetic Action Row (Cody Brown Pill CTAs with Radial Entry Fill + Arrow Swap) */}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <Magnetic strength={0.22}>
-            <button
-              type="button"
+          <Magnetic strength={0.2}>
+            <CodyPillButton
+              label={heroUi.ctaExperience}
+              variant="primary"
+              cursorLabel={ui.cursorOpen}
               onClick={() => onNavigate('pengalaman')}
-              data-cursor={ui.cursorOpen}
-              className="kinetic-trigger inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold text-xs sm:text-sm text-white shadow-lg transition-transform active:scale-95"
-              style={{ backgroundColor: 'var(--brand-accent)' }}
-            >
-              <KineticText text={heroUi.ctaExperience} />
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            />
           </Magnetic>
 
           <Magnetic strength={0.18}>
-            <a
+            <CodyPillLink
               href={data.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              data-cursor={ui.cursorChatWa}
-              className="kinetic-trigger interactive-pill inline-flex items-center gap-2 px-5 py-3.5 rounded-full border theme-surface text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity shadow-sm"
-            >
-              <Phone className="w-4 h-4" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
-              <KineticText text={heroUi.ctaWhatsApp} />
-              <ExternalLink className="w-3.5 h-3.5 opacity-55" aria-hidden="true" />
-            </a>
+              label={heroUi.ctaWhatsApp}
+              variant="outline"
+              cursorLabel={ui.cursorChatWa}
+            />
           </Magnetic>
 
           <Magnetic strength={0.16}>
@@ -563,7 +569,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               type="button"
               onClick={() => onCopy(data.contact.email, 'Email')}
               data-cursor={copiedField === 'Email' ? ui.cursorCopied : ui.cursorEmailCopy}
-              className="inline-flex items-center gap-2 px-4 py-3.5 rounded-full border theme-surface text-xs font-mono hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-full border theme-surface text-xs font-mono hover:opacity-90 transition-opacity"
             >
               {copiedField === 'Email' ? (
                 <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
@@ -581,7 +587,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="LinkedIn ↗"
-              className="kinetic-trigger interactive-pill inline-flex items-center gap-1.5 px-4 py-3.5 rounded-full border theme-surface text-xs font-semibold hover:opacity-90 transition-opacity"
+              className="kinetic-trigger interactive-pill inline-flex items-center gap-1.5 px-4 py-3 rounded-full border theme-surface text-xs font-semibold hover:opacity-90 transition-opacity"
             >
               <Linkedin className="w-3.5 h-3.5" style={{ color: 'var(--brand-accent)' }} aria-hidden="true" />
               <KineticText text="LinkedIn" />
@@ -626,7 +632,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                 <button
                   type="submit"
                   aria-label={heroUi.closePhotoAria}
-                  className="p-2 rounded-full border theme-elevated hover:opacity-80"
+                  className="cbd-close-btn p-2.5 rounded-full border theme-elevated"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>

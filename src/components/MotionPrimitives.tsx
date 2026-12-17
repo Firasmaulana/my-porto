@@ -20,6 +20,7 @@ export function hasFinePointer(): boolean {
 export const CustomCursor: React.FC = () => {
   const cursorRef = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState<string>('');
+  const [mode, setMode] = useState<'default' | 'spotlight'>('default');
   const [isVisible, setIsVisible] = useState<boolean>(false);
   const [isPressed, setIsPressed] = useState<boolean>(false);
   const [isActiveLink, setIsActiveLink] = useState<boolean>(false);
@@ -42,9 +43,11 @@ export const CustomCursor: React.FC = () => {
       const cursorEl = target?.closest<HTMLElement>('[data-cursor]');
       if (cursorEl) {
         setLabel(cursorEl.getAttribute('data-cursor') || '');
+        setMode(cursorEl.getAttribute('data-cursor-mode') === 'spotlight' ? 'spotlight' : 'default');
         setIsActiveLink(true);
       } else {
         setLabel('');
+        setMode('default');
         const interactive = target?.closest('a, button, input, [role="tab"]');
         setIsActiveLink(Boolean(interactive));
       }
@@ -55,8 +58,8 @@ export const CustomCursor: React.FC = () => {
     const onMouseUp = () => setIsPressed(false);
 
     const tick = () => {
-      currentX += (mouseX - currentX) * 0.18;
-      currentY += (mouseY - currentY) * 0.18;
+      currentX += (mouseX - currentX) * 0.19;
+      currentY += (mouseY - currentY) * 0.19;
 
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
@@ -79,6 +82,8 @@ export const CustomCursor: React.FC = () => {
     };
   }, []);
 
+  const isSpotlight = mode === 'spotlight' && Boolean(label);
+
   return (
     <div
       ref={cursorRef}
@@ -91,23 +96,29 @@ export const CustomCursor: React.FC = () => {
     >
       <div
         className={`flex items-center justify-center rounded-full transition-all duration-200 ease-out -translate-x-1/2 -translate-y-1/2 ${
-          label
+          isSpotlight
+            ? 'w-[74px] h-[74px] text-xs font-mono font-bold tracking-wide backdrop-blur-md shadow-2xl border'
+            : label
             ? 'px-3.5 py-1.5 text-[11px] font-mono font-semibold tracking-wide shadow-lg'
             : isActiveLink
             ? 'w-7 h-7 border-[1.5px]'
             : 'w-3.5 h-3.5 border-[1.5px]'
         }`}
         style={{
-          backgroundColor: label
+          backgroundColor: isSpotlight
+            ? 'color-mix(in oklab, var(--brand-accent) 82%, transparent)'
+            : label
             ? 'var(--brand-accent)'
             : isActiveLink
             ? 'color-mix(in oklab, var(--brand-accent) 12%, transparent)'
             : 'transparent',
-          borderColor: label
+          borderColor: isSpotlight
+            ? 'rgba(255, 255, 255, 0.35)'
+            : label
             ? 'var(--brand-accent)'
             : 'color-mix(in oklab, var(--text-primary) 45%, transparent)',
           color: '#ffffff',
-          transform: `translate(-50%, -50%) scale(${isPressed ? 0.88 : 1})`,
+          transform: `translate(-50%, -50%) scale(${isPressed ? 0.86 : 1})`,
         }}
       >
         {label ? <span>{label}</span> : null}

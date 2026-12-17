@@ -1,7 +1,8 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ShieldCheck } from 'lucide-react';
 import { getPortfolioData, ProjectDetail } from '../data/portfolio';
 import { KineticText, Magnetic, Reveal, TiltCard } from '../components/MotionPrimitives';
+import { CodyPillButton, SectionHeadingRule } from '../components/CodyPrimitives';
 import { PageId } from './types';
 import { useLanguage } from '../i18n/LanguageContext';
 import { uiTextByLang } from '../i18n/uiText';
@@ -21,42 +22,31 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   const projUi = ui.projects;
 
   return (
-    <div className="page-view-shell max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
-      {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b pb-6 theme-border">
-        <div className="space-y-2">
-          <span
-            className="font-mono text-xs font-semibold uppercase tracking-widest block"
-            style={{ color: 'var(--brand-accent)' }}
-          >
-            {projUi.eyebrow}
+    <div className="page-view-shell max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+      {/* Editorial Self-Drawing Hairline Header */}
+      <SectionHeadingRule
+        asH1
+        eyebrow={projUi.eyebrow}
+        heading={projUi.heading}
+        subtitle={projUi.subtitle}
+        rightSlot={
+          <span className="font-mono text-xs theme-text-muted">
+            {projUi.testedCount(data.featuredProjects.length)}
           </span>
-          <h1
-            id="page-heading"
-            tabIndex={-1}
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight outline-none"
-          >
-            {projUi.heading}
-          </h1>
-          <p className="text-sm sm:text-base theme-text-secondary prose-measure">
-            {projUi.subtitle}
-          </p>
-        </div>
-        <span className="font-mono text-xs theme-text-muted shrink-0">
-          {projUi.testedCount(data.featuredProjects.length)}
-        </span>
-      </div>
+        }
+      />
 
-      {/* 3D Tactile Project Cards Grid */}
-      <ul className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
+      {/* Spotlight-Focus 2-Column Editorial Project Grid (Sibling Blur + 3D Tilt + Frosted Circular "View" Cursor) */}
+      <ul className="cbd-spotlight-grid grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" role="list">
         {data.featuredProjects.map((project, idx) => (
-          <li key={project.id}>
-            <Reveal delayMs={idx * 70} className="h-full">
+          <li key={project.id} className="cbd-project-card">
+            <Reveal delayMs={idx * 75} className="h-full">
               <TiltCard
-                maxTilt={4.2}
-                cursorLabel={ui.deck.cursorSpecs}
+                maxTilt={4.5}
+                cursorLabel={ui.cursorView}
+                data-cursor-mode="spotlight"
                 onClick={() => onInspectProject(project)}
-                className="rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6 h-full cursor-pointer"
+                className="rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6 h-full cursor-pointer group"
               >
                 <div className="space-y-4 relative z-10">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -72,10 +62,10 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                     </span>
                   </div>
 
-                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
+                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight leading-snug transition-transform duration-300 group-hover:translate-x-1">
                     {project.title}
                   </h2>
-                  <p className="text-sm theme-text-secondary leading-relaxed">
+                  <p className="text-sm theme-text-secondary leading-relaxed transition-all duration-300 group-hover:translate-x-1">
                     {project.summary}
                   </p>
 
@@ -107,19 +97,15 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
 
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-xs theme-text-muted truncate">{project.impact}</span>
-                    <button
-                      type="button"
+                    <CodyPillButton
+                      label={projUi.ctaSpecs}
+                      variant="primary"
+                      ariaLabel={projUi.inspectAria(project.title)}
                       onClick={(e) => {
                         e.stopPropagation();
                         onInspectProject(project);
                       }}
-                      aria-label={projUi.inspectAria(project.title)}
-                      className="kinetic-trigger shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white shadow-sm"
-                      style={{ backgroundColor: 'var(--brand-accent)' }}
-                    >
-                      <KineticText text={projUi.ctaSpecs} />
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
+                    />
                   </div>
                 </div>
               </TiltCard>
@@ -143,16 +129,13 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         </Magnetic>
 
         <Magnetic strength={0.18}>
-          <button
-            type="button"
+          <CodyPillButton
+            label={projUi.nextBtn}
+            variant="primary"
+            cursorLabel={`${ui.routes.akademik.label} →`}
+            icon={<ArrowRight className="w-4 h-4" aria-hidden="true" />}
             onClick={() => onNavigate('akademik')}
-            data-cursor={`${ui.routes.akademik.label} →`}
-            className="kinetic-trigger inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white shadow-sm"
-            style={{ backgroundColor: 'var(--brand-accent)' }}
-          >
-            <KineticText text={projUi.nextBtn} />
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
+          />
         </Magnetic>
       </div>
     </div>

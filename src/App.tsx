@@ -13,6 +13,11 @@ import {
 } from './components/MotionPrimitives';
 import { FloatingMinimap } from './components/FloatingMinimap';
 import {
+  InsetAtmosphericFooter,
+  LiveLocalClock,
+  RollingChars,
+} from './components/CodyPrimitives';
+import {
   OpeningPreloader,
   PageTransitionCurtain,
   PageCurtainState,
@@ -49,6 +54,8 @@ export const App: React.FC = () => {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [liveAnnouncement, setLiveAnnouncement] = useState<string>('');
+  const [isHeaderScrolled, setIsHeaderScrolled] = useState<boolean>(false);
+  const [isMobileNavTucked, setIsMobileNavTucked] = useState<boolean>(false);
 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
@@ -142,6 +149,40 @@ export const App: React.FC = () => {
   useEffect(() => {
     document.title = ui.routes[activePage].pageTitle;
   }, [activePage, ui]);
+
+  // Morphing Floating Capsule Header (scrollY > 60) + Mobile Smart Auto-Hide on Scroll Down
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let rafId = 0;
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const y = window.scrollY;
+        setIsHeaderScrolled(y > 60);
+
+        const isMobile = window.innerWidth < 768;
+        if (isMobile) {
+          if (y > 140 && y > lastY + 8) {
+            setIsMobileNavTucked(true);
+          } else if (y < lastY - 6 || y <= 80) {
+            setIsMobileNavTucked(false);
+          }
+        } else {
+          setIsMobileNavTucked(false);
+        }
+        lastY = y;
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   // Cleanup any active transition timers on unmount
   useEffect(() => {
@@ -334,81 +375,90 @@ export const App: React.FC = () => {
       </a>
 
       {/* =================================================================
-          TOP EDITORIAL MULTI-PAGE NAVIGATION BAR
+          MORPHING FLOATING CAPSULE NAVIGATION BAR (Cody Brown Inspired)
          ================================================================= */}
-      <header className="vt-header sticky top-0 z-40 backdrop-blur-md border-b theme-border bg-[var(--bg-canvas)]/88">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <a
-            href="#beranda"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToPage('beranda');
-            }}
-            data-cursor={ui.cursorHome}
-            className="kinetic-trigger inline-flex items-center gap-2.5 font-display font-bold text-sm sm:text-base tracking-tight shrink-0"
-          >
-            <span
-              className="w-2.5 h-2.5 rounded-sm"
-              style={{ backgroundColor: 'var(--brand-accent)' }}
-              aria-hidden="true"
-            />
-            <KineticText text="Firas Maulana" />
-          </a>
+      <header
+        className={`vt-header cbd-header-outer ${isHeaderScrolled ? 'is-scrolled' : ''} ${
+          isMobileNavTucked ? 'is-tucked' : ''
+        }`}
+      >
+        <div className="cbd-header-inner">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+            <a
+              href="#beranda"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToPage('beranda');
+              }}
+              data-cursor={ui.cursorHome}
+              className="cbd-char-trigger inline-flex items-center gap-2.5 font-display font-bold text-sm sm:text-base tracking-tight shrink-0"
+            >
+              <span
+                className="w-2.5 h-2.5 rounded-sm shrink-0"
+                style={{ backgroundColor: 'var(--brand-accent)' }}
+                aria-hidden="true"
+              />
+              <RollingChars text="Firas Maulana" />
+            </a>
 
-          {/* Primary Top Page Links (Desktop) */}
-          <nav aria-label={ui.navMainAria} className="hidden md:block">
-            <ul className="flex items-center gap-1" role="list">
-              {ROUTES.map((route) => {
-                const isActive = activePage === route.id;
-                const routeLabel = ui.routes[route.id].label;
-                return (
-                  <li key={route.id}>
-                    <a
-                      href={`#${route.id}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigateToPage(route.id);
-                      }}
-                      aria-current={isActive ? 'page' : undefined}
-                      className={`kinetic-trigger inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                        isActive
-                          ? 'theme-surface border shadow-sm'
-                          : 'theme-text-secondary hover:opacity-100'
-                      }`}
-                      style={
-                        isActive
-                          ? {
-                              color: 'var(--brand-accent)',
-                              borderColor:
-                                'color-mix(in oklab, var(--brand-accent) 35%, var(--border-subtle))',
-                            }
-                          : undefined
-                      }
-                    >
-                      <span className="font-mono text-[10px] opacity-60">{route.code}</span>
-                      <KineticText text={routeLabel} />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+            {/* Primary Top Page Links (Desktop) with Per-Character Rolling Wave */}
+            <nav aria-label={ui.navMainAria} className="hidden md:block">
+              <ul className="flex items-center gap-0.5" role="list">
+                {ROUTES.map((route) => {
+                  const isActive = activePage === route.id;
+                  const routeLabel = ui.routes[route.id].label;
+                  return (
+                    <li key={route.id}>
+                      <a
+                        href={`#${route.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateToPage(route.id);
+                        }}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`cbd-nav-link cbd-char-trigger px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                          isActive
+                            ? 'theme-surface border shadow-sm'
+                            : 'theme-text-secondary hover:opacity-100'
+                        }`}
+                        style={
+                          isActive
+                            ? {
+                                color: 'var(--brand-accent)',
+                                borderColor:
+                                  'color-mix(in oklab, var(--brand-accent) 35%, var(--border-subtle))',
+                              }
+                            : undefined
+                        }
+                      >
+                        <span className="font-mono text-[10px] opacity-55">{route.code}</span>
+                        <RollingChars text={routeLabel} />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
 
-          {/* Language (ID/EN), Theme, and Print Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2 no-print shrink-0">
-            <LanguageToggle />
-            <ThemeToggle />
-            <Magnetic strength={0.18}>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                data-cursor={ui.cursorPrint}
-                className="kinetic-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold theme-surface hover:opacity-90 transition-opacity"
-              >
-                <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-                <KineticText text={ui.printLabel} className="hidden sm:inline-flex" />
-              </button>
-            </Magnetic>
+            {/* Right Cluster: Collapsing Live Clock + Language + Theme + Print */}
+            <div className="flex items-center gap-1.5 sm:gap-2 no-print shrink-0">
+              <div className="hidden xl:flex items-center cbd-header-meta-collapse mr-1 pr-2 border-r theme-border">
+                <LiveLocalClock />
+              </div>
+              <LanguageToggle />
+              <ThemeToggle />
+              <Magnetic strength={0.18}>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  data-cursor={ui.cursorPrint}
+                  className="kinetic-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold theme-surface hover:opacity-90 transition-opacity"
+                >
+                  <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+                  <KineticText text={ui.printLabel} className="hidden sm:inline-flex" />
+                </button>
+              </Magnetic>
+            </div>
           </div>
         </div>
       </header>
@@ -507,7 +557,7 @@ export const App: React.FC = () => {
                 <button
                   type="submit"
                   aria-label={ui.modal.closeAria}
-                  className="p-2 rounded-full border theme-elevated hover:opacity-80"
+                  className="cbd-close-btn p-2.5 rounded-full border theme-elevated"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -583,39 +633,23 @@ export const App: React.FC = () => {
       </dialog>
 
       {/* =================================================================
-          CLEAN COMPACT FOOTER
+          INSET ROUNDED ATMOSPHERIC FOOTER (Cody Brown Inspired)
          ================================================================= */}
-      <footer className="border-t theme-border theme-surface mt-auto">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs theme-text-muted">
-          <p className="font-medium">
-            © {new Date().getFullYear()} {data.name}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 font-mono">
-            <a href={`mailto:${data.contact.email}`} className="hover:underline">
-              {data.contact.email}
-            </a>
-            <span>·</span>
-            <a
-              href={data.contact.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor={ui.cursorChatWa}
-              className="hover:underline"
-            >
-              WhatsApp {data.contact.phone}
-            </a>
-            <span>·</span>
-            <a
-              href={data.contact.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:underline"
-            >
-              LinkedIn
-            </a>
-          </div>
-        </div>
-      </footer>
+      <InsetAtmosphericFooter
+        name={data.name}
+        email={data.contact.email}
+        whatsappUrl={data.contact.whatsappUrl}
+        linkedinUrl={data.contact.linkedinUrl}
+        phone={data.contact.phone}
+        copiedField={copiedField}
+        onCopy={handleCopy}
+        onNavigate={navigateToPage}
+        navLinks={ROUTES.map((r) => ({ id: r.id, label: ui.routes[r.id].label }))}
+        copyText={{
+          ...ui.footer,
+          cursorWa: ui.cursorChatWa,
+        }}
+      />
     </div>
   );
 };
