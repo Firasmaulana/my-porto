@@ -282,36 +282,20 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
   return (
     <section
       ref={sectionRef}
-      className="finguard-dark-band relative overflow-hidden border-b border-white/10 pt-8 pb-14 sm:pt-12 sm:pb-20"
+      className="relative overflow-hidden border-b theme-border pt-8 pb-14 sm:pt-10 sm:pb-20"
     >
       {/* Interactive Pixel Grid Canvas (Desktop mouse trail + Mobile ambient pulses & tap bursts!) */}
       <PixelTrailCanvas />
-
-      {/* Signature Finguard 4-Point Blaze Orange Sparkles (Top-Right Editorial Motif) */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 120 120"
-        className="pointer-events-none hidden sm:block absolute top-10 right-[7%] w-20 h-20 lg:w-28 lg:h-28 z-10 no-print"
-      >
-        <path
-          d="M46 6 C49 28, 56 35, 78 38 C56 41, 49 48, 46 70 C43 48, 36 41, 14 38 C36 35, 43 28, 46 6 Z"
-          fill="#ff4b0c"
-        />
-        <path
-          d="M92 60 C94 72, 98 76, 110 78 C98 80, 94 84, 92 96 C90 84, 86 80, 74 78 C86 76, 90 72, 92 60 Z"
-          fill="#ff4b0c"
-        />
-      </svg>
 
       {/* Desktop Cursor-Following Studio Halo Glow */}
       <div
         ref={haloRef}
         aria-hidden="true"
-        className="hidden lg:block pointer-events-none absolute top-0 left-0 w-[560px] h-[560px] rounded-full blur-3xl opacity-45 transition-colors duration-700 will-change-transform no-print"
+        className="hidden lg:block pointer-events-none absolute top-0 left-0 w-[560px] h-[560px] rounded-full blur-3xl opacity-35 transition-colors duration-700 will-change-transform no-print"
         style={{
           background: isEmbedded
-            ? 'radial-gradient(circle, rgba(255, 75, 12, 0.34) 0%, transparent 70%)'
-            : 'radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%)',
+            ? 'radial-gradient(circle, color-mix(in oklab, var(--brand-accent) 48%, transparent) 0%, transparent 70%)'
+            : 'radial-gradient(circle, rgba(236, 208, 111, 0.58) 0%, transparent 70%)',
         }}
       />
 
@@ -321,25 +305,22 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
         className="lg:hidden mobile-halo-breathe pointer-events-none absolute top-[42%] left-1/2 w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full blur-3xl transition-colors duration-700 no-print"
         style={{
           background: isEmbedded
-            ? 'radial-gradient(circle, rgba(255, 75, 12, 0.38) 0%, transparent 70%)'
-            : 'radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 70%)',
+            ? 'radial-gradient(circle, color-mix(in oklab, var(--brand-accent) 52%, transparent) 0%, transparent 70%)'
+            : 'radial-gradient(circle, rgba(236, 208, 111, 0.62) 0%, transparent 70%)',
         }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
         {/* Clean Editorial Masthead */}
         <div className="flex flex-col items-center gap-2 mb-5 sm:mb-7">
-          <div className="inline-flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#ff4b0c]" aria-hidden="true" />
-            <p className="font-display text-lg sm:text-2xl font-extrabold uppercase tracking-tight text-white">
-              Firas Maulana Lasidi, S.T., M.T.
-            </p>
-          </div>
-          <div className="flex items-center gap-3 text-xs sm:text-sm text-[#b3b3b3]">
+          <p className="font-display text-lg sm:text-2xl font-bold tracking-tight">
+            Firas Maulana Lasidi, S.T., M.T.
+          </p>
+          <div className="flex items-center gap-3 text-xs sm:text-sm theme-text-secondary">
             <span>{heroUi.roleLeft}</span>
             <span
               className="w-6 h-[1.5px] inline-block transition-colors duration-500"
-              style={{ backgroundColor: isEmbedded ? '#ff4b0c' : '#ffffff' }}
+              style={{ backgroundColor: isEmbedded ? 'var(--brand-accent)' : '#d99b26' }}
               aria-hidden="true"
             />
             <span>{heroUi.roleRight}</span>
@@ -420,9 +401,9 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                 {/* Subtle zoom affordance pill on hover/focus */}
                 <span
                   aria-hidden="true"
-                  className="no-print absolute bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#141414]/92 border border-white/15 text-white backdrop-blur-md text-[11px] font-mono font-semibold shadow-lg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 whitespace-nowrap"
+                  className="no-print absolute bottom-6 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border floating-glass-surface backdrop-blur-md text-[11px] font-mono font-semibold shadow-lg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 whitespace-nowrap"
                 >
-                  <Maximize2 className="w-3 h-3 text-[#ff4b0c]" />
+                  <Maximize2 className="w-3 h-3" style={{ color: 'var(--brand-accent)' }} />
                   <span>{heroUi.zoomPhotoLabel}</span>
                 </span>
               </button>
@@ -455,21 +436,21 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                   type="button"
                   onClick={() => onNavigate(badge.page)}
                   data-cursor={ui.cursorOpen}
-                  className={`pointer-events-auto absolute ${badge.positionClass} max-w-[235px] text-left p-3.5 rounded-2xl border border-[#2a2a2a] bg-[#121212]/92 text-white backdrop-blur-md shadow-xl hover:scale-105 hover:border-[#ff4b0c] transition-all will-change-transform ${
+                  className={`pointer-events-auto absolute ${badge.positionClass} max-w-[235px] text-left p-3.5 rounded-2xl border floating-glass-surface backdrop-blur-md shadow-xl hover:scale-105 transition-shadow will-change-transform ${
                     introReady ? 'hero-badge-enter' : 'opacity-0'
                   }`}
                   style={{ animationDelay: `${260 + idx * 85}ms` }}
                 >
                   <div className="flex items-start gap-2.5">
                     <span
-                      className="w-8 h-8 rounded-full bg-[#242424] border border-[#333333] flex items-center justify-center shrink-0"
-                      style={{ color: isEmbedded ? '#ff4b0c' : '#ffffff' }}
+                      className="w-8 h-8 rounded-xl border theme-elevated flex items-center justify-center shrink-0"
+                      style={{ color: isEmbedded ? 'var(--brand-accent)' : '#b45309' }}
                     >
                       <Icon className="w-4 h-4" aria-hidden={true} />
                     </span>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold leading-snug text-white">{badge.label}</div>
-                      <div className="text-[11px] text-[#a3a3a3] leading-snug mt-0.5">
+                      <div className="text-xs font-bold leading-snug">{badge.label}</div>
+                      <div className="text-[11px] theme-text-secondary leading-snug mt-0.5">
                         {badge.sublabel}
                       </div>
                     </div>
@@ -483,7 +464,7 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
         {/* Mobile/Tablet Interactive Mode Switcher + Animated 2x2 Highlight Chips */}
         <div className="w-full max-w-md lg:hidden space-y-3.5 mt-4">
           <div
-            className="grid grid-cols-2 gap-1.5 p-1 rounded-full border border-[#2a2a2a] bg-[#121212] shadow-sm"
+            className="grid grid-cols-2 gap-1.5 p-1 rounded-full border theme-surface shadow-sm"
             role="tablist"
             aria-label={heroUi.modeSwitcherAria}
           >
@@ -492,9 +473,10 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               role="tab"
               aria-selected={isEmbedded}
               onClick={() => setActivePersona('embedded')}
-              className={`px-3 py-2 rounded-full text-xs font-bold uppercase tracking-wide transition-all duration-300 active:scale-95 ${
-                isEmbedded ? 'bg-[#ff4b0c] text-white shadow-sm' : 'text-[#a3a3a3]'
+              className={`px-3 py-2 rounded-full text-xs font-semibold transition-all duration-300 active:scale-95 ${
+                isEmbedded ? 'text-white shadow-sm' : 'theme-text-secondary'
               }`}
+              style={isEmbedded ? { backgroundColor: 'var(--brand-accent)' } : undefined}
             >
               {heroUi.modeEmbedded}
             </button>
@@ -503,9 +485,10 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               role="tab"
               aria-selected={!isEmbedded}
               onClick={() => setActivePersona('energy')}
-              className={`px-3 py-2 rounded-full text-xs font-bold uppercase tracking-wide transition-all duration-300 active:scale-95 ${
-                !isEmbedded ? 'bg-white text-[#020202] shadow-sm' : 'text-[#a3a3a3]'
+              className={`px-3 py-2 rounded-full text-xs font-semibold transition-all duration-300 active:scale-95 ${
+                !isEmbedded ? 'text-slate-950 shadow-sm' : 'theme-text-secondary'
               }`}
+              style={!isEmbedded ? { backgroundColor: '#ecd06f' } : undefined}
             >
               {heroUi.modeEnergy}
             </button>
@@ -520,18 +503,18 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                   key={badge.id}
                   type="button"
                   onClick={() => onNavigate(badge.page)}
-                  className="hero-badge-enter p-3 rounded-2xl border border-[#2a2a2a] bg-[#121212] text-white shadow-sm active:scale-[0.96] transition-transform flex items-start gap-2"
+                  className="hero-badge-enter p-3 rounded-2xl border theme-surface shadow-sm active:scale-[0.96] transition-transform flex items-start gap-2"
                   style={{ animationDelay: `${idx * 65}ms` }}
                 >
                   <span
-                    className="w-7 h-7 rounded-full bg-[#242424] border border-[#333333] flex items-center justify-center shrink-0 mt-0.5"
-                    style={{ color: isEmbedded ? '#ff4b0c' : '#ffffff' }}
+                    className="w-7 h-7 rounded-lg border theme-elevated flex items-center justify-center shrink-0 mt-0.5"
+                    style={{ color: isEmbedded ? 'var(--brand-accent)' : '#b45309' }}
                   >
                     <Icon className="w-3.5 h-3.5" aria-hidden={true} />
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[11px] font-bold leading-snug text-white">{badge.label}</div>
-                    <div className="text-[10px] text-[#a3a3a3] leading-tight mt-0.5 truncate">
+                    <div className="text-[11px] font-bold leading-snug">{badge.label}</div>
+                    <div className="text-[10px] theme-text-secondary leading-tight mt-0.5 truncate">
                       {badge.sublabel}
                     </div>
                   </div>
@@ -542,25 +525,22 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
         </div>
 
         {/* Subtitle & Tagline */}
-        <p className="mt-5 text-sm sm:text-base text-[#b3b3b3] max-w-2xl leading-relaxed">
+        <p className="mt-5 text-sm sm:text-base theme-text-secondary max-w-2xl leading-relaxed">
           {isEmbedded ? heroUi.subtitleEmbedded : heroUi.subtitleEnergy}
         </p>
 
-        {/* Centered Magnetic Action Row (Signature Finguard Split-Pill CTA + Dark Pills) */}
+        {/* Centered Magnetic Action Row */}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Magnetic strength={0.22}>
             <button
               type="button"
               onClick={() => onNavigate('pengalaman')}
               data-cursor={ui.cursorOpen}
-              className="finguard-split-cta kinetic-trigger transition-transform active:scale-95"
+              className="kinetic-trigger inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold text-xs sm:text-sm text-white shadow-lg transition-transform active:scale-95"
+              style={{ backgroundColor: 'var(--brand-accent)' }}
             >
-              <span className="finguard-split-cta-pill px-6 py-3.5 text-xs sm:text-sm shadow-lg">
-                <KineticText text={heroUi.ctaExperience} />
-              </span>
-              <span className="finguard-split-cta-circle w-11 h-11 sm:w-12 sm:h-12 shadow-lg">
-                <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-              </span>
+              <KineticText text={heroUi.ctaExperience} />
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </Magnetic>
 
@@ -570,9 +550,9 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               target="_blank"
               rel="noopener noreferrer"
               data-cursor={ui.cursorChatWa}
-              className="finguard-dark-pill kinetic-trigger interactive-pill inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm"
+              className="kinetic-trigger interactive-pill inline-flex items-center gap-2 px-5 py-3.5 rounded-full border theme-surface text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity shadow-sm"
             >
-              <Phone className="w-4 h-4 text-[#ff4b0c]" aria-hidden="true" />
+              <Phone className="w-4 h-4" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
               <KineticText text={heroUi.ctaWhatsApp} />
               <ExternalLink className="w-3.5 h-3.5 opacity-55" aria-hidden="true" />
             </a>
@@ -583,15 +563,15 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               type="button"
               onClick={() => onCopy(data.contact.email, 'Email')}
               data-cursor={copiedField === 'Email' ? ui.cursorCopied : ui.cursorEmailCopy}
-              className="finguard-dark-pill inline-flex items-center gap-2 px-4 py-3.5 rounded-full text-xs font-mono"
+              className="inline-flex items-center gap-2 px-4 py-3.5 rounded-full border theme-surface text-xs font-mono hover:opacity-90 transition-opacity"
             >
               {copiedField === 'Email' ? (
-                <Check className="w-3.5 h-3.5 text-[#ff4b0c]" aria-hidden="true" />
+                <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
               ) : (
-                <Mail className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
+                <Mail className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
               )}
               <span>{copiedField === 'Email' ? heroUi.emailCopied : data.contact.email}</span>
-              {copiedField !== 'Email' && <Copy className="w-3 h-3 opacity-50" aria-hidden="true" />}
+              {copiedField !== 'Email' && <Copy className="w-3 h-3 opacity-45" aria-hidden="true" />}
             </button>
           </Magnetic>
 
@@ -601,17 +581,17 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="LinkedIn ↗"
-              className="finguard-dark-pill kinetic-trigger interactive-pill inline-flex items-center gap-1.5 px-4 py-3.5 rounded-full text-xs font-semibold"
+              className="kinetic-trigger interactive-pill inline-flex items-center gap-1.5 px-4 py-3.5 rounded-full border theme-surface text-xs font-semibold hover:opacity-90 transition-opacity"
             >
-              <Linkedin className="w-3.5 h-3.5 text-[#ff4b0c]" aria-hidden="true" />
+              <Linkedin className="w-3.5 h-3.5" style={{ color: 'var(--brand-accent)' }} aria-hidden="true" />
               <KineticText text="LinkedIn" />
               <ExternalLink className="w-3 h-3 opacity-55" aria-hidden="true" />
             </a>
           </Magnetic>
         </div>
 
-        <div className="mt-5 inline-flex items-center gap-2 text-xs font-mono text-[#8e8e8e]">
-          <MapPin className="w-3.5 h-3.5 shrink-0 text-[#ff4b0c]" aria-hidden="true" />
+        <div className="mt-5 inline-flex items-center gap-2 text-xs font-mono theme-text-muted">
+          <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />
           <span>{data.contact.location}</span>
           <span className="opacity-40">•</span>
           <span>{heroUi.tapToZoomHint}</span>

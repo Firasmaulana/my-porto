@@ -36,9 +36,9 @@ export const FloatingMinimap: React.FC<FloatingMinimapProps> = ({
                   className={`kinetic-trigger px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-300 ${
                     isActive
                       ? 'text-white shadow-md'
-                      : 'text-[#a8a8a8] hover:text-white'
+                      : 'text-[#b5b0a8] hover:text-white'
                   }`}
-                  style={isActive ? { backgroundColor: '#ff4b0c' } : undefined}
+                  style={isActive ? { backgroundColor: '#4338ca' } : undefined}
                 >
                   <KineticText text={routeLabel} />
                 </button>
@@ -49,12 +49,12 @@ export const FloatingMinimap: React.FC<FloatingMinimapProps> = ({
 
         {/* Live Page Index Indicator */}
         <div
-          className="hidden sm:flex items-center gap-1.5 pl-2.5 pr-2 ml-1 border-l border-white/15 font-mono text-[11px] font-semibold text-[#a3a3a3]"
+          className="hidden sm:flex items-center gap-1.5 pl-2.5 pr-2 ml-1 border-l border-white/15 font-mono text-[11px] font-semibold text-[#9a958d]"
           aria-hidden="true"
         >
           <span
             className="w-1.5 h-1.5 rounded-full"
-            style={{ backgroundColor: '#ff4b0c' }}
+            style={{ backgroundColor: '#34d399' }}
           />
           <span>
             {activeRoute.code}/0{ROUTES.length}

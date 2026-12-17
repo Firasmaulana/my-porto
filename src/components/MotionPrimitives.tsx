@@ -489,7 +489,7 @@ export const PixelTrailCanvas: React.FC = () => {
           metaVal === 'dark' ||
           (metaVal === 'light dark' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
-        const rgb = isDark ? '255, 75, 12' : '255, 75, 12';
+        const rgb = isDark ? '129, 140, 248' : '58, 49, 141';
 
         for (const [key, cell] of activeCells.entries()) {
           ctx.fillStyle = `rgba(${rgb}, ${cell.alpha.toFixed(3)})`;

@@ -53,48 +53,13 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
 
   return (
     <div className="page-view-shell">
-      {/* Full-Bleed Jet Black Finguard Page Masthead + Search */}
-      <section className="finguard-dark-band border-b border-white/10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2.5">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ff4b0c] block">
-              {skillsUi.eyebrow}
-            </span>
-            <h1
-              id="page-heading"
-              tabIndex={-1}
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white outline-none"
-            >
-              {skillsUi.heading}
-            </h1>
-            <p className="text-sm sm:text-base text-[#b3b3b3] prose-measure">
-              {skillsUi.subtitle}
-            </p>
-          </div>
-
-          <search className="w-full md:w-72">
-            <label htmlFor="skill-search" className="visually-hidden">
-              {skillsUi.searchLabel}
-            </label>
-            <input
-              id="skill-search"
-              type="search"
-              value={skillQuery}
-              onChange={(e) => setSkillQuery(e.target.value)}
-              placeholder={skillsUi.searchPlaceholder}
-              className="w-full px-4 py-2.5 rounded-full bg-[#161616] border border-[#2d2d2d] text-white text-xs sm:text-sm font-mono placeholder:text-[#7a7a7a] focus:border-[#ff4b0c] focus:outline-none"
-            />
-          </search>
-        </div>
-      </section>
-
-      {/* Interactive Blaze Orange Marquee Ticker Ribbon */}
+      {/* Interactive Marquee Ticker Ribbon */}
       <div
-        className="marquee-wrapper border-b border-[#e03c00] py-3.5 overflow-hidden relative bg-[#ff4b0c] text-white no-print"
+        className="marquee-wrapper border-b theme-border py-3.5 overflow-hidden relative theme-elevated no-print"
         data-paused={isMarqueePaused ? 'true' : 'false'}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between mb-2">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-white/85">
+          <span className="font-mono text-[10px] uppercase tracking-widest theme-text-muted">
             {skillsUi.marqueeHeading}
           </span>
           <button
@@ -102,7 +67,7 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
             onClick={() => setIsMarqueePaused((p) => !p)}
             aria-pressed={isMarqueePaused}
             aria-label={isMarqueePaused ? skillsUi.playAria : skillsUi.pauseAria}
-            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#020202] text-white text-[10px] font-mono font-semibold hover:bg-black/80"
+            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border theme-surface text-[10px] font-mono theme-text-secondary hover:opacity-85"
           >
             {isMarqueePaused ? (
               <>
@@ -123,14 +88,13 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
             <span
               key={`${item}-${i}`}
               aria-hidden={i >= skillsUi.marqueeItems.length ? 'true' : undefined}
-              className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono font-bold whitespace-nowrap ${
-                i % 2 === 0
-                  ? 'bg-[#020202] text-white'
-                  : 'bg-white text-[#020202]'
-              }`}
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border theme-surface text-xs font-mono font-medium whitespace-nowrap"
             >
               <span
-                className="w-1.5 h-1.5 rounded-full bg-[#ff4b0c]"
+                className="w-1.5 h-1.5 rounded-full"
+                style={{
+                  backgroundColor: i % 2 === 0 ? 'var(--brand-accent)' : 'var(--brand-emerald)',
+                }}
                 aria-hidden="true"
               />
               {item}
@@ -140,6 +104,41 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14">
+        {/* Page Header + Search */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 border-b pb-6 theme-border">
+          <div className="space-y-2">
+            <span
+              className="font-mono text-xs font-semibold uppercase tracking-widest block"
+              style={{ color: 'var(--brand-accent)' }}
+            >
+              {skillsUi.eyebrow}
+            </span>
+            <h1
+              id="page-heading"
+              tabIndex={-1}
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight outline-none"
+            >
+              {skillsUi.heading}
+            </h1>
+            <p className="text-sm sm:text-base theme-text-secondary prose-measure">
+              {skillsUi.subtitle}
+            </p>
+          </div>
+
+          <search className="w-full md:w-72">
+            <label htmlFor="skill-search" className="visually-hidden">
+              {skillsUi.searchLabel}
+            </label>
+            <input
+              id="skill-search"
+              type="search"
+              value={skillQuery}
+              onChange={(e) => setSkillQuery(e.target.value)}
+              placeholder={skillsUi.searchPlaceholder}
+              className="w-full px-4 py-2.5 rounded-full border theme-surface text-xs sm:text-sm font-mono placeholder:opacity-60"
+            />
+          </search>
+        </div>
 
         {/* Category Filter Pills */}
         <div className="flex flex-wrap gap-2" role="group" aria-label={skillsUi.filterAria}>
@@ -249,14 +248,17 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
           )}
         </div>
 
-        {/* Dedicated Interactive Contact & Collaboration Hub (Finguard Jet Black Block + Inverted White Pill) */}
-        <section className="rounded-3xl finguard-dark-band border border-white/10 p-7 sm:p-10 space-y-8 shadow-xl">
+        {/* Dedicated Interactive Contact & Collaboration Hub */}
+        <section className="rounded-3xl border theme-surface p-7 sm:p-10 space-y-8 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ff4b0c]">
+              <span
+                className="font-mono text-xs font-semibold uppercase tracking-widest"
+                style={{ color: 'var(--brand-accent)' }}
+              >
                 {skillsUi.contactEyebrow}
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none text-white">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
                 {skillsUi.contactHeading}
               </h2>
             </div>
@@ -265,7 +267,8 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
               <a
                 href={`mailto:${data.contact.email}`}
                 data-cursor="Email ↗"
-                className="finguard-inverted-pill kinetic-trigger interactive-pill inline-flex items-center gap-2 px-6 py-3.5 text-xs sm:text-sm shadow-lg"
+                className="kinetic-trigger interactive-pill inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white shadow-md"
+                style={{ backgroundColor: 'var(--brand-accent)' }}
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 <KineticText text={skillsUi.contactCta} />
@@ -274,24 +277,24 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
             </Magnetic>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-white/15">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t theme-border">
             <button
               type="button"
               onClick={() => onCopy(data.contact.email, 'Email')}
               data-cursor={copiedField === 'Email' ? ui.cursorCopied : ui.cursorEmailCopy}
-              className="p-4 rounded-2xl bg-[#141414] border border-[#2a2a2a] hover:border-[#ff4b0c] text-left space-y-1.5 transition-colors text-white"
+              className="p-4 rounded-2xl border theme-elevated text-left space-y-1.5 hover:opacity-90 transition-opacity"
             >
-              <div className="flex items-center justify-between text-xs text-[#a3a3a3]">
+              <div className="flex items-center justify-between text-xs theme-text-muted">
                 <span className="inline-flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-[#ff4b0c]" aria-hidden="true" /> {skillsUi.emailCardLabel}
+                  <Mail className="w-3.5 h-3.5" aria-hidden="true" /> {skillsUi.emailCardLabel}
                 </span>
                 {copiedField === 'Email' ? (
-                  <Check className="w-3.5 h-3.5 text-[#ff4b0c]" aria-hidden="true" />
+                  <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
                 ) : (
                   <Copy className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
                 )}
               </div>
-              <div className="font-mono text-xs font-semibold truncate text-white">
+              <div className="font-mono text-xs font-semibold truncate">
                 {copiedField === 'Email' ? skillsUi.copiedSuccess : data.contact.email}
               </div>
             </button>
@@ -301,16 +304,16 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               data-cursor={ui.cursorChatWa}
-              className="p-4 rounded-2xl bg-[#141414] border border-[#2a2a2a] hover:border-[#ff4b0c] text-left space-y-1.5 transition-colors block text-white"
+              className="p-4 rounded-2xl border theme-elevated text-left space-y-1.5 hover:opacity-90 transition-opacity block"
             >
-              <div className="flex items-center justify-between text-xs text-[#a3a3a3]">
+              <div className="flex items-center justify-between text-xs theme-text-muted">
                 <span className="inline-flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-[#ff4b0c]" aria-hidden="true" />{' '}
+                  <Phone className="w-3.5 h-3.5" style={{ color: 'var(--brand-emerald)' }} aria-hidden="true" />{' '}
                   {skillsUi.whatsappCardLabel}
                 </span>
                 <ExternalLink className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
               </div>
-              <div className="font-mono text-xs font-semibold text-white">
+              <div className="font-mono text-xs font-semibold" style={{ color: 'var(--brand-emerald)' }}>
                 {data.contact.phone}
               </div>
             </a>
@@ -320,24 +323,24 @@ export const SkillsPage: React.FC<SkillsPageProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="LinkedIn ↗"
-              className="p-4 rounded-2xl bg-[#141414] border border-[#2a2a2a] hover:border-[#ff4b0c] text-left space-y-1.5 transition-colors block text-white"
+              className="p-4 rounded-2xl border theme-elevated text-left space-y-1.5 hover:opacity-90 transition-opacity block"
             >
-              <div className="flex items-center justify-between text-xs text-[#a3a3a3]">
+              <div className="flex items-center justify-between text-xs theme-text-muted">
                 <span className="inline-flex items-center gap-1.5">
-                  <Linkedin className="w-3.5 h-3.5 text-[#ff4b0c]" aria-hidden="true" /> LinkedIn
+                  <Linkedin className="w-3.5 h-3.5" aria-hidden="true" /> LinkedIn
                 </span>
                 <ExternalLink className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
               </div>
-              <div className="font-mono text-xs font-semibold truncate text-[#ff4b0c]">
+              <div className="font-mono text-xs font-semibold truncate" style={{ color: 'var(--brand-accent)' }}>
                 /in/firasmaulana21
               </div>
             </a>
 
-            <div className="p-4 rounded-2xl bg-[#141414] border border-[#2a2a2a] text-left space-y-1.5 text-white">
-              <div className="inline-flex items-center gap-1.5 text-xs text-[#a3a3a3]">
-                <MapPin className="w-3.5 h-3.5 text-[#ff4b0c]" aria-hidden="true" /> {skillsUi.locationCardLabel}
+            <div className="p-4 rounded-2xl border theme-elevated text-left space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 text-xs theme-text-muted">
+                <MapPin className="w-3.5 h-3.5" aria-hidden="true" /> {skillsUi.locationCardLabel}
               </div>
-              <div className="text-xs font-semibold leading-snug text-white">{data.contact.location}</div>
+              <div className="text-xs font-semibold leading-snug">{data.contact.location}</div>
             </div>
           </div>
         </section>

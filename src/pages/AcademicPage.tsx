@@ -34,51 +34,53 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
   ];
 
   return (
-    <div className="page-view-shell">
-      {/* Full-Bleed Jet Black Finguard Page Masthead */}
-      <section className="finguard-dark-band border-b border-white/10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-2.5">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ff4b0c] block">
-              {acadUi.eyebrow}
-            </span>
-            <h1
-              id="page-heading"
-              tabIndex={-1}
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white outline-none"
-            >
-              {acadUi.heading}
-            </h1>
-            <p className="text-sm sm:text-base text-[#b3b3b3] prose-measure">
-              {acadUi.subtitle}
-            </p>
-          </div>
-
-          {/* Interactive Sub-Filter Tabs */}
-          <div className="flex flex-wrap gap-1.5 no-print" role="group" aria-label={acadUi.filterAria}>
-            {tabs.map((tab) => {
-              const isSelected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => runScopedTransition(scopeRef.current, () => setActiveTab(tab.id))}
-                  className={`kinetic-trigger px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wide transition-all ${
-                    isSelected
-                      ? 'bg-[#ff4b0c] text-white shadow-sm'
-                      : 'finguard-dark-pill'
-                  }`}
-                >
-                  <KineticText text={tab.label} />
-                </button>
-              );
-            })}
-          </div>
+    <div className="page-view-shell max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+      {/* Page Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 border-b pb-6 theme-border">
+        <div className="space-y-2">
+          <span
+            className="font-mono text-xs font-semibold uppercase tracking-widest block"
+            style={{ color: 'var(--brand-accent)' }}
+          >
+            {acadUi.eyebrow}
+          </span>
+          <h1
+            id="page-heading"
+            tabIndex={-1}
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight outline-none"
+          >
+            {acadUi.heading}
+          </h1>
+          <p className="text-sm sm:text-base theme-text-secondary prose-measure">
+            {acadUi.subtitle}
+          </p>
         </div>
-      </section>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+        {/* Interactive Sub-Filter Tabs */}
+        <div className="flex flex-wrap gap-1.5 no-print" role="group" aria-label={acadUi.filterAria}>
+          {tabs.map((tab) => {
+            const isSelected = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => runScopedTransition(scopeRef.current, () => setActiveTab(tab.id))}
+                className={`kinetic-trigger px-3.5 py-2 rounded-full text-xs font-semibold border transition-all ${
+                  isSelected ? 'text-white shadow-sm' : 'theme-surface theme-text-secondary'
+                }`}
+                style={
+                  isSelected
+                    ? { backgroundColor: 'var(--brand-accent)', borderColor: 'var(--brand-accent)' }
+                    : undefined
+                }
+              >
+                <KineticText text={tab.label} />
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       <div ref={scopeRef} className="space-y-14">
         {/* 1. Education Section */}
@@ -166,21 +168,13 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
           </section>
         )}
 
-        {/* 2. Publications Section (Finguard Concrete Editorial Quote Style) */}
+        {/* 2. Publications Section */}
         {(activeTab === 'ALL' || activeTab === 'publikasi') && (
-          <section className="rounded-3xl p-6 sm:p-9 finguard-concrete-band border theme-border space-y-6">
-            <div className="flex items-center justify-between gap-4 border-b theme-border pb-4">
-              <h2 className="text-2xl sm:text-3xl font-extrabold flex items-center gap-2.5">
-                <Award className="w-5 h-5 text-[#ff4b0c]" aria-hidden="true" />
-                <span>{acadUi.publicationsHeading}</span>
-              </h2>
-              <span
-                aria-hidden="true"
-                className="font-display text-5xl sm:text-6xl font-extrabold leading-none text-[#ff4b0c] select-none"
-              >
-                ”
-              </span>
-            </div>
+          <section className="space-y-5">
+            <h2 className="text-xl font-bold flex items-center gap-2">
+              <Award className="w-5 h-5" style={{ color: 'var(--brand-accent)' }} aria-hidden="true" />
+              <span>{acadUi.publicationsHeading}</span>
+            </h2>
 
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
               {data.publications.map((pub, idx) => (
@@ -192,7 +186,10 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
                     >
                       <div className="space-y-2.5 relative z-10">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="finguard-badge-orange font-mono text-[10px] px-3 py-1 rounded-full">
+                          <span
+                            className="font-mono text-xs font-semibold px-3 py-0.5 rounded-full border theme-elevated"
+                            style={{ color: 'var(--brand-accent)' }}
+                          >
                             {pub.role}
                           </span>
                           {pub.date && (
@@ -208,7 +205,7 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
                         {pub.note && (
                           <p
                             className="text-xs font-semibold pt-1"
-                            style={{ color: 'var(--brand-accent)' }}
+                            style={{ color: 'var(--brand-emerald)' }}
                           >
                             {pub.note}
                           </p>
@@ -287,7 +284,7 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
             type="button"
             onClick={() => onNavigate('proyek')}
             data-cursor={`← ${ui.routes.proyek.label}`}
-            className="kinetic-trigger inline-flex items-center gap-2 px-5 py-2.5 rounded-full border theme-surface text-xs sm:text-sm font-bold uppercase tracking-wide"
+            className="kinetic-trigger inline-flex items-center gap-2 px-4 py-2.5 rounded-full border theme-surface text-xs sm:text-sm font-semibold"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <KineticText text={acadUi.prevBtn} />
@@ -299,17 +296,13 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
             type="button"
             onClick={() => onNavigate('keahlian')}
             data-cursor={`${ui.routes.keahlian.label} →`}
-            className="finguard-split-cta kinetic-trigger"
+            className="kinetic-trigger inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white shadow-sm"
+            style={{ backgroundColor: 'var(--brand-accent)' }}
           >
-            <span className="finguard-split-cta-pill px-5 py-2.5 text-xs sm:text-sm shadow-sm">
-              <KineticText text={acadUi.nextBtn} />
-            </span>
-            <span className="finguard-split-cta-circle w-10 h-10 shadow-sm">
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </span>
+            <KineticText text={acadUi.nextBtn} />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </Magnetic>
-      </div>
       </div>
     </div>
   );

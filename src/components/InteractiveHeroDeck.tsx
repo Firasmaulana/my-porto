@@ -337,11 +337,14 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
 
               <div className="space-y-4 relative z-10">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="finguard-badge-black font-mono text-[10px] px-2.5 py-1 rounded-full">
+                  <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full border theme-elevated">
                     {project.codeName}
                   </span>
-                  <span className="finguard-badge-orange inline-flex items-center gap-1 text-[10px] font-mono px-2.5 py-1 rounded-full">
-                    <ShieldCheck className="w-3 h-3" aria-hidden="true" />
+                  <span
+                    className="inline-flex items-center gap-1 text-xs font-semibold"
+                    style={{ color: 'var(--brand-emerald)' }}
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{project.badge}</span>
                   </span>
                 </div>
@@ -389,14 +392,11 @@ export const InteractiveHeroDeck: React.FC<InteractiveHeroDeckProps> = ({
                       onInspect(activeProject);
                     }}
                     data-cursor={ui.cursorSpecs}
-                    className="finguard-split-cta kinetic-trigger shrink-0 transition-transform active:scale-95"
+                    className="kinetic-trigger shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-white shadow-sm transition-transform active:scale-95"
+                    style={{ backgroundColor: 'var(--brand-accent)' }}
                   >
-                    <span className="finguard-split-cta-pill px-3.5 py-2 text-[11px] shadow-sm">
-                      <KineticText text={ui.ctaSpecs} />
-                    </span>
-                    <span className="finguard-split-cta-circle w-8 h-8 shadow-sm">
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </span>
+                    <KineticText text={ui.ctaSpecs} />
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 )}
               </div>
