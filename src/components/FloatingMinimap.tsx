@@ -20,7 +20,7 @@ export const FloatingMinimap: React.FC<FloatingMinimapProps> = ({
   return (
     <nav
       aria-label={ui.navQuickAria}
-      className="vt-dock no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]"
+      className="vt-dock no-print md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]"
     >
       <div className="floating-dock-surface flex items-center gap-1 sm:gap-1.5 px-2.5 py-2 rounded-full backdrop-blur-xl">
         <ul className="flex items-center gap-0.5 sm:gap-1 overflow-x-auto" role="list">

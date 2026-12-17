@@ -842,7 +842,7 @@ dialog.spec-dialog {
 }
 
 .cbd-header-outer.is-scrolled .cbd-header-inner {
-  max-width: 960px;
+  max-width: min(1100px, calc(100vw - 24px));
   border-radius: 9999px;
   border: 1px solid color-mix(in oklab, var(--border-accent) 75%, transparent);
   background-color: color-mix(in oklab, var(--bg-surface) 84%, transparent);
@@ -933,8 +933,10 @@ dialog.spec-dialog {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
-  padding: 0.38rem 0.42rem 0.38rem 1.35rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  gap: 0.75rem;
+  padding: 0.36rem 0.4rem 0.36rem 1.25rem;
   border-radius: 9999px;
   overflow: hidden;
   isolation: isolate;

@@ -470,7 +470,17 @@ const portfolioId: PortfolioData = {
         'Melakukan studi independen pada bidang Aeromodelling, merancang konsep pesawat UAV menggunakan perangkat lunak SOLIDWORKS, serta mengimplementasikan rancangan tersebut.',
         'Berkontribusi dalam pembuatan pesawat Fixed-wing untuk ajang Kompetisi Robot Terbang Indonesia (KRTI).',
       ],
-      activityPhotos: [],
+      activityPhotos: [
+        {
+          id: 'photo-aptrg-1',
+          slotCode: 'DOC_LAB_APTRG // 01',
+          title: 'Uji Lapangan & Fabrikasi UAV Fixed-Wing (KRTI)',
+          caption:
+            'Dokumentasi tim LAB APTRG bersama armada prototipe pesawat UAV Fixed-wing pada sesi pengujian lapangan di FASI Jabar Aeromodelling.',
+          suggestedPath: '/images/dokumentasi/internship-aptrg.jpeg',
+          imageUrl: '/images/dokumentasi/internship-aptrg.jpeg',
+        },
+      ],
     },
   ],
   skillCategories: [
@@ -920,7 +930,17 @@ const portfolioEn: PortfolioData = {
         'Conducted independent studies in aeromodelling, designed UAV aircraft concepts in SOLIDWORKS, and fabricated functional prototypes.',
         'Contributed to manufacturing Fixed-wing UAVs for the Indonesian Flying Robot Contest (KRTI).',
       ],
-      activityPhotos: [],
+      activityPhotos: [
+        {
+          id: 'photo-aptrg-1',
+          slotCode: 'DOC_LAB_APTRG // 01',
+          title: 'Fixed-Wing UAV Fabrication & Field Testing (KRTI)',
+          caption:
+            'LAB APTRG team alongside fabricated Fixed-wing UAV aircraft prototypes during field testing at FASI Jabar Aeromodelling.',
+          suggestedPath: '/images/dokumentasi/internship-aptrg.jpeg',
+          imageUrl: '/images/dokumentasi/internship-aptrg.jpeg',
+        },
+      ],
     },
   ],
   skillCategories: [

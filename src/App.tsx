@@ -376,7 +376,7 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col relative selection:bg-indigo-500/20 pb-20">
+    <div className="min-h-screen flex flex-col relative selection:bg-indigo-500/20 pb-24 md:pb-0">
       {/* 1. Opening Editorial Preloader Curtain */}
       <OpeningPreloader
         onRevealStart={handlePreloaderRevealStart}
@@ -412,7 +412,7 @@ export const App: React.FC = () => {
         }`}
       >
         <div className="cbd-header-inner">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+          <div className="max-w-6xl mx-auto px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
             <a
               href="#beranda"
               onClick={(e) => {
@@ -480,11 +480,13 @@ export const App: React.FC = () => {
                 <a
                   href="/cv/CV-Firas-Maulana-Lasidi.pdf"
                   download="CV-Firas-Maulana-Lasidi.pdf"
+                  aria-label={ui.printLabel}
+                  title={ui.printLabel}
                   data-cursor={ui.cursorPrint}
-                  className="kinetic-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold theme-surface hover:opacity-90 transition-opacity"
+                  className="kinetic-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold theme-surface hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
                 >
-                  <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
-                  <KineticText text={ui.printLabel} className="hidden sm:inline-flex" />
+                  <FileDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <KineticText text={ui.printLabel} className="hidden lg:inline-flex" />
                 </a>
               </Magnetic>
             </div>

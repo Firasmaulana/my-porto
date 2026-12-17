@@ -96,7 +96,9 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                   </ul>
 
                   <div className="flex items-center justify-between gap-4">
-                    <span className="text-xs theme-text-muted truncate">{project.impact}</span>
+                    <span className="text-xs theme-text-muted truncate min-w-0 flex-1">
+                      {project.impact}
+                    </span>
                     <CodyPillButton
                       label={projUi.ctaSpecs}
                       variant="primary"
