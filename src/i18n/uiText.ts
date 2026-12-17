@@ -285,9 +285,9 @@ export const uiTextByLang: Record<Language, UIText> = {
       emblemRingText: 'EMBEDDED R&D • RENEWABLE ENERGY • TELKOM UNIV • ',
       emblemAria: 'Buka halaman produk R&D unggulan',
       badgesEmbedded: [
-        { label: 'AURA+ (AQMS PM)', sublabel: 'Modbus RTU, PLIC & OTA', page: 'proyek' },
-        { label: 'HVAS & Flow Recorder', sublabel: 'Custom PCB & Firmware C++17', page: 'proyek' },
-        { label: 'New AQMS & Air Pump', sublabel: 'LVGL GUI, PID & Encrypted OTA', page: 'proyek' },
+        { label: 'AURA+ (AQMS PM)', sublabel: 'Sensor Debu, Cuaca & Cloud', page: 'proyek' },
+        { label: 'HVAS & Flow Recorder', sublabel: 'Custom PCB & Firmware', page: 'proyek' },
+        { label: 'New AQMS & Air Pump', sublabel: 'Layar Sentuh, PID & OTA', page: 'proyek' },
         { label: '2 Tahun R&D Industri', sublabel: 'PT Artium Multikarya', page: 'pengalaman' },
       ],
       badgesEnergy: [
@@ -315,7 +315,7 @@ export const uiTextByLang: Record<Language, UIText> = {
     },
     home: {
       profileEyebrow: 'Profil Profesional',
-      profileHeading: 'Menghubungkan Rekayasa Perangkat Keras, Firmware & Kecerdasan Buatan',
+      profileHeading: 'Rekayasa Sistem Tertanam & Riset Energi Terbarukan',
       exploreEyebrow: 'Eksplorasi Halaman',
       exploreHeading: 'Pilih Bagian yang Ingin Anda Telusuri',
       exploreSub:
@@ -323,32 +323,32 @@ export const uiTextByLang: Record<Language, UIText> = {
       pageBadge: (code) => `HALAMAN ${code}`,
       openPage: 'Buka Halaman',
       workflow: {
-        eyebrow: 'Metodologi Rekayasa',
-        heading: 'Dari Skematik PCB Hingga Produk Tersertifikasi',
+        eyebrow: 'Fokus & Bidang Keahlian',
+        heading: 'Menyatukan Energi Terbarukan dan Rekayasa Sistem Tertanam',
         intro:
-          'Setiap instrumen dibangun secara menyeluruh — menyatukan perancangan perangkat keras kustom, firmware waktu-nyata, dan validasi pengujian lapangan yang terukur.',
-        cta: 'Bedah Produk R&D',
+          'Memadukan latar belakang Magister (S2) Energi Terbarukan dengan pengalaman 2 tahun di R&D perangkat elektronik dan IoT untuk menghadirkan solusi teknologi yang andal dan mudah diterapkan.',
+        cta: 'Lihat Produk R&D',
         steps: [
           {
             code: '01',
-            title: 'Perancangan Hardware & PCB Kustom',
+            title: 'Sistem Energi Terbarukan & Kelistrikan',
             description:
-              'Merancang arsitektur rangkaian elektronika, skematik, tata letak PCB kustom, sistem manajemen daya, serta perakitan dan debugging prototipe SMD presisi.',
-            footnote: 'Skematik • EasyEDA • Prototipe SMD',
+              'Melakukan simulasi perencanaan sistem panel surya (PVSyst), riset tesis S2 untuk mengoptimalkan efisiensi daya fotovoltaik (MPPT) di kondisi cuaca berubah-ubah, serta pengalaman kerja praktek distribusi listrik di PT PLN.',
+            footnote: 'S2 Energi Terbarukan • PVSyst • Kelistrikan',
           },
           {
             code: '02',
-            title: 'Firmware Waktu-Nyata, Kendali & AI',
+            title: 'Perancangan Perangkat Keras & PCB Kustom',
             description:
-              'Mengembangkan firmware C++17 berbasis FreeRTOS, antarmuka grafis LVGL, algoritma kendali closed-loop (PID/MPC), hingga optimasi energi terbarukan berbasis AI (Hybrid BO-DRL).',
-            footnote: 'FreeRTOS • LVGL • PID & Hybrid BO-DRL',
+              'Merancang rangkaian elektronika, skematik, tata letak PCB kustom, sistem manajemen daya baterai, hingga perakitan dan pengujian prototipe instrumen pemantauan lingkungan.',
+            footnote: 'Desain PCB • Manajemen Daya • Prototipe',
           },
           {
             code: '03',
-            title: 'Integrasi Telemetri & Validasi Regulasi',
+            title: 'Perangkat Lunak Tertanam, Antarmuka & IoT',
             description:
-              'Mengawal kalibrasi instrumen lapangan, pembaruan firmware OTA terenkripsi, konektivitas telemetri MQTT/cloud, hingga lulus uji sertifikasi konektivitas KLH.',
-            footnote: 'Sertifikasi KLH • Produksi & Kolaborasi Tim',
+              'Mengembangkan perangkat lunak tertanam untuk kendali aliran udara otomatis, tampilan layar sentuh yang ramah pengguna, pencatatan data otomatis, konektivitas cloud, dan pembaruan nirkabel.',
+            footnote: 'Firmware • Layar Sentuh • Cloud & Mobile',
           },
         ],
       },
@@ -579,9 +579,9 @@ export const uiTextByLang: Record<Language, UIText> = {
       emblemRingText: 'EMBEDDED R&D • RENEWABLE ENERGY • TELKOM UNIV • ',
       emblemAria: 'Open flagship R&D products page',
       badgesEmbedded: [
-        { label: 'AURA+ (AQMS PM)', sublabel: 'Modbus RTU, PLIC & OTA', page: 'proyek' },
-        { label: 'HVAS & Flow Recorder', sublabel: 'Custom PCB & C++17 Firmware', page: 'proyek' },
-        { label: 'New AQMS & Air Pump', sublabel: 'LVGL GUI, PID & Encrypted OTA', page: 'proyek' },
+        { label: 'AURA+ (AQMS PM)', sublabel: 'Particulate, Weather & Cloud', page: 'proyek' },
+        { label: 'HVAS & Flow Recorder', sublabel: 'Custom PCB & Firmware', page: 'proyek' },
+        { label: 'New AQMS & Air Pump', sublabel: 'Touchscreen UI, PID & OTA', page: 'proyek' },
         { label: '2 Years Industry R&D', sublabel: 'PT Artium Multikarya', page: 'pengalaman' },
       ],
       badgesEnergy: [
@@ -609,7 +609,7 @@ export const uiTextByLang: Record<Language, UIText> = {
     },
     home: {
       profileEyebrow: 'Professional Profile',
-      profileHeading: 'Bridging Hardware Engineering, Embedded Firmware & Applied AI',
+      profileHeading: 'Embedded Systems Engineering & Renewable Energy Research',
       exploreEyebrow: 'Explore Chapters',
       exploreHeading: 'Choose a Section to Explore',
       exploreSub:
@@ -617,32 +617,32 @@ export const uiTextByLang: Record<Language, UIText> = {
       pageBadge: (code) => `PAGE ${code}`,
       openPage: 'Open Page',
       workflow: {
-        eyebrow: 'Engineering Methodology',
-        heading: 'From Custom PCB Schematics to Certified Field Hardware',
+        eyebrow: 'Core Focus & Expertise',
+        heading: 'Combining Renewable Energy with Embedded Systems Engineering',
         intro:
-          'Every instrument is engineered end-to-end — unifying custom hardware architecture, deterministic real-time firmware, and measurable field validation.',
-        cta: 'Inspect R&D Products',
+          'Blending a Master’s background in Renewable Energy with 2 years of industrial electronics and IoT R&D experience to build reliable, practical, and energy-efficient solutions.',
+        cta: 'View R&D Products',
         steps: [
           {
             code: '01',
-            title: 'Hardware Architecture & Custom PCB Design',
+            title: 'Renewable Energy & Power Systems',
             description:
-              'Designing electronic circuits, schematics, custom PCB layouts, power management subsystems, and precision SMD prototype assembly and debugging.',
-            footnote: 'Schematics • EasyEDA • SMD Prototyping',
+              'Conducting solar photovoltaic system simulations (PVSyst), Master’s thesis research to optimize PV power efficiency (MPPT) under dynamic weather conditions, alongside power distribution fieldwork at PT PLN.',
+            footnote: 'M.Eng. Renewable Energy • PVSyst • Power Systems',
           },
           {
             code: '02',
-            title: 'Real-Time Firmware, Control & Applied AI',
+            title: 'Electronic Hardware & Custom PCB Design',
             description:
-              'Developing FreeRTOS C++17 firmware, LVGL embedded graphical interfaces, closed-loop PID/MPC control, and AI-enhanced photovoltaic optimization (Hybrid BO-DRL).',
-            footnote: 'FreeRTOS • LVGL • PID & Hybrid BO-DRL',
+              'Designing electronic circuits, schematics, custom PCB layouts, battery power management, and assembling functional environmental monitoring hardware prototypes.',
+            footnote: 'PCB Design • Power Management • Prototyping',
           },
           {
             code: '03',
-            title: 'Telemetry Integration & Regulatory Validation',
+            title: 'Embedded Software, User Interface & IoT',
             description:
-              'Guiding field calibration, encrypted wireless OTA pipelines, reliable MQTT/cloud telemetry, and official Ministry of Environment (KLH) connectivity certification.',
-            footnote: 'KLH Certification • Cross-Team Delivery',
+              'Developing embedded software for automatic airflow control, intuitive touchscreen displays, automated data logging, cloud connectivity, and wireless software updates.',
+            footnote: 'Firmware • Touchscreen UI • Cloud & Mobile',
           },
         ],
       },

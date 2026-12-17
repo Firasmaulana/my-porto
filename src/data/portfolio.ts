@@ -120,7 +120,7 @@ const portfolioId: PortfolioData = {
     'Magister Teknik Elektro (Spesialisasi Energi Terbarukan)',
   ],
   tagline:
-    'Merancang, mengembangkan, dan menguji instrumen pemantauan lingkungan berpresisi tinggi serta optimasi sistem energi terbarukan berbasis kecerdasan buatan.',
+    'Mengembangkan solusi teknologi di bidang Energi Terbarukan dan Sistem Tertanam — mulai dari optimasi sistem panel surya hingga instrumen pemantauan kualitas udara.',
   contact: {
     phone: '+628112000137',
     whatsappUrl:
@@ -131,7 +131,7 @@ const portfolioId: PortfolioData = {
     linkedinUrl: 'https://www.linkedin.com/in/firasmaulana21',
   },
   summary:
-    'Lulusan Sarjana (S1) Teknik Elektro dengan spesialisasi Sistem Tertanam (Embedded Systems) dan Magister (S2) Teknik Elektro dengan spesialisasi Energi Terbarukan (Renewable Energy), serta Insinyur R&D Sistem Tertanam, Elektronika, dan IoT dengan pengalaman profesional selama 2 tahun dalam merancang, mengembangkan, dan menguji instrumen pemantauan lingkungan berpresisi tinggi. Menguasai arsitektur mikrokontroler 32-bit, pengembangan firmware menggunakan C++17 dan FreeRTOS pada PlatformIO, perancangan skematik dan tata letak PCB kustom (EasyEDA), serta penerapan algoritma kendali lanjut (PID, MPC), Machine Learning, dan PLC. Berpengalaman dalam pengembangan produk AURA+ (AQMS PM), Digital Flow Recorder pada unit High Volume Air Sampler (HVAS), serta prototyping New AQMS dan Personal Air Pump, di samping riset tesis S2 mengenai optimasi Maximum Power Point Tracking (MPPT) pada sistem fotovoltaik berbasis kecerdasan buatan.',
+    'Lulusan Magister (S2) Teknik Elektro spesialisasi Energi Terbarukan dan Sarjana (S1) Teknik Elektro spesialisasi Sistem Tertanam dari Universitas Telkom. Di bidang energi terbarukan dan kelistrikan, saya fokus pada simulasi sistem pembangkit surya (PVSyst), riset tesis S2 untuk optimasi efisiensi daya panel surya (MPPT) pada kondisi lingkungan dinamis, serta pengalaman kerja praktek distribusi tenaga listrik di PT PLN. Di bidang sistem tertanam dan IoT, saya memiliki 2 tahun pengalaman R&D industri dalam merancang perangkat keras elektronik, PCB kustom, dan perangkat lunak tertanam untuk instrumen pemantauan kualitas udara — meliputi AURA+ (AQMS PM), Digital Flow Recorder pada unit HVAS, serta prototipe New AQMS dan Personal Air Pump.',
   stats: [
     {
       value: '2 Tahun',
@@ -154,25 +154,25 @@ const portfolioId: PortfolioData = {
       id: 'aura-plus-aqms-pm',
       title: 'AURA+ — Particulate Air Quality Monitoring System (AQMS PM)',
       codeName: 'SYS-AURA-PM',
-      badge: 'AQMS PM & Weather Station • KLH HTTP Ready',
+      badge: 'Pemantauan Debu & Stasiun Cuaca',
       summary:
-        'Instrumen pemantauan partikulat udara 5 fraksi (PM1.0, PM2.5, PM4.25, PM10, TSP) dan stasiun cuaca RS485 Modbus RTU dengan kalibrasi multi-titik PLIC, telemetri MQTT/KLH, serta aplikasi mobile BLE.',
+        'Perangkat pemantauan kualitas udara berbasis sensor partikulat debu (PM1 hingga TSP) dan stasiun cuaca yang dilengkapi fitur kalibrasi praktis, pencatatan data otomatis, koneksi aplikasi mobile, serta telemetri cloud.',
       description:
-        'Merancang dan mengembangkan arsitektur firmware inti produk AURA+ (AQMS PM) yang menggabungkan pemantauan 5 parameter partikulat optik dan stasiun cuaca industri melalui bus RS485 Modbus RTU, mesin kalibrasi multi-titik real-time (PLIC) terproteksi PIN, logging MicroSD dengan offline buffering, telemetri MQTT & integrasi HTTP KLH, protokol komunikasi aplikasi mobile (BLE + Wi-Fi SoftAP), serta pembaruan firmware OTA terenkripsi.',
+        'Mengembangkan perangkat lunak inti pada produk AURA+ (AQMS PM) untuk memantau konsentrasi partikulat udara dan parameter cuaca secara berkelanjutan. Sistem dirancang agar praktis dioperasikan di lapangan melalui fitur kalibrasi sensor yang mudah diatur, penyimpanan data otomatis, konektivitas aplikasi mobile, pengiriman data ke cloud, serta pembaruan perangkat lunak nirkabel.',
       architectureHighlights: [
-        'Akuisisi paralel multi-drop RS485 Modbus RTU untuk 5 fraksi partikulat (PM1.0, PM2.5, PM4.25, PM10, TSP) dan 10 parameter stasiun cuaca (radiasi surya, UV, angin, curah hujan, suhu, kelembapan, dan tekanan barometrik).',
-        'Mesin kalibrasi multi-titik real-time berbasis Piecewise Linear Interpolation (PLIC) hingga 100 titik per parameter di memori non-volatil (NVS) lengkap dengan autentikasi PIN, lockout pengamanan, dan ekspor tabel CSV.',
-        'Telemetri MQTT ber-checksum CRC-16 dan integrasi pengiriman HTTP KLH dengan antrean offline buffering serta pencatatan log harian MicroSD.',
-        'Integrasi aplikasi mobile melalui BLE dua arah + Wi-Fi SoftAP untuk unduh log & kalibrasi, serta pipeline pembaruan firmware nirkabel terenkripsi (Encrypted Wi-Fi/Cloud OTA).',
+        'Pemantauan 5 parameter partikulat debu (PM1.0, PM2.5, PM4.25, PM10, TSP) secara real-time untuk analisis kualitas udara lingkungan.',
+        'Integrasi stasiun cuaca untuk memantau radiasi surya, indeks UV, kecepatan & arah angin, curah hujan, suhu, kelembapan, serta tekanan udara.',
+        'Mendukung fitur kalibrasi lapangan yang praktis, pencatatan data harian otomatis, serta penyimpanan cadangan saat koneksi internet terputus.',
+        'Pengiriman data otomatis ke server cloud, koneksi langsung ke aplikasi mobile, serta pembaruan perangkat lunak jarak jauh secara nirkabel (OTA).',
       ],
       hardwareSpecs: [
-        { label: 'Core Platform', value: '32-bit Dual-Core MCU + FreeRTOS (C++17)' },
-        { label: 'Sensing Bus', value: 'Multi-Drop RS485 Modbus RTU (5 PM + Weather)' },
-        { label: 'Calibration Engine', value: 'Multi-Point PLIC (100 pts/param, PIN Protected)' },
-        { label: 'Telemetry & OTA', value: 'MQTT CRC-16, KLH HTTP, BLE, Encrypted OTA' },
+        { label: 'Fungsi Utama', value: 'Pemantauan Partikulat Udara (PM1 – TSP)' },
+        { label: 'Parameter Cuaca', value: 'Suhu, Kelembapan, Angin, Hujan, UV & Tekanan' },
+        { label: 'Konektivitas', value: 'Cloud Telemetry, Bluetooth & Wi-Fi' },
+        { label: 'Pemeliharaan', value: 'Kalibrasi Lapangan, Auto-Logging & Wireless OTA' },
       ],
-      techStack: ['AURA+ AQMS PM', 'C++17 / FreeRTOS', 'RS485 Modbus RTU', 'PLIC Calibration', 'MQTT & KLH HTTP', 'BLE & Encrypted OTA'],
-      impact: 'Sistem AQMS PM generasi baru dengan kalibrasi multi-titik, integrasi cuaca, dan konektivitas cloud/mobile lengkap.',
+      techStack: ['AURA+ AQMS PM', 'Embedded Firmware', 'Weather Station', 'Cloud Telemetry', 'Mobile Connectivity', 'Wireless OTA'],
+      impact: 'Instrumen pemantauan partikulat udara dan cuaca terpadu yang siap dioperasikan secara praktis di lapangan.',
     },
     {
       id: 'dfr25-hvas',
@@ -258,8 +258,8 @@ const portfolioId: PortfolioData = {
         {
           title: 'Pengembangan AURA+ (AQMS PM) & Stasiun Cuaca',
           description:
-            'Mengembangkan firmware dan arsitektur sistem produk AQMS PM bernama AURA+ untuk pemantauan 5 fraksi partikulat (PM1.0, PM2.5, PM4.25, PM10, TSP) dan stasiun cuaca melalui RS485 Modbus RTU, lengkap dengan kalibrasi multi-titik PLIC terproteksi PIN, logging MicroSD + offline buffering, telemetri MQTT/HTTP KLH, protokol mobile app (BLE + Wi-Fi SoftAP), serta Wi-Fi/Cloud OTA terenkripsi.',
-          tags: ['AURA+ (AQMS PM)', 'RS485 Modbus RTU', 'PLIC Calibration', 'MQTT & KLH HTTP', 'BLE & OTA'],
+            'Mengembangkan perangkat lunak inti produk AURA+ (AQMS PM) untuk pemantauan partikulat udara (PM1 hingga TSP) dan stasiun cuaca, lengkap dengan fitur kalibrasi lapangan, penyimpanan data otomatis, telemetri cloud, koneksi aplikasi mobile, serta pembaruan perangkat lunak nirkabel.',
+          tags: ['AURA+ (AQMS PM)', 'Weather Station', 'Cloud Telemetry', 'Mobile Connectivity', 'Wireless OTA'],
         },
         {
           title: 'Pengembangan Digital Flow Recorder (DFR25-A0) & HVAS',
@@ -570,7 +570,7 @@ const portfolioEn: PortfolioData = {
     'M.Eng. in Electrical Engineering (Renewable Energy Specialization)',
   ],
   tagline:
-    'Designing, developing, and validating high-precision environmental monitoring instruments and AI-driven renewable energy optimization systems.',
+    'Building practical engineering solutions across Renewable Energy and Embedded Systems — from solar photovoltaic optimization to air quality monitoring instruments.',
   contact: {
     phone: '+628112000137',
     whatsappUrl:
@@ -581,7 +581,7 @@ const portfolioEn: PortfolioData = {
     linkedinUrl: 'https://www.linkedin.com/in/firasmaulana21',
   },
   summary:
-    'Bachelor of Electrical Engineering (Embedded Systems specialization) and Master of Electrical Engineering (Renewable Energy specialization) graduate, as well as an Embedded Systems, Electronics, and IoT R&D Engineer with 2 years of professional experience designing, developing, and testing high-precision environmental monitoring instruments. Proficient in 32-bit microcontroller architectures, C++17 and FreeRTOS firmware development in PlatformIO, custom PCB schematic and layout design (EasyEDA), advanced control algorithms (PID, MPC), Machine Learning, and PLC automation. Experienced in engineering AURA+ (AQMS PM), Digital Flow Recorder for High Volume Air Sampler (HVAS) units, and prototyping New AQMS and Personal Air Pump instruments, alongside Master’s thesis research on AI-based Maximum Power Point Tracking (MPPT) optimization for photovoltaic systems.',
+    'Master of Electrical Engineering graduate specializing in Renewable Energy and Bachelor of Electrical Engineering graduate specializing in Embedded Systems from Telkom University. In renewable energy and power systems, I focus on solar photovoltaic system simulation (PVSyst), Master’s thesis research on PV power efficiency optimization (MPPT) under dynamic weather conditions, and power distribution fieldwork at PT PLN. In embedded systems and IoT, I bring 2 years of industrial R&D experience designing electronic hardware, custom PCBs, and embedded software for environmental monitoring instruments — including AURA+ (AQMS PM), the HVAS Digital Flow Recorder, and prototypes for New AQMS and Personal Air Pump.',
   stats: [
     {
       value: '2 Years',
@@ -604,25 +604,25 @@ const portfolioEn: PortfolioData = {
       id: 'aura-plus-aqms-pm',
       title: 'AURA+ — Particulate Air Quality Monitoring System (AQMS PM)',
       codeName: 'SYS-AURA-PM',
-      badge: 'AQMS PM & Weather Station • KLH HTTP Ready',
+      badge: 'Particulate & Weather Monitoring',
       summary:
-        '5-fraction particulate air quality monitor (PM1.0, PM2.5, PM4.25, PM10, TSP) and RS485 Modbus RTU weather station with PLIC multi-point calibration, MQTT/KLH telemetry, and BLE mobile app protocol.',
+        'Particulate air quality monitoring system (PM1 to TSP) and weather station featuring practical field calibration, automated data logging, mobile app connectivity, and cloud telemetry.',
       description:
-        'Architected and developed the core firmware for AURA+ (AQMS PM), combining 5-channel optical particulate sensing and an industrial weather station over multi-drop RS485 Modbus RTU, PIN-protected real-time multi-point calibration (PLIC), MicroSD daily logging with offline buffering, CRC-16 MQTT telemetry & KLH HTTP integration, bidirectional BLE + Wi-Fi SoftAP mobile app protocol, and encrypted wireless OTA updates.',
+        'Developed the core embedded software for AURA+ (AQMS PM) to continuously monitor airborne particulate levels and environmental weather parameters. Built for reliable field operation with straightforward sensor calibration, automated daily data logging, mobile app integration, cloud telemetry, and wireless software updates.',
       architectureHighlights: [
-        'Multi-drop RS485 Modbus RTU acquisition for 5 particulate fractions (PM1.0, PM2.5, PM4.25, PM10, TSP) and 10 weather parameters (solar radiation, UV index, wind speed/direction, rainfall, temperature, humidity, and barometric pressure).',
-        'Real-time Piecewise Linear Interpolation Calibration (PLIC) engine supporting up to 100 points per parameter stored in non-volatile memory (NVS), protected by PIN authentication, lockout safeguards, and CSV export.',
-        'CRC-16 validated MQTT telemetry and KLH HTTP reporting backed by resilient offline buffering and daily MicroSD CSV data logging.',
-        'Mobile app integration over bidirectional BLE + Wi-Fi SoftAP for log/calibration transfer, paired with encrypted wireless firmware updates (Wi-Fi/Cloud OTA).',
+        'Real-time monitoring of 5 airborne particulate fractions (PM1.0, PM2.5, PM4.25, PM10, TSP) for environmental air quality analysis.',
+        'Integrated weather station measuring solar radiation, UV index, wind speed & direction, rainfall, temperature, humidity, and barometric pressure.',
+        'Supports user-friendly field calibration, automated daily data logging, and resilient offline data backup during network outages.',
+        'Automated cloud data transmission, direct mobile app connectivity, and wireless over-the-air (OTA) software updates.',
       ],
       hardwareSpecs: [
-        { label: 'Core Platform', value: '32-bit Dual-Core MCU + FreeRTOS (C++17)' },
-        { label: 'Sensing Bus', value: 'Multi-Drop RS485 Modbus RTU (5 PM + Weather)' },
-        { label: 'Calibration Engine', value: 'Multi-Point PLIC (100 pts/param, PIN Protected)' },
-        { label: 'Telemetry & OTA', value: 'MQTT CRC-16, KLH HTTP, BLE, Encrypted OTA' },
+        { label: 'Core Function', value: 'Particulate Air Quality Monitoring (PM1 – TSP)' },
+        { label: 'Weather Metrics', value: 'Temp, Humidity, Wind, Rain, UV & Pressure' },
+        { label: 'Connectivity', value: 'Cloud Telemetry, Bluetooth & Wi-Fi' },
+        { label: 'Maintainability', value: 'Field Calibration, Auto-Logging & Wireless OTA' },
       ],
-      techStack: ['AURA+ AQMS PM', 'C++17 / FreeRTOS', 'RS485 Modbus RTU', 'PLIC Calibration', 'MQTT & KLH HTTP', 'BLE & Encrypted OTA'],
-      impact: 'Next-generation AQMS PM platform with multi-point calibration, weather station integration, and full cloud/mobile telemetry.',
+      techStack: ['AURA+ AQMS PM', 'Embedded Firmware', 'Weather Station', 'Cloud Telemetry', 'Mobile Connectivity', 'Wireless OTA'],
+      impact: 'Integrated particulate air quality and weather monitoring instrument designed for practical field deployment.',
     },
     {
       id: 'dfr25-hvas',
@@ -708,8 +708,8 @@ const portfolioEn: PortfolioData = {
         {
           title: 'AURA+ (AQMS PM) & Weather Station Development',
           description:
-            'Engineered the core firmware and system architecture for AURA+ (AQMS PM) monitoring 5 particulate fractions (PM1.0, PM2.5, PM4.25, PM10, TSP) and weather station parameters via RS485 Modbus RTU, featuring PIN-protected PLIC multi-point calibration, MicroSD logging + offline buffering, MQTT/KLH HTTP telemetry, BLE + Wi-Fi SoftAP mobile app protocol, and encrypted OTA updates.',
-          tags: ['AURA+ (AQMS PM)', 'RS485 Modbus RTU', 'PLIC Calibration', 'MQTT & KLH HTTP', 'BLE & OTA'],
+            'Developed the core embedded software for AURA+ (AQMS PM) monitoring airborne particulate levels (PM1 to TSP) and weather station parameters, complete with practical field calibration, automated data logging, cloud telemetry, mobile app connectivity, and wireless software updates.',
+          tags: ['AURA+ (AQMS PM)', 'Weather Station', 'Cloud Telemetry', 'Mobile Connectivity', 'Wireless OTA'],
         },
         {
           title: 'Digital Flow Recorder (DFR25-A0) & HVAS Development',
