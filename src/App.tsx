@@ -422,9 +422,12 @@ export const App: React.FC = () => {
               data-cursor={ui.cursorHome}
               className="cbd-char-trigger inline-flex items-center gap-2.5 font-display font-bold text-sm sm:text-base tracking-tight shrink-0"
             >
-              <span
-                className="w-2.5 h-2.5 rounded-sm shrink-0"
-                style={{ backgroundColor: 'var(--brand-accent)' }}
+              <img
+                src="/favicon.svg"
+                alt=""
+                width={26}
+                height={26}
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg shrink-0 shadow-sm"
                 aria-hidden="true"
               />
               <RollingChars text="Firas Maulana" />
