@@ -25,7 +25,6 @@ import {
 import {
   CodyPillButton,
   CodyPillLink,
-  InteractiveEmblemBadge,
 } from './CodyPrimitives';
 import { PageId } from '../pages/types';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -410,16 +409,6 @@ export const InteractivePortraitHero: React.FC<InteractivePortraitHeroProps> = (
                   <span>{heroUi.zoomPhotoLabel}</span>
                 </span>
               </button>
-
-              {/* Scroll-Rotating Circular Seal overlapping bottom-left of Portrait (Cody Brown inspired) */}
-              <div className="no-print absolute bottom-3 -left-4 sm:-left-10 z-30">
-                <InteractiveEmblemBadge
-                  ringText={heroUi.emblemRingText}
-                  centerLabel="R&D"
-                  ariaLabel={heroUi.emblemAria}
-                  onClick={() => onNavigate('proyek')}
-                />
-              </div>
             </div>
           </div>
 

@@ -131,7 +131,7 @@ const portfolioId: PortfolioData = {
     linkedinUrl: 'https://www.linkedin.com/in/firasmaulana21',
   },
   summary:
-    'Lulusan Sarjana (S1) Teknik Elektro dengan spesialisasi Sistem Tertanam (Embedded Systems) dan Magister (S2) Teknik Elektro dengan spesialisasi Energi Terbarukan (Renewable Energy), serta Insinyur R&D Sistem Tertanam, Elektronika, dan IoT dengan pengalaman profesional selama 2 tahun dalam merancang, mengembangkan, dan menguji instrumen pemantauan lingkungan berpresisi tinggi. Menguasai arsitektur mikrokontroler 32-bit, pengembangan firmware menggunakan C++17 dan FreeRTOS pada PlatformIO, perancangan skematik dan tata letak PCB kustom (EasyEDA), serta penerapan algoritma kendali lanjut (PID, MPC), Machine Learning, dan PLC. Berpengalaman dalam pengembangan teknis perangkat keras dan firmware untuk unit High Volume Air Sampler (HVAS) dan Air Quality Monitoring System (AQMS) tersertifikasi KLH, serta riset optimasi Maximum Power Point Tracking (MPPT) pada sistem fotovoltaik berbasis kecerdasan buatan dan simulasi sistem energi menggunakan PVSyst.',
+    'Lulusan Sarjana (S1) Teknik Elektro dengan spesialisasi Sistem Tertanam (Embedded Systems) dan Magister (S2) Teknik Elektro dengan spesialisasi Energi Terbarukan (Renewable Energy), serta Insinyur R&D Sistem Tertanam, Elektronika, dan IoT dengan pengalaman profesional selama 2 tahun dalam merancang, mengembangkan, dan menguji instrumen pemantauan lingkungan berpresisi tinggi. Menguasai arsitektur mikrokontroler 32-bit, pengembangan firmware menggunakan C++17 dan FreeRTOS pada PlatformIO, perancangan skematik dan tata letak PCB kustom (EasyEDA), serta penerapan algoritma kendali lanjut (PID, MPC), Machine Learning, dan PLC. Berpengalaman dalam pengembangan produk AURA+ (AQMS PM), Digital Flow Recorder pada unit High Volume Air Sampler (HVAS), serta prototyping New AQMS dan Personal Air Pump, di samping riset tesis S2 mengenai optimasi Maximum Power Point Tracking (MPPT) pada sistem fotovoltaik berbasis kecerdasan buatan.',
   stats: [
     {
       value: '2 Tahun',
@@ -151,28 +151,28 @@ const portfolioId: PortfolioData = {
   ],
   featuredProjects: [
     {
-      id: 'aqms-klh',
-      title: 'Air Quality Monitoring System (AQMS) & AirScanner Pro',
-      codeName: 'SYS-AQMS-KLH25',
-      badge: 'Tersertifikasi KLH (Agustus 2025)',
+      id: 'aura-plus-aqms-pm',
+      title: 'AURA+ — Particulate Air Quality Monitoring System (AQMS PM)',
+      codeName: 'SYS-AURA-PM',
+      badge: 'AQMS PM & Weather Station • KLH HTTP Ready',
       summary:
-        'Sistem elektronika, integrasi modul multi-gas, pelacakan GPS, manajemen daya baterai, dan telemetri MQTT untuk AirScanner Pro & Portable AQMS.',
+        'Instrumen pemantauan partikulat udara 5 fraksi (PM1.0, PM2.5, PM4.25, PM10, TSP) dan stasiun cuaca RS485 Modbus RTU dengan kalibrasi multi-titik PLIC, telemetri MQTT/KLH, serta aplikasi mobile BLE.',
       description:
-        'Merancang sistem elektronika, integrasi modul multi-gas, pelacakan lokasi GPS, manajemen daya baterai presisi, serta komunikasi telemetri MQTT pada perangkat pemantauan kualitas udara (termasuk unit AirScanner Pro dan Portable AQMS) yang telah lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
+        'Merancang dan mengembangkan arsitektur firmware inti produk AURA+ (AQMS PM) yang menggabungkan pemantauan 5 parameter partikulat optik dan stasiun cuaca industri melalui bus RS485 Modbus RTU, mesin kalibrasi multi-titik real-time (PLIC) terproteksi PIN, logging MicroSD dengan offline buffering, telemetri MQTT & integrasi HTTP KLH, protokol komunikasi aplikasi mobile (BLE + Wi-Fi SoftAP), serta pembaruan firmware OTA terenkripsi.',
       architectureHighlights: [
-        'Pengembangan firmware pada mikrokontroler 32-bit menggunakan antarmuka grafis LVGL.',
-        'Integrasi modul multi-gas, sensor partikulat optik laser (PM1, PM2.5, PM10, TSP), dan sensor lingkungan (suhu, kelembapan & tekanan) pada Portable Weather Station (AWS).',
-        'Komunikasi telemetri MQTT real-time dengan pelacakan lokasi GPS, manajemen daya baterai presisi, serta pemantauan arus & daya terintegrasi.',
-        'Lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
+        'Akuisisi paralel multi-drop RS485 Modbus RTU untuk 5 fraksi partikulat (PM1.0, PM2.5, PM4.25, PM10, TSP) dan 10 parameter stasiun cuaca (radiasi surya, UV, angin, curah hujan, suhu, kelembapan, dan tekanan barometrik).',
+        'Mesin kalibrasi multi-titik real-time berbasis Piecewise Linear Interpolation (PLIC) hingga 100 titik per parameter di memori non-volatil (NVS) lengkap dengan autentikasi PIN, lockout pengamanan, dan ekspor tabel CSV.',
+        'Telemetri MQTT ber-checksum CRC-16 dan integrasi pengiriman HTTP KLH dengan antrean offline buffering serta pencatatan log harian MicroSD.',
+        'Integrasi aplikasi mobile melalui BLE dua arah + Wi-Fi SoftAP untuk unduh log & kalibrasi, serta pipeline pembaruan firmware nirkabel terenkripsi (Encrypted Wi-Fi/Cloud OTA).',
       ],
       hardwareSpecs: [
-        { label: 'Core MCU', value: '32-bit Dual-Core Microcontroller' },
-        { label: 'RTOS & GUI', value: 'FreeRTOS + LVGL GUI (C++17)' },
-        { label: 'Sensors', value: 'Multi-gas, Laser PM (1/2.5/10/TSP), Env.' },
-        { label: 'Power & Telemetry', value: 'Battery Fuel Gauge, PMIC, MQTT, GPS' },
+        { label: 'Core Platform', value: '32-bit Dual-Core MCU + FreeRTOS (C++17)' },
+        { label: 'Sensing Bus', value: 'Multi-Drop RS485 Modbus RTU (5 PM + Weather)' },
+        { label: 'Calibration Engine', value: 'Multi-Point PLIC (100 pts/param, PIN Protected)' },
+        { label: 'Telemetry & OTA', value: 'MQTT CRC-16, KLH HTTP, BLE, Encrypted OTA' },
       ],
-      techStack: ['32-bit MCU', 'C++17', 'FreeRTOS', 'LVGL GUI', 'MQTT', 'Power Management', 'Multi-Gas'],
-      impact: 'Lulus Uji Sertifikasi Konektivitas Resmi KLH RI (Agustus 2025).',
+      techStack: ['AURA+ AQMS PM', 'C++17 / FreeRTOS', 'RS485 Modbus RTU', 'PLIC Calibration', 'MQTT & KLH HTTP', 'BLE & Encrypted OTA'],
+      impact: 'Sistem AQMS PM generasi baru dengan kalibrasi multi-titik, integrasi cuaca, dan konektivitas cloud/mobile lengkap.',
     },
     {
       id: 'dfr25-hvas',
@@ -182,69 +182,69 @@ const portfolioId: PortfolioData = {
       summary:
         'Perancangan perangkat keras elektronika, desain skematik & layout PCB kustom, serta pemrograman firmware Digital Flow Recorder pada unit HVAS.',
       description:
-        'Merancang perangkat keras elektronika, membuat desain skematik dan tata letak PCB kustom, serta memprogram firmware untuk instrumen Digital Flow Recorder (DFR25-A0) pada unit High Volume Air Sampler (HVAS).',
+        'Merancang perangkat keras elektronika, membuat desain skematik dan tata letak PCB kustom, serta memprogram firmware dan antarmuka grafis LVGL untuk instrumen Digital Flow Recorder (DFR25-A0) pada unit High Volume Air Sampler (HVAS).',
       architectureHighlights: [
         'Desain skematik dan tata letak PCB kustom menggunakan EasyEDA serta perakitan prototipe komponen SMD.',
-        'Integrasi sensor aliran tekanan diferensial presisi tinggi untuk pencatatan laju aliran udara digital.',
-        'Pemrograman firmware real-time dan kalibrasi pembacaan sensor aliran serta pencatatan waktu nyata (RTC) presisi tinggi.',
+        'Integrasi sensor aliran tekanan diferensial presisi tinggi untuk pencatatan laju aliran udara digital secara real-time.',
+        'Pemrograman firmware real-time, antarmuka layar sentuh LVGL, kalibrasi pembacaan sensor aliran, serta pencatatan waktu nyata (RTC) presisi tinggi.',
         'Debugging perangkat keras dan firmware serta kolaborasi lintas divisi mekanikal (CAD/3D Printing) dan perakitan.',
       ],
       hardwareSpecs: [
         { label: 'Instrument ID', value: 'Digital Flow Recorder (DFR25-A0) & HVAS' },
         { label: 'Flow Sensing', value: 'Differential Pressure Airflow Sensor' },
-        { label: 'Timekeeping', value: 'High-Precision Industrial RTC' },
+        { label: 'GUI & Timekeeping', value: 'LVGL Touchscreen GUI + Industrial RTC' },
         { label: 'PCB & Assembly', value: 'Custom PCB Layout (EasyEDA) & SMD' },
       ],
-      techStack: ['Embedded C++', 'EasyEDA PCB', 'Airflow Sensing', 'Industrial RTC', 'SMD Prototyping', 'GitHub Actions'],
+      techStack: ['Embedded C++', 'EasyEDA PCB', 'LVGL GUI', 'Airflow Sensing', 'Industrial RTC', 'SMD Prototyping'],
       impact: 'Instrumen Digital Flow Recorder (DFR25-A0) terintegrasi penuh pada unit HVAS.',
     },
     {
-      id: 'personal-air-pump',
-      title: 'Rekayasa Instrumen Personal Air Pump Presisi Tinggi',
-      codeName: 'CTRL-PUMP-PID',
-      badge: 'Closed-Loop PID + Encrypted OTA',
+      id: 'proto-new-aqms',
+      title: 'Prototipe New AQMS & Portable Weather Station',
+      codeName: 'PROTO-NEW-AQMS',
+      badge: 'Prototipe AQMS Generasi Baru',
       summary:
-        'Sistem kendali aliran udara closed-loop berbasis PID, akuisisi sinyal analog 16-bit presisi tinggi, indikator peringatan audio, dan Wi-Fi/BLE OTA terenkripsi.',
+        'Prototyping perangkat pemantauan kualitas udara & stasiun cuaca generasi baru dengan antarmuka layar sentuh LVGL, GPS, manajemen daya baterai, dan telemetri MQTT.',
       description:
-        'Mengembangkan sistem kendali aliran udara closed-loop berbasis algoritma PID, pembacaan sensor analog presisi tinggi menggunakan ADC 16-bit eksternal, sistem indikator peringatan audio terintegrasi, desain PCB pengisian daya kustom, serta fitur pembaruan firmware nirkabel (Wi-Fi/BLE OTA) terenkripsi.',
+        'Mengembangkan prototipe perangkat New AQMS (Next-Gen Air Quality Monitoring System) beserta dashboard antarmuka grafis layar sentuh LVGL, mengintegrasikan sensor parameter lingkungan dan cuaca portabel, pelacakan lokasi GPS, manajemen daya baterai, serta komunikasi telemetri MQTT.',
       architectureHighlights: [
-        'Algoritma kendali aliran udara closed-loop berbasis PID untuk menjaga kestabilan laju aliran hisap.',
+        'Prototyping antarmuka grafis layar sentuh LVGL real-time untuk pemantauan parameter kualitas udara dan cuaca (cahaya, UV, angin, curah hujan, tekanan, suhu & kelembapan).',
+        'Integrasi modul sensor lingkungan multi-parameter dan akuisisi data terstruktur berbasis FreeRTOS.',
+        'Implementasi pelacakan lokasi GPS, manajemen pengisian & pemantauan daya baterai presisi, serta pemantauan konsumsi arus.',
+        'Pengujian arsitektur telemetri MQTT dan koordinasi desain mekanikal enclosure untuk iterasi prototipe lapangan.',
+      ],
+      hardwareSpecs: [
+        { label: 'Core Architecture', value: '32-bit Microcontroller + FreeRTOS' },
+        { label: 'Display & UI', value: 'LVGL Embedded Touchscreen Dashboard' },
+        { label: 'Sensing Suite', value: 'Air Quality & Portable Weather Sensors' },
+        { label: 'Power & Connectivity', value: 'Battery Management, GPS, MQTT Telemetry' },
+      ],
+      techStack: ['New AQMS Prototype', 'C++17', 'FreeRTOS', 'LVGL GUI', 'Weather Station', 'MQTT & GPS'],
+      impact: 'Prototipe fungsional AQMS & Weather Station generasi baru siap evaluasi integrasi lapangan.',
+    },
+    {
+      id: 'personal-air-pump',
+      title: 'Prototipe Instrumen Personal Air Pump Presisi Tinggi',
+      codeName: 'PROTO-PUMP-PID',
+      badge: 'Prototipe Closed-Loop PID + OTA',
+      summary:
+        'Prototyping sistem kendali aliran udara closed-loop berbasis PID, akuisisi sinyal analog 16-bit presisi tinggi, indikator peringatan audio, dan Wi-Fi/BLE OTA terenkripsi.',
+      description:
+        'Mengembangkan prototipe instrumen Personal Air Pump dengan sistem kendali aliran udara closed-loop berbasis algoritma PID, pembacaan sensor analog presisi tinggi menggunakan ADC 16-bit eksternal, layar sentuh pengaturan flow setpoint, sistem indikator peringatan audio terintegrasi, desain PCB pengisian daya kustom, serta fitur pembaruan firmware nirkabel (Wi-Fi/BLE OTA) terenkripsi.',
+      architectureHighlights: [
+        'Algoritma kendali aliran udara closed-loop berbasis PID untuk menjaga kestabilan laju aliran hisap pada berbagai beban filter.',
         'Pembacaan sensor analog presisi tinggi menggunakan ADC eksternal 16-bit dan modul pemantauan daya.',
-        'Sistem indikator peringatan audio terintegrasi serta perancangan PCB pengisian daya baterai kustom.',
+        'Antarmuka layar sentuh untuk pengaturan flow setpoint, sistem indikator peringatan audio terintegrasi, serta desain PCB pengisian daya baterai kustom.',
         'Fitur pembaruan firmware nirkabel (Wi-Fi/BLE Over-The-Air) terenkripsi dan automasi rilis kode melalui GitHub Actions.',
       ],
       hardwareSpecs: [
         { label: 'Control Loop', value: 'Closed-Loop PID Algorithm' },
         { label: 'Analog Front-End', value: 'High-Precision 16-bit External ADC' },
-        { label: 'Audio & Power', value: 'Audio Alert Codec + Custom Charger PCB' },
+        { label: 'Audio & Power', value: 'Audio Alert System + Custom Charger PCB' },
         { label: 'Firmware Update', value: 'Encrypted Wi-Fi / BLE OTA' },
       ],
-      techStack: ['PID Control', '16-bit Precision ADC', 'Audio Alert System', 'Encrypted OTA', 'BLE / Wi-Fi', 'GitHub Actions'],
-      impact: 'Kendali aliran presisi tinggi dengan dukungan pembaruan firmware nirkabel terenkripsi.',
-    },
-    {
-      id: 'hybrid-bo-drl-mppt',
-      title: 'Hybrid Bayesian Optimization & Deep Reinforcement Learning MPPT',
-      codeName: 'RE-PV-MPPT26',
-      badge: 'Emitor: Jurnal Teknik Elektro (Juli 2026)',
-      summary:
-        'Optimasi cerdas pelacakan titik daya maksimum (MPPT) pada sistem fotovoltaik (PV) di bawah kondisi lingkungan dinamis.',
-      description:
-        'Riset Tesis Magister (S2) Teknik Elektro Spesialisasi Energi Terbarukan Universitas Telkom dan publikasi jurnal ilmiah pada Emitor: Jurnal Teknik Elektro — Vol. 26, No. 2 (Juli 2026) mengenai penggabungan Bayesian Optimization (BO) dan Deep Reinforcement Learning (DRL) untuk meningkatkan kinerja MPPT pada sistem PV.',
-      architectureHighlights: [
-        'Kombinasi Bayesian Optimization (BO) dan Deep Reinforcement Learning (DRL) untuk pelacakan titik daya maksimum (MPPT) sistem fotovoltaik.',
-        'Tanggap cepat terhadap perubahan iradiasi dinamis dan kondisi bayangan parsial (partial shading).',
-        'Integrasi simulasi sistem energi menggunakan PVSyst serta pipeline Machine Learning dari data processing hingga deployment.',
-        'Dipublikasikan pada Emitor: Jurnal Teknik Elektro — Vol. 26, No. 2 (Juli 2026).',
-      ],
-      hardwareSpecs: [
-        { label: 'Specialization', value: 'Energi Terbarukan (Renewable Energy)' },
-        { label: 'Algorithm', value: 'Hybrid Bayesian Optimization + DRL' },
-        { label: 'Simulation & Power', value: 'PVSyst & Dynamic MPPT PV Control' },
-        { label: 'Journal Venue', value: 'Emitor: Jurnal Teknik Elektro Vol. 26 No. 2' },
-      ],
-      techStack: ['Renewable Energy', 'MPPT PV', 'Bayesian Optimization', 'Deep Reinforcement Learning', 'PVSyst'],
-      impact: 'Tesis Magister Energi Terbarukan (IPK 3.60) & Publikasi Emitor Vol. 26 No. 2 (Juli 2026).',
+      techStack: ['PID Control', '16-bit Precision ADC', 'LVGL Setpoint UI', 'Encrypted OTA', 'BLE / Wi-Fi', 'GitHub Actions'],
+      impact: 'Prototipe Personal Air Pump dengan kendali aliran presisi tinggi dan pembaruan firmware terenkripsi.',
     },
   ],
   experiences: [
@@ -256,28 +256,28 @@ const portfolioId: PortfolioData = {
       type: 'fulltime',
       highlights: [
         {
+          title: 'Pengembangan AURA+ (AQMS PM) & Stasiun Cuaca',
+          description:
+            'Mengembangkan firmware dan arsitektur sistem produk AQMS PM bernama AURA+ untuk pemantauan 5 fraksi partikulat (PM1.0, PM2.5, PM4.25, PM10, TSP) dan stasiun cuaca melalui RS485 Modbus RTU, lengkap dengan kalibrasi multi-titik PLIC terproteksi PIN, logging MicroSD + offline buffering, telemetri MQTT/HTTP KLH, protokol mobile app (BLE + Wi-Fi SoftAP), serta Wi-Fi/Cloud OTA terenkripsi.',
+          tags: ['AURA+ (AQMS PM)', 'RS485 Modbus RTU', 'PLIC Calibration', 'MQTT & KLH HTTP', 'BLE & OTA'],
+        },
+        {
           title: 'Pengembangan Digital Flow Recorder (DFR25-A0) & HVAS',
           description:
-            'Merancang perangkat keras elektronika, membuat desain skematik dan tata letak PCB kustom, serta memprogram firmware untuk instrumen Digital Flow Recorder pada unit High Volume Air Sampler (HVAS).',
-          tags: ['DFR25-A0', 'HVAS', 'Custom PCB (EasyEDA)', 'Embedded Firmware'],
+            'Merancang perangkat keras elektronika, membuat desain skematik dan tata letak PCB kustom, serta memprogram firmware dan antarmuka layar sentuh LVGL untuk instrumen Digital Flow Recorder pada unit High Volume Air Sampler (HVAS).',
+          tags: ['DFR25-A0', 'HVAS', 'Custom PCB (EasyEDA)', 'LVGL GUI'],
         },
         {
-          title: 'Pengembangan Air Quality Monitoring System (AQMS)',
+          title: 'Prototyping New AQMS & Portable Weather Station',
           description:
-            'Merancang sistem elektronika, integrasi modul multi-gas, pelacakan lokasi GPS, manajemen daya baterai presisi, serta komunikasi telemetri MQTT pada perangkat pemantauan kualitas udara (termasuk unit AirScanner Pro dan Portable AQMS) yang telah lulus uji sertifikasi konektivitas Kementerian Lingkungan Hidup dan Kehutanan (KLH) pada Agustus 2025.',
-          tags: ['AQMS', 'Sertifikasi KLH', 'Multi-Gas', 'MQTT', 'Battery Management', 'GPS'],
+            'Mengembangkan prototipe New AQMS dengan antarmuka grafis layar sentuh LVGL, mengintegrasikan sensor lingkungan & cuaca portabel (cahaya, UV, angin, curah hujan, suhu, kelembapan, tekanan), pelacakan GPS, manajemen daya baterai, serta komunikasi telemetri MQTT.',
+          tags: ['New AQMS Prototype', 'LVGL GUI', 'Weather Station', 'Power Management', 'MQTT & GPS'],
         },
         {
-          title: 'Rekayasa Instrumen Personal Air Pump',
+          title: 'Prototyping Instrumen Personal Air Pump',
           description:
-            'Mengembangkan sistem kendali aliran udara closed-loop berbasis algoritma PID, pembacaan sensor analog presisi tinggi menggunakan ADC 16-bit eksternal, sistem indikator peringatan audio terintegrasi, desain PCB pengisian daya kustom, serta fitur pembaruan firmware nirkabel (Wi-Fi/BLE OTA) terenkripsi.',
-          tags: ['PID Control', '16-bit Precision ADC', 'Audio Alert System', 'Encrypted OTA'],
-        },
-        {
-          title: 'Integrasi Sensor & Antarmuka Grafis (GUI)',
-          description:
-            'Mengembangkan firmware pada mikrokontroler 32-bit menggunakan antarmuka grafis LVGL, serta mengintegrasikan sensor partikulat optik laser (PM1, PM2.5, PM10, TSP), sensor aliran tekanan diferensial, modul pemantau arus & daya presisi, manajemen daya (PMIC), dan sensor lingkungan (suhu, kelembapan & tekanan) untuk perangkat Portable Weather Station (AWS).',
-          tags: ['32-bit MCU', 'LVGL GUI', 'Differential Flow Sensor', 'Power Monitoring', 'PMIC', 'Environmental Sensors'],
+            'Mengembangkan prototipe sistem kendali aliran udara closed-loop berbasis algoritma PID, pembacaan sensor analog presisi tinggi menggunakan ADC 16-bit eksternal, indikator peringatan audio terintegrasi, desain PCB pengisian daya kustom, serta fitur pembaruan firmware nirkabel (Wi-Fi/BLE OTA) terenkripsi.',
+          tags: ['Personal Air Pump', 'PID Control', '16-bit Precision ADC', 'Encrypted OTA'],
         },
         {
           title: 'Pengujian & Kolaborasi Tim R&D',
@@ -581,7 +581,7 @@ const portfolioEn: PortfolioData = {
     linkedinUrl: 'https://www.linkedin.com/in/firasmaulana21',
   },
   summary:
-    'Bachelor of Electrical Engineering (Embedded Systems specialization) and Master of Electrical Engineering (Renewable Energy specialization) graduate, as well as an Embedded Systems, Electronics, and IoT R&D Engineer with 2 years of professional experience designing, developing, and testing high-precision environmental monitoring instruments. Proficient in 32-bit microcontroller architectures, C++17 and FreeRTOS firmware development in PlatformIO, custom PCB schematic and layout design (EasyEDA), advanced control algorithms (PID, MPC), Machine Learning, and PLC automation. Experienced in engineering hardware and firmware for High Volume Air Sampler (HVAS) units and KLH-certified Air Quality Monitoring Systems (AQMS), alongside AI-based Maximum Power Point Tracking (MPPT) optimization for photovoltaic systems and PVSyst energy simulations.',
+    'Bachelor of Electrical Engineering (Embedded Systems specialization) and Master of Electrical Engineering (Renewable Energy specialization) graduate, as well as an Embedded Systems, Electronics, and IoT R&D Engineer with 2 years of professional experience designing, developing, and testing high-precision environmental monitoring instruments. Proficient in 32-bit microcontroller architectures, C++17 and FreeRTOS firmware development in PlatformIO, custom PCB schematic and layout design (EasyEDA), advanced control algorithms (PID, MPC), Machine Learning, and PLC automation. Experienced in engineering AURA+ (AQMS PM), Digital Flow Recorder for High Volume Air Sampler (HVAS) units, and prototyping New AQMS and Personal Air Pump instruments, alongside Master’s thesis research on AI-based Maximum Power Point Tracking (MPPT) optimization for photovoltaic systems.',
   stats: [
     {
       value: '2 Years',
@@ -601,28 +601,28 @@ const portfolioEn: PortfolioData = {
   ],
   featuredProjects: [
     {
-      id: 'aqms-klh',
-      title: 'Air Quality Monitoring System (AQMS) & AirScanner Pro',
-      codeName: 'SYS-AQMS-KLH25',
-      badge: 'KLH Certified (August 2025)',
+      id: 'aura-plus-aqms-pm',
+      title: 'AURA+ — Particulate Air Quality Monitoring System (AQMS PM)',
+      codeName: 'SYS-AURA-PM',
+      badge: 'AQMS PM & Weather Station • KLH HTTP Ready',
       summary:
-        'Electronics architecture, multi-gas module integration, GPS tracking, precision battery management, and MQTT telemetry for AirScanner Pro & Portable AQMS.',
+        '5-fraction particulate air quality monitor (PM1.0, PM2.5, PM4.25, PM10, TSP) and RS485 Modbus RTU weather station with PLIC multi-point calibration, MQTT/KLH telemetry, and BLE mobile app protocol.',
       description:
-        'Designed the electronics hardware, multi-gas sensor integration, GPS location tracking, precision battery management, and MQTT telemetry communication for air quality monitoring units (including AirScanner Pro and Portable AQMS), successfully passing official connectivity certification by Indonesia’s Ministry of Environment and Forestry (KLH) in August 2025.',
+        'Architected and developed the core firmware for AURA+ (AQMS PM), combining 5-channel optical particulate sensing and an industrial weather station over multi-drop RS485 Modbus RTU, PIN-protected real-time multi-point calibration (PLIC), MicroSD daily logging with offline buffering, CRC-16 MQTT telemetry & KLH HTTP integration, bidirectional BLE + Wi-Fi SoftAP mobile app protocol, and encrypted wireless OTA updates.',
       architectureHighlights: [
-        'Developed 32-bit microcontroller firmware featuring responsive LVGL embedded graphical user interfaces.',
-        'Integrated multi-gas modules, optical laser particulate sensors (PM1, PM2.5, PM10, TSP), and environmental sensors (temperature, humidity, pressure) for Portable Weather Stations (AWS).',
-        'Implemented real-time MQTT telemetry with GPS tracking, precision battery fuel-gauge management, and integrated current/power monitoring.',
-        'Passed official connectivity certification testing by the Ministry of Environment and Forestry (KLH) in August 2025.',
+        'Multi-drop RS485 Modbus RTU acquisition for 5 particulate fractions (PM1.0, PM2.5, PM4.25, PM10, TSP) and 10 weather parameters (solar radiation, UV index, wind speed/direction, rainfall, temperature, humidity, and barometric pressure).',
+        'Real-time Piecewise Linear Interpolation Calibration (PLIC) engine supporting up to 100 points per parameter stored in non-volatile memory (NVS), protected by PIN authentication, lockout safeguards, and CSV export.',
+        'CRC-16 validated MQTT telemetry and KLH HTTP reporting backed by resilient offline buffering and daily MicroSD CSV data logging.',
+        'Mobile app integration over bidirectional BLE + Wi-Fi SoftAP for log/calibration transfer, paired with encrypted wireless firmware updates (Wi-Fi/Cloud OTA).',
       ],
       hardwareSpecs: [
-        { label: 'Core MCU', value: '32-bit Dual-Core Microcontroller' },
-        { label: 'RTOS & GUI', value: 'FreeRTOS + LVGL GUI (C++17)' },
-        { label: 'Sensors', value: 'Multi-gas, Laser PM (1/2.5/10/TSP), Env.' },
-        { label: 'Power & Telemetry', value: 'Battery Fuel Gauge, PMIC, MQTT, GPS' },
+        { label: 'Core Platform', value: '32-bit Dual-Core MCU + FreeRTOS (C++17)' },
+        { label: 'Sensing Bus', value: 'Multi-Drop RS485 Modbus RTU (5 PM + Weather)' },
+        { label: 'Calibration Engine', value: 'Multi-Point PLIC (100 pts/param, PIN Protected)' },
+        { label: 'Telemetry & OTA', value: 'MQTT CRC-16, KLH HTTP, BLE, Encrypted OTA' },
       ],
-      techStack: ['32-bit MCU', 'C++17', 'FreeRTOS', 'LVGL GUI', 'MQTT', 'Power Management', 'Multi-Gas'],
-      impact: 'Officially Certified for Connectivity by Ministry of Environment (KLH RI, Aug 2025).',
+      techStack: ['AURA+ AQMS PM', 'C++17 / FreeRTOS', 'RS485 Modbus RTU', 'PLIC Calibration', 'MQTT & KLH HTTP', 'BLE & Encrypted OTA'],
+      impact: 'Next-generation AQMS PM platform with multi-point calibration, weather station integration, and full cloud/mobile telemetry.',
     },
     {
       id: 'dfr25-hvas',
@@ -632,69 +632,69 @@ const portfolioEn: PortfolioData = {
       summary:
         'Electronics hardware engineering, custom PCB schematic & layout design, and embedded firmware for the HVAS Digital Flow Recorder.',
       description:
-        'Designed the electronics hardware, created custom PCB schematics and layouts, and programmed real-time firmware for the Digital Flow Recorder (DFR25-A0) instrument integrated into High Volume Air Sampler (HVAS) units.',
+        'Designed the electronics hardware, created custom PCB schematics and layouts, and programmed real-time firmware and LVGL touchscreen UI for the Digital Flow Recorder (DFR25-A0) instrument integrated into High Volume Air Sampler (HVAS) units.',
       architectureHighlights: [
         'Authored custom PCB schematics and layouts using EasyEDA and carried out SMD prototype assembly.',
-        'Integrated high-precision differential pressure airflow sensors for accurate digital volumetric flow logging.',
-        'Programmed real-time firmware, sensor calibration routines, and high-precision industrial Real-Time Clock (RTC) timestamping.',
+        'Integrated high-precision differential pressure airflow sensors for accurate real-time digital volumetric flow logging.',
+        'Programmed real-time firmware, LVGL touchscreen interface, sensor calibration routines, and high-precision industrial RTC timestamping.',
         'Executed hardware/firmware debugging while collaborating with mechanical (CAD/3D Printing) and assembly teams.',
       ],
       hardwareSpecs: [
         { label: 'Instrument ID', value: 'Digital Flow Recorder (DFR25-A0) & HVAS' },
         { label: 'Flow Sensing', value: 'Differential Pressure Airflow Sensor' },
-        { label: 'Timekeeping', value: 'High-Precision Industrial RTC' },
+        { label: 'GUI & Timekeeping', value: 'LVGL Touchscreen GUI + Industrial RTC' },
         { label: 'PCB & Assembly', value: 'Custom PCB Layout (EasyEDA) & SMD' },
       ],
-      techStack: ['Embedded C++', 'EasyEDA PCB', 'Airflow Sensing', 'Industrial RTC', 'SMD Prototyping', 'GitHub Actions'],
+      techStack: ['Embedded C++', 'EasyEDA PCB', 'LVGL GUI', 'Airflow Sensing', 'Industrial RTC', 'SMD Prototyping'],
       impact: 'Digital Flow Recorder (DFR25-A0) fully integrated into commercial HVAS units.',
     },
     {
-      id: 'personal-air-pump',
-      title: 'High-Precision Personal Air Pump Instrument',
-      codeName: 'CTRL-PUMP-PID',
-      badge: 'Closed-Loop PID + Encrypted OTA',
+      id: 'proto-new-aqms',
+      title: 'New AQMS & Portable Weather Station Prototype',
+      codeName: 'PROTO-NEW-AQMS',
+      badge: 'Next-Gen AQMS Prototype',
       summary:
-        'Closed-loop PID airflow control, high-precision 16-bit analog acquisition, audio alert system, custom charger PCB, and encrypted Wi-Fi/BLE OTA.',
+        'Prototyping a next-generation air quality & weather monitoring instrument featuring an LVGL touchscreen UI, GPS tracking, precision battery management, and MQTT telemetry.',
       description:
-        'Engineered a closed-loop PID airflow regulation system, high-precision 16-bit external ADC analog sensing, an integrated audio warning indicator system, custom battery charging PCB, and encrypted wireless firmware update pipeline (Wi-Fi/BLE OTA).',
+        'Developed the next-generation New AQMS prototype and its real-time LVGL touchscreen graphical dashboard, integrating portable weather and environmental sensor suites, GPS tracking, precision battery management, and MQTT telemetry.',
+      architectureHighlights: [
+        'Prototyped a responsive LVGL touchscreen dashboard displaying live air quality and weather parameters (light, UV, wind, rainfall, pressure, temperature & humidity).',
+        'Integrated multi-parameter environmental sensing pipelines running deterministically on FreeRTOS.',
+        'Implemented GPS location tracking, battery charge/fuel-gauge management, and integrated current monitoring.',
+        'Validated MQTT telemetry streams and coordinated enclosure ergonomics with the mechanical team for field prototype iterations.',
+      ],
+      hardwareSpecs: [
+        { label: 'Core Architecture', value: '32-bit Microcontroller + FreeRTOS' },
+        { label: 'Display & UI', value: 'LVGL Embedded Touchscreen Dashboard' },
+        { label: 'Sensing Suite', value: 'Air Quality & Portable Weather Sensors' },
+        { label: 'Power & Connectivity', value: 'Battery Management, GPS, MQTT Telemetry' },
+      ],
+      techStack: ['New AQMS Prototype', 'C++17', 'FreeRTOS', 'LVGL GUI', 'Weather Station', 'MQTT & GPS'],
+      impact: 'Functional next-gen AQMS & Portable Weather Station prototype ready for field integration trials.',
+    },
+    {
+      id: 'personal-air-pump',
+      title: 'High-Precision Personal Air Pump Prototype',
+      codeName: 'PROTO-PUMP-PID',
+      badge: 'Closed-Loop PID + Encrypted OTA Prototype',
+      summary:
+        'Prototyping closed-loop PID airflow control, high-precision 16-bit analog acquisition, audio alert system, custom charger PCB, and encrypted Wi-Fi/BLE OTA.',
+      description:
+        'Engineered a Personal Air Pump instrument prototype featuring closed-loop PID airflow regulation, high-precision 16-bit external ADC analog sensing, a touchscreen flow-rate setpoint UI, an integrated audio warning system, custom battery charging PCB, and encrypted wireless firmware updates (Wi-Fi/BLE OTA).',
       architectureHighlights: [
         'Developed a closed-loop PID airflow controller to stabilize intake flow rates under varying filter loads.',
         'Implemented high-precision 16-bit external ADC analog acquisition alongside precision power monitoring.',
-        'Designed an integrated audio alert subsystem and custom battery charging PCB.',
+        'Built a touchscreen setpoint selector, integrated audio alert subsystem, and custom battery charging PCB.',
         'Built encrypted Wi-Fi/BLE Over-The-Air (OTA) firmware updates automated via GitHub Actions CI/CD.',
       ],
       hardwareSpecs: [
         { label: 'Control Loop', value: 'Closed-Loop PID Algorithm' },
         { label: 'Analog Front-End', value: 'High-Precision 16-bit External ADC' },
-        { label: 'Audio & Power', value: 'Audio Alert Codec + Custom Charger PCB' },
+        { label: 'Audio & Power', value: 'Audio Alert System + Custom Charger PCB' },
         { label: 'Firmware Update', value: 'Encrypted Wi-Fi / BLE OTA' },
       ],
-      techStack: ['PID Control', '16-bit Precision ADC', 'Audio Alert System', 'Encrypted OTA', 'BLE / Wi-Fi', 'GitHub Actions'],
-      impact: 'High-stability airflow regulation backed by secure encrypted wireless firmware updates.',
-    },
-    {
-      id: 'hybrid-bo-drl-mppt',
-      title: 'Hybrid Bayesian Optimization & Deep Reinforcement Learning MPPT',
-      codeName: 'RE-PV-MPPT26',
-      badge: 'Emitor: Journal of Electrical Eng. (July 2026)',
-      summary:
-        'AI-driven Maximum Power Point Tracking (MPPT) optimization for photovoltaic (PV) systems operating under dynamic irradiance conditions.',
-      description:
-        'Master’s thesis research in Renewable Energy at Telkom University and published journal paper in Emitor: Jurnal Teknik Elektro — Vol. 26, No. 2 (July 2026), combining Bayesian Optimization (BO) with Deep Reinforcement Learning (DRL) to enhance PV MPPT performance.',
-      architectureHighlights: [
-        'Combined Bayesian Optimization (BO) exploration with Deep Reinforcement Learning (DRL) policy adaptation for PV MPPT.',
-        'Achieved rapid convergence under dynamic solar irradiance shifts and partial shading scenarios.',
-        'Integrated solar energy system modeling in PVSyst with an end-to-end Machine Learning workflow from data processing to deployment.',
-        'Published in Emitor: Jurnal Teknik Elektro — Vol. 26, No. 2 (July 2026).',
-      ],
-      hardwareSpecs: [
-        { label: 'Specialization', value: 'Renewable Energy & Photovoltaic Systems' },
-        { label: 'Algorithm', value: 'Hybrid Bayesian Optimization + DRL' },
-        { label: 'Simulation & Power', value: 'PVSyst & Dynamic MPPT PV Control' },
-        { label: 'Journal Venue', value: 'Emitor: Jurnal Teknik Elektro Vol. 26 No. 2' },
-      ],
-      techStack: ['Renewable Energy', 'MPPT PV', 'Bayesian Optimization', 'Deep Reinforcement Learning', 'PVSyst'],
-      impact: 'M.Eng. Thesis in Renewable Energy (GPA 3.60) & Published in Emitor Vol. 26 No. 2 (July 2026).',
+      techStack: ['PID Control', '16-bit Precision ADC', 'LVGL Setpoint UI', 'Encrypted OTA', 'BLE / Wi-Fi', 'GitHub Actions'],
+      impact: 'High-stability Personal Air Pump prototype backed by secure encrypted wireless firmware updates.',
     },
   ],
   experiences: [
@@ -706,28 +706,28 @@ const portfolioEn: PortfolioData = {
       type: 'fulltime',
       highlights: [
         {
+          title: 'AURA+ (AQMS PM) & Weather Station Development',
+          description:
+            'Engineered the core firmware and system architecture for AURA+ (AQMS PM) monitoring 5 particulate fractions (PM1.0, PM2.5, PM4.25, PM10, TSP) and weather station parameters via RS485 Modbus RTU, featuring PIN-protected PLIC multi-point calibration, MicroSD logging + offline buffering, MQTT/KLH HTTP telemetry, BLE + Wi-Fi SoftAP mobile app protocol, and encrypted OTA updates.',
+          tags: ['AURA+ (AQMS PM)', 'RS485 Modbus RTU', 'PLIC Calibration', 'MQTT & KLH HTTP', 'BLE & OTA'],
+        },
+        {
           title: 'Digital Flow Recorder (DFR25-A0) & HVAS Development',
           description:
-            'Designed electronics hardware, authored custom PCB schematics and layouts, and programmed embedded firmware for the Digital Flow Recorder instrument inside High Volume Air Sampler (HVAS) units.',
-          tags: ['DFR25-A0', 'HVAS', 'Custom PCB (EasyEDA)', 'Embedded Firmware'],
+            'Designed electronics hardware, authored custom PCB schematics and layouts, and programmed embedded firmware and LVGL touchscreen UI for the Digital Flow Recorder instrument inside High Volume Air Sampler (HVAS) units.',
+          tags: ['DFR25-A0', 'HVAS', 'Custom PCB (EasyEDA)', 'LVGL GUI'],
         },
         {
-          title: 'Air Quality Monitoring System (AQMS) Engineering',
+          title: 'New AQMS & Portable Weather Station Prototyping',
           description:
-            'Engineered electronics architecture, multi-gas module integration, GPS tracking, precision battery management, and MQTT telemetry for air quality monitors (including AirScanner Pro and Portable AQMS) that passed official KLH connectivity certification in August 2025.',
-          tags: ['AQMS', 'KLH Certified', 'Multi-Gas', 'MQTT', 'Battery Management', 'GPS'],
+            'Prototyped the next-generation New AQMS unit with a real-time LVGL touchscreen graphical dashboard, integrating portable environmental and weather sensors (light, UV, wind, rainfall, temperature, humidity, pressure), GPS tracking, precision battery management, and MQTT telemetry.',
+          tags: ['New AQMS Prototype', 'LVGL GUI', 'Weather Station', 'Power Management', 'MQTT & GPS'],
         },
         {
-          title: 'Personal Air Pump Instrument Engineering',
+          title: 'Personal Air Pump Instrument Prototyping',
           description:
-            'Developed closed-loop PID airflow control, high-precision 16-bit external ADC sensing, integrated audio warning indicators, custom battery charging PCB layout, and encrypted Wi-Fi/BLE Over-The-Air (OTA) firmware updates.',
-          tags: ['PID Control', '16-bit Precision ADC', 'Audio Alert System', 'Encrypted OTA'],
-        },
-        {
-          title: 'Sensor Integration & Embedded Graphical User Interface (GUI)',
-          description:
-            'Developed 32-bit microcontroller firmware running LVGL embedded GUIs, integrating optical laser particulate sensors (PM1, PM2.5, PM10, TSP), differential pressure airflow sensors, precision current/power monitors, PMIC power management, and environmental sensors for Portable Weather Stations (AWS).',
-          tags: ['32-bit MCU', 'LVGL GUI', 'Differential Flow Sensor', 'Power Monitoring', 'PMIC', 'Environmental Sensors'],
+            'Prototyped closed-loop PID airflow control, high-precision 16-bit external ADC sensing, integrated audio warning indicators, custom battery charging PCB layout, and encrypted Wi-Fi/BLE Over-The-Air (OTA) firmware updates.',
+          tags: ['Personal Air Pump', 'PID Control', '16-bit Precision ADC', 'Encrypted OTA'],
         },
         {
           title: 'Testing & Cross-Functional R&D Collaboration',

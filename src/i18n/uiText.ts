@@ -248,8 +248,8 @@ export const uiTextByLang: Record<Language, UIText> = {
       },
       proyek: {
         label: 'Produk R&D',
-        pageTitle: 'Produk R&D & Riset | Firas Maulana Lasidi, S.T., M.T.',
-        subtitle: 'Instrumen Tersertifikasi & Sistem Kendali Cerdas',
+        pageTitle: 'Produk & Prototipe R&D | Firas Maulana Lasidi, S.T., M.T.',
+        subtitle: 'Instrumen Pemantauan Lingkungan & Prototipe Sistem Tertanam',
       },
       akademik: {
         label: 'Akademik',
@@ -274,9 +274,9 @@ export const uiTextByLang: Record<Language, UIText> = {
       modeEnergy: 'Energi Terbarukan',
       modeSwitcherAria: 'Pilih fokus keahlian',
       subtitleEmbedded:
-        'Merancang perangkat keras elektronika, PCB kustom, dan firmware sistem tertanam berpresisi tinggi untuk instrumen pemantauan lingkungan tersertifikasi KLH.',
+        'Merancang perangkat keras elektronika, PCB kustom, dan firmware sistem tertanam berpresisi tinggi untuk instrumen pemantauan kualitas udara seperti AURA+, HVAS, New AQMS, dan Personal Air Pump.',
       subtitleEnergy:
-        'Lulusan Magister (S2) Teknik Elektro spesialisasi Energi Terbarukan — riset optimasi MPPT fotovoltaik berbasis AI (Hybrid BO-DRL) dan simulasi sistem energi PVSyst.',
+        'Lulusan Magister (S2) Teknik Elektro spesialisasi Energi Terbarukan — riset tesis dan jurnal optimasi MPPT fotovoltaik berbasis AI (Hybrid BO-DRL) serta simulasi sistem energi PVSyst.',
       ctaExperience: 'Lihat Pengalaman & Foto',
       ctaWhatsApp: 'Chat WhatsApp',
       emailCopied: 'Email Tersalin!',
@@ -285,14 +285,14 @@ export const uiTextByLang: Record<Language, UIText> = {
       emblemRingText: 'EMBEDDED R&D • RENEWABLE ENERGY • TELKOM UNIV • ',
       emblemAria: 'Buka halaman produk R&D unggulan',
       badgesEmbedded: [
-        { label: 'AQMS Tersertifikasi KLH', sublabel: 'Lulus Uji Resmi Agu 2025', page: 'proyek' },
-        { label: 'HVAS & Flow Recorder', sublabel: 'Custom PCB & Firmware C++17', page: 'pengalaman' },
-        { label: 'FreeRTOS + LVGL GUI', sublabel: 'Closed-Loop PID & OTA', page: 'keahlian' },
+        { label: 'AURA+ (AQMS PM)', sublabel: 'Modbus RTU, PLIC & OTA', page: 'proyek' },
+        { label: 'HVAS & Flow Recorder', sublabel: 'Custom PCB & Firmware C++17', page: 'proyek' },
+        { label: 'New AQMS & Air Pump', sublabel: 'LVGL GUI, PID & Encrypted OTA', page: 'proyek' },
         { label: '2 Tahun R&D Industri', sublabel: 'PT Artium Multikarya', page: 'pengalaman' },
       ],
       badgesEnergy: [
         { label: 'Magister S2 (IPK 3.60)', sublabel: 'Energi Terbarukan — Tel-U', page: 'akademik' },
-        { label: 'Hybrid BO-DRL MPPT', sublabel: 'Optimasi AI Sistem PV', page: 'proyek' },
+        { label: 'Tesis Hybrid BO-DRL', sublabel: 'Optimasi AI MPPT Sistem PV', page: 'akademik' },
         { label: 'Publikasi Jurnal Emitor', sublabel: 'Vol. 26 No. 2 (Juli 2026)', page: 'akademik' },
         { label: 'Simulasi PVSyst & Daya', sublabel: 'Sistem Fotovoltaik Dinamis', page: 'keahlian' },
       ],
@@ -365,10 +365,10 @@ export const uiTextByLang: Record<Language, UIText> = {
         {
           page: 'proyek',
           code: '03',
-          title: 'Produk R&D & Sistem Kendali',
+          title: 'Produk & Prototipe R&D',
           description:
-            'Bedah arsitektur AQMS tersertifikasi KLH, HVAS Digital Flow Recorder (DFR25-A0), Personal Air Pump PID/OTA, dan Hybrid BO-DRL MPPT.',
-          highlight: '4 Sistem Unggulan • Spesifikasi Lengkap',
+            'Bedah arsitektur AURA+ (AQMS PM), HVAS Digital Flow Recorder (DFR25-A0), Prototipe New AQMS, dan Prototipe Personal Air Pump (PID/OTA).',
+          highlight: '4 Produk & Prototipe • Spesifikasi Lengkap',
         },
         {
           page: 'akademik',
@@ -399,11 +399,11 @@ export const uiTextByLang: Record<Language, UIText> = {
       nextBtn: 'Lanjut: Produk R&D',
     },
     projects: {
-      eyebrow: 'Halaman 03 — Produk R&D & Sistem Kendali',
-      heading: 'Instrumen & Riset Unggulan',
+      eyebrow: 'Halaman 03 — Produk & Prototipe R&D',
+      heading: 'Instrumen & Prototipe Hardware',
       subtitle:
-        'Klik pada kartu proyek untuk membedah spesifikasi perangkat keras, arsitektur firmware, serta validasi sertifikasi secara lengkap.',
-      testedCount: (count) => `${count} Sistem Teruji`,
+        'Klik pada kartu untuk membedah spesifikasi perangkat keras, arsitektur firmware, protokol telemetri, dan fitur kendali masing-masing instrumen.',
+      testedCount: (count) => `${count} Sistem R&D`,
       ctaSpecs: 'Spesifikasi',
       inspectAria: (title) => `Bedah arsitektur ${title}`,
       prevBtn: 'Pengalaman Kerja',
@@ -436,10 +436,10 @@ export const uiTextByLang: Record<Language, UIText> = {
       playAria: 'Lanjutkan animasi teks berjalan',
       marqueeAria: 'Daftar keahlian utama',
       marqueeItems: [
-        'Mikrokontroler 32-bit',
-        'AQMS Sertifikasi KLH RI',
+        'AURA+ (AQMS PM & Weather Station)',
         'HVAS Digital Flow Recorder (DFR25-A0)',
-        'Hybrid BO-DRL MPPT Fotovoltaik',
+        'Prototipe New AQMS',
+        'Prototipe Personal Air Pump (PID)',
         'LVGL Embedded GUI',
         'PCB Design',
         'Encrypted Wi-Fi / BLE OTA',
@@ -542,8 +542,8 @@ export const uiTextByLang: Record<Language, UIText> = {
       },
       proyek: {
         label: 'R&D Products',
-        pageTitle: 'R&D Products & Research | Firas Maulana Lasidi, S.T., M.T.',
-        subtitle: 'Certified Instruments & Intelligent Control Systems',
+        pageTitle: 'R&D Products & Prototypes | Firas Maulana Lasidi, S.T., M.T.',
+        subtitle: 'Environmental Monitoring Instruments & Embedded Prototypes',
       },
       akademik: {
         label: 'Academic',
@@ -568,9 +568,9 @@ export const uiTextByLang: Record<Language, UIText> = {
       modeEnergy: 'Renewable Energy',
       modeSwitcherAria: 'Choose engineering focus',
       subtitleEmbedded:
-        'Designing high-precision electronics hardware, custom PCBs, and embedded firmware for KLH-certified environmental monitoring instruments.',
+        'Designing high-precision electronics hardware, custom PCBs, and embedded firmware for environmental monitoring instruments including AURA+, HVAS, New AQMS, and Personal Air Pump.',
       subtitleEnergy:
-        'Master of Electrical Engineering specializing in Renewable Energy — researching AI-driven photovoltaic MPPT optimization (Hybrid BO-DRL) and PVSyst energy simulation.',
+        'Master of Electrical Engineering specializing in Renewable Energy — Master’s thesis & journal research on AI-driven photovoltaic MPPT optimization (Hybrid BO-DRL) and PVSyst modeling.',
       ctaExperience: 'View Experience & Photos',
       ctaWhatsApp: 'WhatsApp Chat',
       emailCopied: 'Email Copied!',
@@ -579,14 +579,14 @@ export const uiTextByLang: Record<Language, UIText> = {
       emblemRingText: 'EMBEDDED R&D • RENEWABLE ENERGY • TELKOM UNIV • ',
       emblemAria: 'Open flagship R&D products page',
       badgesEmbedded: [
-        { label: 'KLH-Certified AQMS', sublabel: 'Officially Certified Aug 2025', page: 'proyek' },
-        { label: 'HVAS & Flow Recorder', sublabel: 'Custom PCB & C++17 Firmware', page: 'pengalaman' },
-        { label: 'FreeRTOS + LVGL GUI', sublabel: 'Closed-Loop PID & OTA', page: 'keahlian' },
+        { label: 'AURA+ (AQMS PM)', sublabel: 'Modbus RTU, PLIC & OTA', page: 'proyek' },
+        { label: 'HVAS & Flow Recorder', sublabel: 'Custom PCB & C++17 Firmware', page: 'proyek' },
+        { label: 'New AQMS & Air Pump', sublabel: 'LVGL GUI, PID & Encrypted OTA', page: 'proyek' },
         { label: '2 Years Industry R&D', sublabel: 'PT Artium Multikarya', page: 'pengalaman' },
       ],
       badgesEnergy: [
         { label: 'M.Eng. (GPA 3.60)', sublabel: 'Renewable Energy — Telkom Univ.', page: 'akademik' },
-        { label: 'Hybrid BO-DRL MPPT', sublabel: 'AI-Enhanced PV Optimization', page: 'proyek' },
+        { label: 'Hybrid BO-DRL Thesis', sublabel: 'AI-Enhanced PV MPPT', page: 'akademik' },
         { label: 'Emitor Journal Paper', sublabel: 'Vol. 26 No. 2 (July 2026)', page: 'akademik' },
         { label: 'PVSyst & Power Systems', sublabel: 'Dynamic Photovoltaic Modeling', page: 'keahlian' },
       ],
@@ -659,10 +659,10 @@ export const uiTextByLang: Record<Language, UIText> = {
         {
           page: 'proyek',
           code: '03',
-          title: 'R&D Products & Control Systems',
+          title: 'R&D Products & Prototypes',
           description:
-            'Inspect KLH-certified AQMS, HVAS Digital Flow Recorder (DFR25-A0), Closed-Loop PID Personal Air Pump, and Hybrid BO-DRL MPPT.',
-          highlight: '4 Flagship Systems • Full Architecture',
+            'Inspect AURA+ (AQMS PM), HVAS Digital Flow Recorder (DFR25-A0), New AQMS Prototype, and Closed-Loop PID Personal Air Pump Prototype.',
+          highlight: '4 Products & Prototypes • Full Architecture',
         },
         {
           page: 'akademik',
@@ -693,11 +693,11 @@ export const uiTextByLang: Record<Language, UIText> = {
       nextBtn: 'Next: R&D Products',
     },
     projects: {
-      eyebrow: 'Page 03 — R&D Products & Control Systems',
-      heading: 'Instruments & Flagship Research',
+      eyebrow: 'Page 03 — R&D Products & Prototypes',
+      heading: 'Instruments & Hardware Prototypes',
       subtitle:
-        'Click any project card to inspect its hardware specifications, firmware architecture, and certification milestones.',
-      testedCount: (count) => `${count} Validated Systems`,
+        'Click any card to inspect its hardware specifications, firmware architecture, telemetry protocol, and closed-loop control design.',
+      testedCount: (count) => `${count} R&D Systems`,
       ctaSpecs: 'Specifications',
       inspectAria: (title) => `Inspect architecture of ${title}`,
       prevBtn: 'Work Experience',
@@ -730,10 +730,10 @@ export const uiTextByLang: Record<Language, UIText> = {
       playAria: 'Resume scrolling marquee animation',
       marqueeAria: 'Core skills marquee list',
       marqueeItems: [
-        '32-bit Microcontrollers',
-        'KLH-Certified AQMS',
+        'AURA+ (AQMS PM & Weather Station)',
         'HVAS Digital Flow Recorder (DFR25-A0)',
-        'Hybrid BO-DRL Photovoltaic MPPT',
+        'New AQMS Prototype',
+        'Personal Air Pump Prototype (PID)',
         'LVGL Embedded GUI',
         'PCB Design',
         'Encrypted Wi-Fi / BLE OTA',
