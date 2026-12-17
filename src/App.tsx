@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { flushSync } from 'react-dom';
 import Lenis from 'lenis';
-import { Printer, X } from 'lucide-react';
+import { ArrowUpRight, Printer, X } from 'lucide-react';
 import { getPortfolioData, ProjectDetail } from './data/portfolio';
 import { ThemeToggle } from './components/ThemeToggle';
 import {
@@ -306,7 +306,7 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col relative selection:bg-[#ff4b0c]/25 pb-20">
+    <div className="min-h-screen flex flex-col relative selection:bg-[#ff4b0c]/25">
       {/* 1. Opening Editorial Preloader Curtain */}
       <OpeningPreloader
         onRevealStart={handlePreloaderRevealStart}
@@ -334,9 +334,9 @@ export const App: React.FC = () => {
       </a>
 
       {/* =================================================================
-          TOP EDITORIAL MULTI-PAGE NAVIGATION BAR
+          TOP EDITORIAL MULTI-PAGE NAVIGATION BAR (Finguard Jet Black Bar)
          ================================================================= */}
-      <header className="vt-header sticky top-0 z-40 backdrop-blur-md border-b theme-border bg-[var(--bg-canvas)]/88">
+      <header className="vt-header sticky top-0 z-40 backdrop-blur-md border-b border-white/10 bg-[#020202]/95 text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <a
             href="#beranda"
@@ -345,11 +345,11 @@ export const App: React.FC = () => {
               navigateToPage('beranda');
             }}
             data-cursor={ui.cursorHome}
-            className="kinetic-trigger inline-flex items-center gap-2.5 font-display font-bold text-sm sm:text-base tracking-tight shrink-0"
+            className="kinetic-trigger inline-flex items-center gap-2.5 font-display font-extrabold text-base sm:text-lg uppercase tracking-tight text-white shrink-0"
           >
             <span
               className="w-2.5 h-2.5 rounded-sm"
-              style={{ backgroundColor: 'var(--brand-accent)' }}
+              style={{ backgroundColor: '#ff4b0c' }}
               aria-hidden="true"
             />
             <KineticText text="Firas Maulana" />
@@ -372,20 +372,11 @@ export const App: React.FC = () => {
                       aria-current={isActive ? 'page' : undefined}
                       className={`kinetic-trigger inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                         isActive
-                          ? 'theme-surface border shadow-sm'
-                          : 'theme-text-secondary hover:opacity-100'
+                          ? 'bg-[#ff4b0c] text-white shadow-sm'
+                          : 'text-[#a8a8a8] hover:text-white'
                       }`}
-                      style={
-                        isActive
-                          ? {
-                              color: 'var(--brand-accent)',
-                              borderColor:
-                                'color-mix(in oklab, var(--brand-accent) 35%, var(--border-subtle))',
-                            }
-                          : undefined
-                      }
                     >
-                      <span className="font-mono text-[10px] opacity-60">{route.code}</span>
+                      <span className="font-mono text-[10px] opacity-70">{route.code}</span>
                       <KineticText text={routeLabel} />
                     </a>
                   </li>
@@ -403,7 +394,7 @@ export const App: React.FC = () => {
                 type="button"
                 onClick={() => window.print()}
                 data-cursor={ui.cursorPrint}
-                className="kinetic-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold theme-surface hover:opacity-90 transition-opacity"
+                className="finguard-dark-pill kinetic-trigger inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold"
               >
                 <Printer className="w-3.5 h-3.5" aria-hidden="true" />
                 <KineticText text={ui.printLabel} className="hidden sm:inline-flex" />
@@ -488,13 +479,10 @@ export const App: React.FC = () => {
             <div className="flex items-start justify-between gap-4 border-b pb-4 theme-border">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs px-2.5 py-0.5 rounded-full border theme-elevated">
+                  <span className="finguard-badge-black font-mono text-[11px] px-2.5 py-0.5 rounded-full">
                     {selectedProject.codeName}
                   </span>
-                  <span
-                    className="font-mono text-xs font-semibold"
-                    style={{ color: 'var(--brand-emerald)' }}
-                  >
+                  <span className="finguard-badge-orange font-mono text-[11px] px-2.5 py-0.5 rounded-full">
                     {selectedProject.badge}
                   </span>
                 </div>
@@ -583,36 +571,86 @@ export const App: React.FC = () => {
       </dialog>
 
       {/* =================================================================
-          SIGNATURE BLAZE ORANGE FOOTER (Finguard Style)
+          SIGNATURE FINGUARD 3D EXTRUDED WORDMARK + BLAZE ORANGE FOOTER
          ================================================================= */}
-      <footer className="finguard-footer mt-auto">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/85">
-          <p className="font-semibold text-white">
-            © {new Date().getFullYear()} {data.name}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 font-mono">
-            <a href={`mailto:${data.contact.email}`} className="hover:text-white hover:underline transition-colors">
-              {data.contact.email}
-            </a>
-            <span className="opacity-55">·</span>
-            <a
-              href={data.contact.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor={ui.cursorChatWa}
-              className="hover:text-white hover:underline transition-colors"
-            >
-              WhatsApp {data.contact.phone}
-            </a>
-            <span className="opacity-55">·</span>
-            <a
-              href={data.contact.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white hover:underline transition-colors"
-            >
-              LinkedIn
-            </a>
+      <footer className="finguard-footer-stage mt-auto">
+        {/* Oversized 3D Extruded Wordmark emerging into the Orange Footer */}
+        <div className="finguard-concrete-band pt-10 sm:pt-14 px-4 overflow-hidden select-none">
+          <div className="max-w-6xl mx-auto text-center">
+            <div className="finguard-3d-wordmark translate-y-[18%]" aria-hidden="true">
+              firas
+            </div>
+          </div>
+        </div>
+
+        {/* Full-Bleed Blaze Orange Footer Body */}
+        <div className="finguard-footer relative z-10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 sm:pt-12 sm:pb-24 space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/20 pb-8">
+              <div className="space-y-3 max-w-lg">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/80 block">
+                  {lang === 'id' ? 'TERBUKA UNTUK KOLABORASI' : 'OPEN FOR COLLABORATION'}
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                  {lang === 'id'
+                    ? 'SIAP MEMBANGUN SISTEM TERTANAM & ENERGI MASA DEPAN'
+                    : 'READY TO ENGINEER EMBEDDED & ENERGY SYSTEMS'}
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${data.contact.email}`}
+                  className="finguard-inverted-pill inline-flex items-center gap-2 px-6 py-3 text-xs shadow-lg"
+                >
+                  <span>{lang === 'id' ? 'HUBUNGI VIA EMAIL' : 'START A CONVERSATION'}</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={data.contact.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor={ui.cursorChatWa}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#020202] text-white text-xs font-bold uppercase tracking-wider hover:bg-black/85 transition-colors"
+                >
+                  <span>WhatsApp</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/85">
+              <p className="font-semibold text-white">
+                © {new Date().getFullYear()} {data.name}
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-4 font-mono">
+                <a
+                  href={`mailto:${data.contact.email}`}
+                  className="hover:text-white hover:underline transition-colors"
+                >
+                  {data.contact.email}
+                </a>
+                <span className="opacity-55">·</span>
+                <a
+                  href={data.contact.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor={ui.cursorChatWa}
+                  className="hover:text-white hover:underline transition-colors"
+                >
+                  {data.contact.phone}
+                </a>
+                <span className="opacity-55">·</span>
+                <a
+                  href={data.contact.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white hover:underline transition-colors"
+                >
+                  LinkedIn
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </footer>

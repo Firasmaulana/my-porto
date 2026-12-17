@@ -63,7 +63,7 @@ export const LanguageToggle: React.FC = () => {
       aria-label={
         lang === 'id' ? 'Ubah bahasa ke Bahasa Inggris' : 'Switch language to Indonesian'
       }
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border theme-surface hover:opacity-85 transition-opacity text-xs font-mono font-semibold"
+      className="finguard-dark-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-semibold"
     >
       <Globe className="w-3.5 h-3.5" style={{ color: 'var(--brand-accent)' }} aria-hidden="true" />
       <span>{lang === 'id' ? 'EN' : 'ID'}</span>
