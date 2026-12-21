@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { ArrowLeft, ArrowRight, Award, GraduationCap, Wrench, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, ExternalLink, GraduationCap, Wrench, Zap } from 'lucide-react';
 import { getPortfolioData } from '../data/portfolio';
 import { ActivityPhotoGallery } from '../components/ActivityPhotoGallery';
 import { KineticText, Magnetic, Reveal, TiltCard } from '../components/MotionPrimitives';
@@ -163,7 +163,7 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
               <span>{acadUi.publicationsHeading}</span>
             </h2>
 
-            <ul className="cbd-spotlight-grid grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
+            <ul className="cbd-spotlight-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
               {data.publications.map((pub, idx) => (
                 <li key={pub.id} className="cbd-project-card">
                   <Reveal delayMs={idx * 70} className="h-full">
@@ -198,19 +198,31 @@ export const AcademicPage: React.FC<AcademicPageProps> = ({
                           </p>
                         )}
                       </div>
-                      <ul
-                        className="flex flex-wrap gap-1.5 pt-3 border-t theme-border relative z-10"
-                        role="list"
-                      >
-                        {pub.tags.map((t) => (
-                          <li
-                            key={t}
-                            className="font-mono text-[11px] px-2.5 py-0.5 rounded-full border theme-elevated"
+                      <div className="space-y-3 pt-3 border-t theme-border relative z-10">
+                        <ul className="flex flex-wrap gap-1.5" role="list">
+                          {pub.tags.map((t) => (
+                            <li
+                              key={t}
+                              className="font-mono text-[11px] px-2.5 py-0.5 rounded-full border theme-elevated"
+                            >
+                              {t}
+                            </li>
+                          ))}
+                        </ul>
+                        {pub.url && (
+                          <a
+                            href={pub.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-cursor={`${acadUi.readPaper} ↗`}
+                            className="kinetic-trigger inline-flex items-center gap-1.5 text-xs font-semibold hover:underline underline-offset-4"
+                            style={{ color: 'var(--brand-accent)' }}
                           >
-                            {t}
-                          </li>
-                        ))}
-                      </ul>
+                            <KineticText text={acadUi.readPaper} />
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
                     </TiltCard>
                   </Reveal>
                 </li>

@@ -140,6 +140,7 @@ export interface UIText {
     publicationsHeading: string;
     organizationsHeading: string;
     gpaPrefix: string;
+    readPaper: string;
     prevBtn: string;
     nextBtn: string;
   };
@@ -418,13 +419,14 @@ export const uiTextByLang: Record<Language, UIText> = {
       tabs: {
         all: 'Semua',
         education: 'Pendidikan (3)',
-        publications: 'Publikasi Jurnal (2)',
+        publications: 'Publikasi Jurnal (3)',
         organizations: 'Laboratorium & Riset (2)',
       },
       educationHeading: 'Pendidikan Formal',
       publicationsHeading: 'Publikasi Jurnal Ilmiah',
       organizationsHeading: 'Laboratorium & Kelompok Riset',
       gpaPrefix: 'IPK',
+      readPaper: 'Baca Jurnal',
       prevBtn: 'Produk R&D',
       nextBtn: 'Lanjut: Keahlian & Kontak',
     },
@@ -712,13 +714,14 @@ export const uiTextByLang: Record<Language, UIText> = {
       tabs: {
         all: 'All',
         education: 'Education (3)',
-        publications: 'Journal Papers (2)',
+        publications: 'Journal Papers (3)',
         organizations: 'Research Labs (2)',
       },
       educationHeading: 'Formal Education',
       publicationsHeading: 'Scientific Journal Publications',
       organizationsHeading: 'Laboratories & Research Groups',
       gpaPrefix: 'GPA',
+      readPaper: 'Read Paper',
       prevBtn: 'R&D Products',
       nextBtn: 'Next: Skills & Contact',
     },

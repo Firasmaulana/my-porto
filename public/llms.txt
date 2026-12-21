@@ -36,7 +36,8 @@ Firas Maulana Lasidi, S.T., M.T. holds a Master of Electrical Engineering (S2, G
 ## Scientific Publications
 
 1. *Hybrid Bayesian Optimization and Deep Reinforcement Learning for Enhanced MPPT in PV Systems Under Dynamic Conditions* — **Emitor: Jurnal Teknik Elektro**, Vol. 26, No. 2 (July 2026).
-2. *Implementasi Sistem Gerbang Otomatis dengan Perpaduan Teknologi Pengenalan Pelat Nomor Kendaraan dan Pengenalan Wajah* — **Jurnal Serambi Engineering**, Vol. 9, No. 4 (October 2024).
+2. *Analisis Pengaruh Elektrolit NaCl Pada Baterai Aluminum-Udara Terhadap Tegangan dan Arus* — **Jurnal Serambi Engineering**, Vol. 10, No. 2, pp. 13113–13118 (April 2025). URL: https://jse.serambimekkah.id/index.php/jse/article/view/594
+3. *Implementasi Sistem Gerbang Otomatis dengan Perpaduan Teknologi Pengenalan Pelat Nomor Kendaraan dan Pengenalan Wajah* — **Jurnal Serambi Engineering**, Vol. 9, No. 4 (October 2024).
 
 ## Research Laboratories & Organizations
 

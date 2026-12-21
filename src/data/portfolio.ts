@@ -78,6 +78,7 @@ export interface PublicationItem {
   title: string;
   date?: string;
   note?: string;
+  url?: string;
   tags: string[];
 }
 
@@ -427,6 +428,16 @@ const portfolioId: PortfolioData = {
         'Hybrid Bayesian Optimization and Deep Reinforcement Learning for Enhanced MPPT in PV Systems Under Dynamic Conditions',
       date: 'Juli 2026',
       tags: ['Renewable Energy', 'Bayesian Optimization', 'Deep Reinforcement Learning', 'MPPT PV Systems'],
+    },
+    {
+      id: 'pub-al-air-battery',
+      venue: 'Jurnal Serambi Engineering — Vol. 10, No. 2 (Hal. 13113–13118)',
+      role: 'Publikasi Jurnal Ilmiah',
+      title: 'Analisis Pengaruh Elektrolit NaCl Pada Baterai Aluminum-Udara Terhadap Tegangan dan Arus',
+      date: 'April 2025',
+      note: 'Integrasi baterai aluminium-udara dengan panel surya pada larutan NaCl 24 g/L menghasilkan keluaran 14,10 V dan 19,10 mA.',
+      url: 'https://jse.serambimekkah.id/index.php/jse/article/view/594',
+      tags: ['Renewable Energy', 'Aluminum-Air Battery', 'Solar Panel', 'NaCl Electrolyte'],
     },
     {
       id: 'pub-serambi',
@@ -887,6 +898,16 @@ const portfolioEn: PortfolioData = {
         'Hybrid Bayesian Optimization and Deep Reinforcement Learning for Enhanced MPPT in PV Systems Under Dynamic Conditions',
       date: 'July 2026',
       tags: ['Renewable Energy', 'Bayesian Optimization', 'Deep Reinforcement Learning', 'MPPT PV Systems'],
+    },
+    {
+      id: 'pub-al-air-battery',
+      venue: 'Jurnal Serambi Engineering — Vol. 10, No. 2 (pp. 13113–13118)',
+      role: 'Peer-Reviewed Journal',
+      title: 'Analisis Pengaruh Elektrolit NaCl Pada Baterai Aluminum-Udara Terhadap Tegangan dan Arus',
+      date: 'April 2025',
+      note: 'Solar-coupled aluminum-air battery with 24 g/L NaCl electrolyte achieved 14.10 V and 19.10 mA DC output.',
+      url: 'https://jse.serambimekkah.id/index.php/jse/article/view/594',
+      tags: ['Renewable Energy', 'Aluminum-Air Battery', 'Solar Panel', 'NaCl Electrolyte'],
     },
     {
       id: 'pub-serambi',
