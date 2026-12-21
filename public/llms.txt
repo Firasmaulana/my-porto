@@ -1,0 +1,51 @@
+# Firas Maulana Lasidi, S.T., M.T.
+
+> Official portfolio of Firas Maulana Lasidi (also known as Firas Maulana), an Embedded Systems & IoT R&D Engineer and Master of Electrical Engineering (Renewable Energy Specialization) based in Garut, Indonesia.
+
+- Website: https://firasmaulanalasidi.vercel.app/
+- LinkedIn: https://www.linkedin.com/in/firasmaulana21
+- GitHub: https://github.com/Firasmaulana
+- CV (PDF): https://firasmaulanalasidi.vercel.app/cv/CV-Firas-Maulana-Lasidi.pdf
+- Email: Firas.maulana29@gmail.com
+- Location: Garut, Indonesia
+
+## Summary
+
+Firas Maulana Lasidi, S.T., M.T. holds a Master of Electrical Engineering (S2, GPA 3.60/4.00) specializing in Renewable Energy and a Bachelor of Electrical Engineering (S1, GPA 3.49/4.00) specializing in Embedded Systems from Telkom University. In renewable energy and power systems, his work focuses on photovoltaic system simulation (PVSyst), AI-enhanced Maximum Power Point Tracking (MPPT) optimization for photovoltaic systems under dynamic conditions, and power distribution fieldwork at PT PLN (Persero) UP3 Bandung. In embedded systems and IoT, he has 2 years of industrial R&D experience at PT Artium Multikarya Indonesia designing electronic hardware, custom PCBs, and embedded software for environmental monitoring instruments.
+
+## Education
+
+- **Telkom University — Master of Electrical Engineering (S2, M.T.)**, Renewable Energy Specialization (GPA: 3.60 / 4.00, August 2024 – July 2026)
+  - Master's Thesis: *Hybrid Bayesian Optimization and Deep Reinforcement Learning for Enhanced MPPT in PV Systems Under Dynamic Conditions*.
+- **Telkom University — Bachelor of Electrical Engineering (S1, S.T.)**, Embedded Systems Specialization (GPA: 3.49 / 4.00, August 2020 – August 2024)
+  - Undergraduate Thesis: *Automated Gate System Combining License Plate Recognition and Driver Facial Recognition* (Test Accuracy: 96.67%).
+- **SMA Negeri 1 Garut** (July 2017 – June 2020)
+
+## Professional Experience
+
+- **PT Artium Multikarya Indonesia — Research & Development (R&D) Staff, Embedded Systems & Electronics (2024 – Present, 2 Years)**
+  - **AURA+ (Particulate Air Quality Monitoring System / AQMS PM):** Developed core embedded software for airborne particulate monitoring (PM1 to TSP) and weather station integration with field calibration, automated data logging, cloud telemetry, mobile app connectivity, and wireless updates.
+  - **Digital Flow Recorder (DFR25-A0) & High Volume Air Sampler (HVAS):** Designed electronic hardware, custom PCB schematics and layouts, embedded firmware, and touchscreen GUI.
+  - **New AQMS & Portable Weather Station Prototype:** Prototyped next-generation air quality and weather monitoring hardware with touchscreen UI, GPS tracking, battery management, and MQTT telemetry.
+  - **Personal Air Pump Prototype:** Prototyped closed-loop PID airflow control, high-precision analog sensing, audio alerts, custom charger PCB, and wireless OTA firmware updates.
+- **PT PLN (Persero) UP3 Bandung — Electrical Engineering Intern**
+  - Contributed to distribution substation load balancing and field observations on main substation maintenance.
+- **Independent Venture — Photoshop Manipulation & Photo Editor (2021 – Present)**
+  - Provided creative photo manipulation and digital compositing services using Adobe Photoshop, including movie-style posters and fantasy visual artwork.
+
+## Scientific Publications
+
+1. *Hybrid Bayesian Optimization and Deep Reinforcement Learning for Enhanced MPPT in PV Systems Under Dynamic Conditions* — **Emitor: Jurnal Teknik Elektro**, Vol. 26, No. 2 (July 2026).
+2. *Implementasi Sistem Gerbang Otomatis dengan Perpaduan Teknologi Pengenalan Pelat Nomor Kendaraan dan Pengenalan Wajah* — **Jurnal Serambi Engineering**, Vol. 9, No. 4 (October 2024).
+
+## Research Laboratories & Organizations
+
+- **Sensor & Actuator Laboratory, Telkom University:** Academic Division & Practicum Assistant.
+- **LAB APTRG (Aeromodelling and Payload Telemetry Research Group), Telkom University:** Mechanical Division Intern (Fixed-wing UAV fabrication & SOLIDWORKS design for KRTI).
+
+## Core Competencies
+
+- **Renewable Energy & Power Systems:** Photovoltaic MPPT Optimization, PVSyst Simulation, High & Low Voltage Power Systems, Power Monitoring & Management.
+- **Embedded Systems & Hardware:** 32-bit Microcontrollers, FreeRTOS, C/C++ (C++17), PlatformIO, LVGL GUI, Custom PCB Design (EasyEDA), SMD Prototyping, MQTT, LoRa, Multi-GNSS, Encrypted Wireless OTA.
+- **Control, Automation & AI:** PID Control, Model Predictive Control (MPC), Machine Learning, Computer Vision, Bayesian Optimization, Deep Reinforcement Learning (DRL), PLC (CX-Programmer, CX-Designer).
+- **Software & Digital Fabrication:** Git & GitHub Actions (CI/CD), Firebase, SOLIDWORKS, 3D Printing & Desktop CNC Prototyping, Adobe Photoshop.
