@@ -1,18 +1,11 @@
 import React from 'react';
 import {
-  ArrowUpRight,
   Award,
   Briefcase,
-  Cpu,
   GraduationCap,
-  Layers,
 } from 'lucide-react';
 import { getPortfolioData, ProjectDetail } from '../data/portfolio';
-import {
-  KineticText,
-  TiltCard,
-  Reveal,
-} from '../components/MotionPrimitives';
+import { Reveal } from '../components/MotionPrimitives';
 import {
   DraggableCellMarquee,
   SectionHeadingRule,
@@ -31,16 +24,6 @@ interface HomePageProps {
   onCopy: (text: string, label: string) => void;
   introReady: boolean;
 }
-
-const portalIcons: Record<
-  Exclude<PageId, 'beranda'>,
-  React.FC<{ className?: string; 'aria-hidden'?: boolean }>
-> = {
-  pengalaman: Briefcase,
-  proyek: Cpu,
-  akademik: GraduationCap,
-  keahlian: Layers,
-};
 
 const statIcons = [Briefcase, Award, GraduationCap];
 
@@ -144,79 +127,6 @@ export const HomePage: React.FC<HomePageProps> = ({
           onCtaClick={() => onNavigate('proyek')}
           steps={ui.home.workflow.steps}
         />
-      </section>
-
-      {/* 5. Explore Portfolio Chapters (Editorial Spotlight Focus Grid) */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-10">
-        <SectionHeadingRule
-          eyebrow={ui.home.exploreEyebrow}
-          heading={ui.home.exploreHeading}
-          subtitle={ui.home.exploreSub}
-        />
-
-        <ul className="cbd-spotlight-grid grid grid-cols-1 md:grid-cols-2 gap-6" role="list">
-          {ui.home.portals.map((card, idx) => {
-            const Icon = portalIcons[card.page as Exclude<PageId, 'beranda'>];
-            return (
-              <li key={card.page} className="cbd-project-card">
-                <Reveal delayMs={idx * 70} className="h-full">
-                  <TiltCard
-                    maxTilt={3.6}
-                    cursorLabel={ui.cursorView}
-                    data-cursor-mode="spotlight"
-                    className="rounded-3xl p-6 sm:p-8 h-full flex flex-col justify-between gap-6"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(card.page)}
-                      className="text-left w-full h-full flex flex-col justify-between gap-6 relative z-10 group focus-visible:outline-none"
-                    >
-                      <div className="space-y-3.5">
-                        <div className="flex items-center justify-between gap-3">
-                          <div className="inline-flex items-center gap-2.5">
-                            <span
-                              className="w-9 h-9 rounded-xl border theme-elevated flex items-center justify-center"
-                              style={{ color: 'var(--brand-accent)' }}
-                            >
-                              <Icon className="w-4 h-4" aria-hidden={true} />
-                            </span>
-                            <span className="font-mono text-xs font-semibold theme-text-muted">
-                              {ui.home.pageBadge(card.code)}
-                            </span>
-                          </div>
-
-                          <span
-                            className="w-10 h-10 rounded-full border theme-elevated flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            style={{ color: 'var(--brand-accent)' }}
-                            aria-hidden="true"
-                          >
-                            <ArrowUpRight className="w-4 h-4" />
-                          </span>
-                        </div>
-
-                        <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
-                          {card.title}
-                        </h3>
-                        <p className="text-sm theme-text-secondary leading-relaxed">
-                          {card.description}
-                        </p>
-                      </div>
-
-                      <div className="pt-4 border-t theme-border flex items-center justify-between text-xs font-mono">
-                        <span style={{ color: 'var(--brand-emerald)' }} className="font-semibold">
-                          {card.highlight}
-                        </span>
-                        <span style={{ color: 'var(--brand-accent)' }} className="font-semibold">
-                          <KineticText text={ui.home.openPage} />
-                        </span>
-                      </div>
-                    </button>
-                  </TiltCard>
-                </Reveal>
-              </li>
-            );
-          })}
-        </ul>
       </section>
     </div>
   );
