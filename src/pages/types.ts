@@ -2,6 +2,7 @@ export type PageId = 'beranda' | 'pengalaman' | 'proyek' | 'akademik' | 'keahlia
 
 export interface RouteMeta {
   id: PageId;
+  path: string;
   index: number;
   code: string;
   label: string;
@@ -12,14 +13,16 @@ export interface RouteMeta {
 export const ROUTES: RouteMeta[] = [
   {
     id: 'beranda',
+    path: '/',
     index: 0,
     code: '01',
     label: 'Beranda',
-    pageTitle: 'Beranda | Firas Maulana Lasidi, S.T., M.T.',
+    pageTitle: 'Firas Maulana Lasidi, S.T., M.T. — Embedded Systems & Renewable Energy Engineer',
     subtitle: 'Profil Eksekutif & Ringkasan Karya',
   },
   {
     id: 'pengalaman',
+    path: '/pengalaman',
     index: 1,
     code: '02',
     label: 'Pengalaman',
@@ -28,14 +31,16 @@ export const ROUTES: RouteMeta[] = [
   },
   {
     id: 'proyek',
+    path: '/proyek',
     index: 2,
     code: '03',
     label: 'Produk R&D',
-    pageTitle: 'Produk R&D & Riset | Firas Maulana Lasidi, S.T., M.T.',
-    subtitle: 'Instrumen Tersertifikasi & Sistem Kendali Cerdas',
+    pageTitle: 'Produk & Prototipe R&D | Firas Maulana Lasidi, S.T., M.T.',
+    subtitle: 'Instrumen Pemantauan Lingkungan & Prototipe Sistem Tertanam',
   },
   {
     id: 'akademik',
+    path: '/akademik',
     index: 3,
     code: '04',
     label: 'Akademik',
@@ -44,6 +49,7 @@ export const ROUTES: RouteMeta[] = [
   },
   {
     id: 'keahlian',
+    path: '/keahlian',
     index: 4,
     code: '05',
     label: 'Keahlian',
@@ -52,8 +58,25 @@ export const ROUTES: RouteMeta[] = [
   },
 ];
 
+export function getPagePath(page: PageId): string {
+  const match = ROUTES.find((r) => r.id === page);
+  return match ? match.path : '/';
+}
+
 export function parseHashToPage(hash: string): PageId {
   const cleaned = hash.replace(/^#\/?/, '').trim().toLowerCase();
   const match = ROUTES.find((r) => r.id === cleaned);
   return match ? match.id : 'beranda';
+}
+
+export function parseLocationToPage(pathname: string, hash = ''): PageId {
+  const cleanPath = pathname.replace(/^\/+|\/+$/g, '').trim().toLowerCase();
+  if (cleanPath) {
+    const byPath = ROUTES.find((r) => r.id === cleanPath);
+    if (byPath) return byPath.id;
+  }
+  if (hash) {
+    return parseHashToPage(hash);
+  }
+  return 'beranda';
 }

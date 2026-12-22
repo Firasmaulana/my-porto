@@ -3,6 +3,10 @@
 > Official portfolio of Firas Maulana Lasidi (also known as Firas Maulana), an Embedded Systems & IoT R&D Engineer and Master of Electrical Engineering (Renewable Energy Specialization) based in Garut, Indonesia.
 
 - Website: https://firasmaulanalasidi.vercel.app/
+- Experience Page: https://firasmaulanalasidi.vercel.app/pengalaman
+- R&D Products Page: https://firasmaulanalasidi.vercel.app/proyek
+- Academic & Publications Page: https://firasmaulanalasidi.vercel.app/akademik
+- Skills & Contact Page: https://firasmaulanalasidi.vercel.app/keahlian
 - LinkedIn: https://www.linkedin.com/in/firasmaulana21
 - GitHub: https://github.com/Firasmaulana
 - CV (PDF): https://firasmaulanalasidi.vercel.app/cv/CV-Firas-Maulana-Lasidi.pdf

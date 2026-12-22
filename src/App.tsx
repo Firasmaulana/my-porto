@@ -22,7 +22,7 @@ import {
   PageTransitionCurtain,
   PageCurtainState,
 } from './components/PageTransitions';
-import { PageId, ROUTES, parseHashToPage } from './pages/types';
+import { PageId, ROUTES, getPagePath, parseLocationToPage } from './pages/types';
 import { HomePage } from './pages/HomePage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { ProjectsPage } from './pages/ProjectsPage';
@@ -37,7 +37,9 @@ export const App: React.FC = () => {
   const ui = uiTextByLang[lang];
 
   const [activePage, setActivePage] = useState<PageId>(() =>
-    typeof window !== 'undefined' ? parseHashToPage(window.location.hash) : 'beranda'
+    typeof window !== 'undefined'
+      ? parseLocationToPage(window.location.pathname, window.location.hash)
+      : 'beranda'
   );
   const [introReady, setIntroReady] = useState<boolean>(() => prefersReducedMotion());
   const [isPreloaderActive, setIsPreloaderActive] = useState<boolean>(
@@ -145,10 +147,28 @@ export const App: React.FC = () => {
     }
   }, []);
 
-  // Update <title> on page OR language change for accessibility
+  // Update <title>, canonical URL, and og:url on page OR language change
   useEffect(() => {
     document.title = ui.routes[activePage].pageTitle;
+    const canonicalUrl = `https://firasmaulanalasidi.vercel.app${
+      activePage === 'beranda' ? '/' : getPagePath(activePage)
+    }`;
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.href = canonicalUrl;
+    const ogUrlEl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrlEl) ogUrlEl.content = canonicalUrl;
   }, [activePage, ui]);
+
+  // Normalize legacy hash URLs (e.g. /#pengalaman -> /pengalaman) cleanly on first load
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const fromHash = parseLocationToPage(window.location.pathname, window.location.hash);
+      const targetPath = getPagePath(fromHash);
+      if (window.location.pathname !== targetPath || window.location.hash) {
+        window.history.replaceState(null, '', targetPath);
+      }
+    }
+  }, []);
 
   // Morphing Floating Capsule Header (scrollY > 60) + Mobile Smart Auto-Hide on Scroll Down
   useEffect(() => {
@@ -226,8 +246,8 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  // Full-Screen Staggered Pixel-Curtain Page Transition
-  const navigateToPage = useCallback((nextPage: PageId, updateHash = true) => {
+  // Full-Screen Staggered Pixel-Curtain Page Transition (Clean URL History API)
+  const navigateToPage = useCallback((nextPage: PageId, updateUrl = true) => {
     const current = activePageRef.current;
     if (nextPage === current) {
       if (lenisRef.current) {
@@ -249,10 +269,10 @@ export const App: React.FC = () => {
       setLiveAnnouncement(uiRef.current.navAnnouncement(nextLabel));
       scrollToTopInstant();
 
-      if (updateHash && typeof window !== 'undefined') {
-        const targetHash = `#${nextPage}`;
-        if (window.location.hash !== targetHash) {
-          window.history.pushState(null, '', targetHash);
+      if (updateUrl && typeof window !== 'undefined') {
+        const targetPath = getPagePath(nextPage);
+        if (window.location.pathname !== targetPath || window.location.hash) {
+          window.history.pushState(null, '', targetPath);
         }
       }
 
@@ -300,17 +320,17 @@ export const App: React.FC = () => {
 
   // Listen for browser Back/Forward navigation
   useEffect(() => {
-    const onHashOrPop = () => {
-      const target = parseHashToPage(window.location.hash);
+    const onPopOrHash = () => {
+      const target = parseLocationToPage(window.location.pathname, window.location.hash);
       if (target !== activePageRef.current) {
         navigateToPage(target, false);
       }
     };
-    window.addEventListener('hashchange', onHashOrPop);
-    window.addEventListener('popstate', onHashOrPop);
+    window.addEventListener('hashchange', onPopOrHash);
+    window.addEventListener('popstate', onPopOrHash);
     return () => {
-      window.removeEventListener('hashchange', onHashOrPop);
-      window.removeEventListener('popstate', onHashOrPop);
+      window.removeEventListener('hashchange', onPopOrHash);
+      window.removeEventListener('popstate', onPopOrHash);
     };
   }, [navigateToPage]);
 
@@ -414,8 +434,9 @@ export const App: React.FC = () => {
         <div className="cbd-header-inner">
           <div className="max-w-6xl mx-auto px-4 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
             <a
-              href="#beranda"
+              href="/"
               onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                 e.preventDefault();
                 navigateToPage('beranda');
               }}
@@ -434,8 +455,9 @@ export const App: React.FC = () => {
                   return (
                     <li key={route.id}>
                       <a
-                        href={`#${route.id}`}
+                        href={route.path}
                         onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                           e.preventDefault();
                           navigateToPage(route.id);
                         }}

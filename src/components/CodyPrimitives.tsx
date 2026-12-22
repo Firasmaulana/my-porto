@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Clock, Copy, Plus } from 'lucide-react';
 import { KineticText, hasFinePointer, prefersReducedMotion } from './MotionPrimitives';
-import { PageId } from '../pages/types';
+import { PageId, getPagePath } from '../pages/types';
 
 /* ==========================================================================
    1. RollingChars — Per-Character Masked Wave Hover (Cody Brown nav links)
@@ -900,8 +900,9 @@ export const InsetAtmosphericFooter: React.FC<InsetAtmosphericFooterProps> = ({
                 {navLinks.map((link) => (
                   <li key={link.id}>
                     <a
-                      href={`#${link.id}`}
+                      href={getPagePath(link.id)}
                       onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                         e.preventDefault();
                         onNavigate(link.id);
                       }}
